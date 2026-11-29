@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Šanko vizit karta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /*
+     * Šanko business card, two sides. Trim 85 × 55 mm, 3 mm bleed on every
+     * side (page 91 × 61 mm), text kept 3 mm inside the trim.
+     * Print: open in Chrome, Ctrl+P, "Save as PDF", margins "None",
+     * background graphics on. Each side is one page.
+     */
+    :root {
+      --abyss: #0c1c2d;
+      --deep: #13283e;
+      --yellow: #ffb500;
+      --blue: #0096ff;
+      --text: #e8edf1;
+      --mute: #a9b8c5;
+      --paper: #f5f0e4;
+      --ink: #131a26;
+      --ink-soft: #4f5868;
+      --navy: #142a44;
+      --brass-ink: #8c6a2b;
+      --red: #d9482b;
+    }
+    @page { size: 91mm 61mm; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      font-family: "Archivo", system-ui, sans-serif;
+      background: #6b7480;
+      color: var(--ink);
+    }
+
+    .sheet { display: grid; justify-content: center; gap: 14mm; padding: 14mm 0; }
+    .label { font: 500 11px "Martian Mono", monospace; color: #e8edf1; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3mm; }
+
+    .card {
+      position: relative;
+      width: 91mm;
+      height: 61mm;
+      overflow: hidden;
+    }
+    /* On screen: the trim line, so you see what the cutter keeps. */
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 3mm;
+      border: 0.2mm dashed rgba(255, 0, 128, 0.7);
+      pointer-events: none;
+    }
+    @media print {
+      body { background: none; }
+      .sheet { display: block; padding: 0; }
+      .label { display: none; }
+      .card { break-after: page; }
+      .card::after { display: none; }
+    }
+
+    /* ---------------- Side 1: the QR code */
+
+    .front {
+      background:
+        radial-gradient(60mm 40mm at 78% 18%, rgba(0, 150, 255, 0.22), transparent 70%),
+        var(--abyss);
+      color: var(--text);
+    }
+    /* Wave lines across the bottom, as on the website's sea. */
+    .front .sea { position: absolute; left: 0; right: 0; bottom: 0; height: 26mm; opacity: 0.55; }
+    .front .in {
+      position: absolute;
+      inset: 6mm;
+      display: grid;
+      grid-template-columns: 37mm 1fr;
+      gap: 5mm;
+      align-items: center;
+    }
+    .plate {
+      position: relative;
+      width: 37mm;
+      height: 37mm;
+      padding: 4.2mm; /* 4 modules of quiet zone around the code */
+      background: var(--yellow);
+      box-shadow: 1.6mm 1.6mm 0 var(--blue);
+    }
+    .plate svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+    .front .copy { display: grid; gap: 2.4mm; align-self: stretch; align-content: center; }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 1.6mm;
+      font: 500 5.6pt "Martian Mono", monospace;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .kicker img { width: 4.6mm; height: 4.6mm; border-radius: 50%; }
+    .front h1 {
+      font-size: 14.5pt;
+      font-weight: 800;
+      font-stretch: 112%;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+    }
+    .front h1 em { font-style: normal; color: var(--yellow); }
+    .scan {
+      display: flex;
+      align-items: center;
+      gap: 1.4mm;
+      font-size: 6.6pt;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .scan svg { width: 3.4mm; height: 3.4mm; fill: none; stroke: var(--yellow); stroke-width: 2; }
+    .url { font: 500 5.4pt "Martian Mono", monospace; color: var(--mute); }
+
+    /* ---------------- Side 2: Šanko and the contacts */
+
+    .back {
+      background:
+        repeating-linear-gradient(to bottom, transparent 0 5.4mm, rgba(35, 64, 122, 0.12) 5.4mm 5.6mm),
+        var(--paper);
+    }
+    /* The red margin line of the bar book. */
+    .back::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 12.5mm;
+      width: 0.35mm;
+      background: rgba(217, 72, 43, 0.55);
+      box-shadow: 0.9mm 0 0 rgba(217, 72, 43, 0.3);
+    }
+    .back .in {
+      position: absolute;
+      top: 6mm;
+      right: 6mm;
+      bottom: 6mm;
+      left: 16mm;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .brand { display: flex; align-items: center; gap: 2.6mm; }
+    .brand img { width: 11mm; height: 11mm; }
+    .brand b {
+      display: block;
+      font-family: "Roboto Slab", Georgia, serif;
+      font-size: 17pt;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--navy);
+    }
+    .brand span {
+      display: block;
+      margin-top: 0.6mm;
+      font-family: "Caveat", cursive;
+      font-size: 10.5pt;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--brass-ink);
+    }
+    .people { align-self: center; display: grid; gap: 2.2mm; }
+    .person { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 3mm; border-bottom: 0.25mm dotted rgba(19, 26, 38, 0.45); padding-bottom: 0.8mm; }
+    .person p { font-size: 7.6pt; font-weight: 650; color: var(--ink); }
+    .person a {
+      font-family: "Roboto Slab", Georgia, serif;
+      font-size: 10pt;
+      font-weight: 800;
+      color: var(--navy);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 3mm; }
+    .foot .web { font: 500 5.6pt "Martian Mono", monospace; color: var(--ink-soft); line-height: 1.5; }
+    .foot img { width: 22mm; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+
+    <section>
+      <p class="label">Strana 1 · QR kod</p>
+      <div class="card front">
+        <svg class="sea" viewBox="0 0 91 26" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#0096ff" stroke-width="0.25">
+            <path d="M0 8 C 15 4, 30 12, 45 8 S 75 4, 91 8" opacity="0.5"/>
+            <path d="M0 13 C 15 9, 30 17, 45 13 S 75 9, 91 13" opacity="0.4"/>
+            <path d="M0 18 C 15 14, 30 22, 45 18 S 75 14, 91 18" opacity="0.3"/>
+            <path d="M0 23 C 15 19, 30 27, 45 23 S 75 19, 91 23" opacity="0.2"/>
+          </g>
+        </svg>
+        <div class="in">
+          <div class="plate">
+            <!-- https://fourthwave.info/reklama/ · QR version 3, error correction Q -->
+            <svg viewBox="0 0 29 29" role="img" aria-label="QR kod: fourthwave.info/reklama"><path stroke="#0c1c2d" stroke-width="1" d="M0 0.5h7m2 0h1m3 0h1m1 0h1m1 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m11 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m3 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m4 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h2m1 0h3m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h1m1 0h1m4 0h1m-18 1h1m1 0h4m1 0h1m1 0h1m2 0h2m2 0h1m3 0h2m1 0h2m1 0h1m-28 1h2m2 0h2m1 0h2m3 0h1m2 0h1m2 0h2m3 0h5m-27 1h3m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h2m-26 1h1m2 0h1m3 0h1m1 0h2m2 0h1m2 0h2m1 0h1m3 0h1m3 0h1m-29 1h3m1 0h1m1 0h1m5 0h1m3 0h1m2 0h4m2 0h1m1 0h1m-26 1h2m1 0h1m2 0h1m3 0h1m3 0h1m5 0h1m1 0h1m1 0h1m1 0h1m-27 1h2m2 0h1m1 0h1m1 0h2m1 0h3m2 0h2m3 0h1m1 0h1m2 0h1m-28 1h2m1 0h2m1 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h3m-24 1h2m1 0h4m2 0h1m7 0h2m1 0h1m1 0h1m-26 1h2m1 0h3m6 0h1m1 0h1m1 0h5m3 0h3m-27 1h3m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m-29 1h5m2 0h1m1 0h1m3 0h4m1 0h1m1 0h4m2 0h1m-27 1h2m1 0h2m1 0h1m1 0h1m1 0h5m1 0h2m1 0h10m-21 1h3m4 0h1m1 0h2m1 0h1m3 0h4m-28 1h7m3 0h1m1 0h6m1 0h2m1 0h1m1 0h1m1 0h1m-27 1h1m5 0h1m1 0h1m6 0h1m1 0h1m1 0h2m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m2 0h6m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h3m1 0h1m2 0h1m1 0h2m1 0h2m2 0h2m-29 1h1m5 0h1m1 0h3m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m4 0h3m1 0h2m2 0h2m1 0h3"/></svg>
+          </div>
+          <div class="copy">
+            <p class="kicker"><img src="sanko-logo.png" alt="">Šanko · reklama</p>
+            <h1>Skeniraj i pogledaj Šanko za <em>33 sekunde.</em></h1>
+            <p class="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Uperi kameru telefona u kod</p>
+            <p class="url">fourthwave.info/reklama</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">Strana 2 · Šanko i kontakt</p>
+      <div class="card back">
+        <div class="in">
+          <div class="brand">
+            <img src="sanko-logo.png" alt="">
+            <div><b>Šanko</b><span>digitalna knjiga šanka</span></div>
+          </div>
+          <div class="people">
+            <div class="person"><p>Adem Halilović</p><a href="tel:+387603122945">060 31 22 945</a></div>
+            <div class="person"><p>Kenan Čosić</p><a href="tel:+38761858900">061 858 900</a></div>
+          </div>
+          <div class="foot">
+            <p class="web">fourthwave.info/sanko<br>Za kafiće i restorane</p>
+            <img src="fourthwave-logo.webp" alt="FourthWave">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

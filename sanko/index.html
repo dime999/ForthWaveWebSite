@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&family=Caveat:wght@600..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=28">
-  <link rel="stylesheet" href="sanko.css?v=5">
+  <link rel="stylesheet" href="../styles.css?v=30">
+  <link rel="stylesheet" href="sanko.css?v=6">
 </head>
 <body class="sanko-page">
   <!--
@@ -36,17 +36,18 @@
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
         <button type="button" data-lang="bs" aria-pressed="true">BS</button>
       </div>
-      <a class="btn sm" href="../?service=sanko#contact"><span data-i18n="book.demo">Ask for a demo</span></a>
+      <a class="btn sm" href="#kontakt"><span data-i18n="book.demo">Ask for a demo</span></a>
     </div>
   </header>
 
   <main id="top">
     <p class="sp-back"><a class="mono" href="../"><i aria-hidden="true">←</i><span data-i18n="page.back">FourthWave home</span></a></p>
 
-    <!-- The ad. The QR code on the business cards opens this page at
-         #reklama: it plays at once and then glides on to the book below. -->
+    <!-- The ad. The QR code on the business cards opens /reklama/, which
+         plays it and then comes here; a link to #reklama plays it at once
+         and then glides on to the book below. -->
     <section class="sp-spot" aria-label="Šanko">
-      <div class="spot" id="reklama" data-spot data-src="../assets/sanko/spot/sanko-spot-1080.mp4" data-src-sm="../assets/sanko/spot/sanko-spot-720.mp4" data-after="#sanko-book">
+      <div class="spot" id="reklama" data-spot data-next="../assets/sanko/detalji/sanko-detalji-1080.mp4" data-next-sm="../assets/sanko/detalji/sanko-detalji-720.mp4" data-next-poster="../assets/sanko/detalji/poster.webp" data-src="../assets/sanko/spot/sanko-spot-1080.mp4" data-src-sm="../assets/sanko/spot/sanko-spot-720.mp4">
         <div class="spot-frame">
           <video playsinline preload="metadata" poster="../assets/sanko/spot/poster.webp?v=2" aria-label="Šanko"></video>
           <div class="spot-cover">
@@ -65,11 +66,13 @@
           <div class="spot-end">
             <img src="../assets/sanko/icon.webp" alt="" width="192" height="192">
             <p class="spot-end-title" data-i18n="spot.end.title">That's Šanko.</p>
-            <p class="spot-end-text" data-i18n="spot.end.text"></p>
+            <p class="spot-end-text" data-i18n="spot.end.ask"></p>
+            <p class="spot-end-text n" data-i18n="spot.end.after"></p>
             <div class="actions">
-              <a class="btn" href="#sanko-book"><span data-i18n="spot.details">See how it works</span><i aria-hidden="true">↓</i></a>
-              <button class="btn ghost spot-replay" type="button"><span data-i18n="spot.replay">Watch again</span><i aria-hidden="true">↻</i></button>
+              <a class="btn" href="#sanko-book"><span data-i18n="spot.read">Read all about the app</span><i aria-hidden="true">↓</i></a>
+              <button class="btn ghost spot-next" type="button"><span data-i18n="spot.next">Watch the detailed video</span><i aria-hidden="true">▶</i></button>
             </div>
+            <button class="spot-replay" type="button"><span data-i18n="spot.replay">Watch again</span><i aria-hidden="true">↻</i></button>
           </div>
         </div>
         <a class="spot-skip mono" href="#sanko-book"><span data-i18n="spot.skip">Skip to the details</span><i aria-hidden="true">↓</i></a>
@@ -87,7 +90,7 @@
             <h2 class="bk-title" id="bookTitle" data-i18n="book.title">Know what's missing, in whose shift, the moment it happens.</h2>
             <p class="bk-lede" data-i18n="book.lede"></p>
             <div class="actions">
-              <a class="btn" href="../?service=sanko#contact"><span data-i18n="book.demo">Ask for a demo</span><i aria-hidden="true">→</i></a>
+              <a class="btn" href="#kontakt"><span data-i18n="book.demo">Ask for a demo</span><i aria-hidden="true">→</i></a>
               <a class="btn ghost bk-ghost" href="#sanko-faq"><span data-i18n="book.faq.go">Questions</span><i aria-hidden="true">↓</i></a>
             </div>
           </div>
@@ -165,6 +168,9 @@
           </header>
 
           <div class="bk-tabs bk-rv">
+            <!-- A note in the margin: the tabs are clickable. Dots mark the
+                 views not yet opened; sanko.js clears them one by one. -->
+            <p class="bk-tabhint" aria-hidden="true"><span data-i18n="book.r.hint">Click a tab to see all three views</span><svg viewBox="0 0 40 30"><path d="M3 4c10 2 22 8 30 20m0 0-1-9m1 9-9-3"/></svg></p>
             <div class="bk-tablist" role="tablist" aria-label="Šanko">
               <button type="button" role="tab" id="tabWaiter" aria-controls="roleWaiter" aria-selected="true"><span data-i18n="book.r1">Waiter</span><small class="mono" data-i18n="book.r1.on">Android phone</small></button>
               <button type="button" role="tab" id="tabBar" aria-controls="roleBar" aria-selected="false" tabindex="-1"><span data-i18n="book.r2">Bar</span><small class="mono" data-i18n="book.r2.on">Phone at the bar</small></button>
@@ -330,13 +336,24 @@
         </div>
 
         <!-- Sign here -->
-        <footer class="bk-end bk-rv">
+        <footer class="bk-end bk-rv" id="kontakt">
           <div>
             <p class="bk-label mono"><b>§10</b><span data-i18n="book.e.kicker">Subscription</span></p>
             <p class="bk-end-title" data-i18n="book.e.title">A monthly subscription per café. The first step is a demo.</p>
           </div>
           <div class="bk-sign">
-            <a class="btn" href="../?service=sanko#contact"><span data-i18n="book.demo">Ask for a demo</span><i aria-hidden="true">→</i></a>
+            <!-- Šanko enquiries go straight to Adem by phone. -->
+            <div class="bk-call">
+              <p class="bk-label mono"><span data-i18n="book.call.kicker">Call or message</span></p>
+              <p class="bk-call-who">Adem Halilović</p>
+              <a class="bk-call-num" href="tel:+387603122945">060 31 22 945</a>
+              <p class="bk-call-note" data-i18n="book.call.note"></p>
+              <div class="actions">
+                <a class="btn" href="tel:+387603122945"><span data-i18n="book.call.call">Call</span><i aria-hidden="true">→</i></a>
+                <a class="btn ghost bk-ghost" href="viber://chat?number=%2B387603122945"><span>Viber</span><i aria-hidden="true">→</i></a>
+                <a class="btn ghost bk-ghost" href="https://wa.me/387603122945" target="_blank" rel="noopener"><span>WhatsApp</span><i aria-hidden="true">↗</i></a>
+              </div>
+            </div>
             <p class="bk-sign-line" aria-hidden="true"><span data-i18n="book.e.sign">Owner's signature</span></p>
           </div>
         </footer>
@@ -379,7 +396,7 @@
     <button class="bk-lb-nav next" type="button" data-step="1" aria-label="›">›</button>
   </dialog>
 
-  <script src="sanko.js?v=7"></script>
-  <script src="../spot.js?v=3"></script>
+  <script src="sanko.js?v=9"></script>
+  <script src="../spot.js?v=5"></script>
 </body>
 </html>

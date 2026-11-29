@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
   <!--
@@ -233,7 +233,7 @@
         <p class="spot-kicker mono"><img src="assets/sanko/icon.webp" alt="" width="192" height="192"><span data-i18n="spot.kicker">Šanko · the ad</span></p>
         <h2 class="h2" data-i18n="spot.title"></h2>
       </header>
-      <div class="spot" id="sanko-spot" data-spot data-src="assets/sanko/spot/sanko-spot-1080.mp4" data-src-sm="assets/sanko/spot/sanko-spot-720.mp4">
+      <div class="spot" id="sanko-spot" data-spot data-next="assets/sanko/detalji/sanko-detalji-1080.mp4" data-next-sm="assets/sanko/detalji/sanko-detalji-720.mp4" data-next-poster="assets/sanko/detalji/poster.webp" data-src="assets/sanko/spot/sanko-spot-1080.mp4" data-src-sm="assets/sanko/spot/sanko-spot-720.mp4">
         <div class="spot-frame">
           <video playsinline preload="metadata" poster="assets/sanko/spot/poster.webp?v=2" aria-label="Šanko"></video>
           <div class="spot-cover">
@@ -252,11 +252,13 @@
           <div class="spot-end">
             <img src="assets/sanko/icon.webp" alt="" width="192" height="192">
             <p class="spot-end-title" data-i18n="spot.end.title">That's Šanko.</p>
-            <p class="spot-end-text" data-i18n="spot.end.text"></p>
+            <p class="spot-end-text" data-i18n="spot.end.ask"></p>
+            <p class="spot-end-text n" data-i18n="spot.end.after"></p>
             <div class="actions">
-              <a class="btn" href="sanko/"><span data-i18n="spot.more">All the information about the Šanko app</span><i aria-hidden="true">↗</i></a>
-              <button class="btn ghost spot-replay" type="button"><span data-i18n="spot.replay">Watch again</span><i aria-hidden="true">↻</i></button>
+              <a class="btn" href="sanko/#sanko-book"><span data-i18n="spot.read">Read all about the app</span><i aria-hidden="true">→</i></a>
+              <button class="btn ghost spot-next" type="button"><span data-i18n="spot.next">Watch the detailed video</span><i aria-hidden="true">▶</i></button>
             </div>
+            <button class="spot-replay" type="button"><span data-i18n="spot.replay">Watch again</span><i aria-hidden="true">↻</i></button>
           </div>
         </div>
       </div>
@@ -296,7 +298,7 @@
           </div>
 
           <div class="product-foot actions">
-            <a class="btn" href="#contact" data-pick="Šanko"><span data-i18n="prod.demo">Ask for a free demo</span><i aria-hidden="true">→</i></a>
+            <a class="btn" href="sanko/#kontakt"><span data-i18n="prod.demo">Ask for a free demo</span><i aria-hidden="true">→</i></a>
             <a class="btn ghost" href="sanko/"><span data-i18n="prod.more">All the information about the Šanko app</span><i aria-hidden="true">↗</i></a>
           </div>
         </div>
@@ -366,7 +368,6 @@
             <label><input type="radio" name="service" value="Mobile"><span data-i18n="form.c.mobile">Mobile app</span></label>
             <label><input type="radio" name="service" value="Video"><span data-i18n="form.c.video">Video editing</span></label>
             <label><input type="radio" name="service" value="Marketing"><span data-i18n="form.c.marketing">Marketing</span></label>
-            <label><input type="radio" name="service" value="Šanko"><span>Šanko</span></label>
             <label><input type="radio" name="service" value="Multiple"><span data-i18n="form.multi">Several</span></label>
           </div>
           <em class="error" data-i18n="form.service.err" hidden></em>
@@ -434,7 +435,7 @@
     <i class="jump-l d"><img src="assets/logo/logo.webp" alt=""></i>
   </div>
 
-  <script src="main.js?v=27"></script>
-  <script src="spot.js?v=3"></script>
+  <script src="main.js?v=29"></script>
+  <script src="spot.js?v=5"></script>
 </body>
 </html>

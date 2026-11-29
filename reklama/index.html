@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Šanko · reklama · FourthWave</title>
+  <meta name="description" content="Šanko za 33 sekunde: digitalna knjiga šanka za kafiće i restorane.">
+  <meta name="theme-color" content="#0c1c2d">
+  <link rel="icon" href="../assets/sanko/icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=30">
+  <style>
+    /* The page the QR code on the business cards opens: the ad and nothing
+       else. It plays at once (muted, as browsers require) and, when it ends,
+       moves on to the Šanko page. */
+    .qr-page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 20px;
+      padding: 18px var(--gutter) 28px;
+    }
+    .qr-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .qr-top img { width: 120px; height: auto; display: block; }
+    .qr-main { display: grid; align-content: center; gap: 22px; }
+    .qr-main .spot { --fit: 210px; }
+    .qr-title {
+      font-stretch: 118%;
+      font-weight: 760;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-size: clamp(28px, 4vw, 52px);
+    }
+    .qr-title em { font-style: normal; color: var(--yellow); }
+    .qr-next { color: var(--mute); font-size: 14px; text-align: center; }
+    .qr-next a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 700px) { .qr-main .spot { --fit: 260px; } }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="qr-page">
+    <header class="qr-top">
+      <a href="../" aria-label="FourthWave"><img src="../assets/logo/logo.png" alt="" width="1200" height="417"></a>
+      <a class="btn sm" href="../sanko/#sanko-book"><span>Preskoči</span><i aria-hidden="true">→</i></a>
+    </header>
+
+    <main class="qr-main">
+      <h1 class="qr-title">Šanko za <em>33 sekunde.</em></h1>
+
+      <div class="spot" id="reklama" data-spot data-autoplay data-next="../assets/sanko/detalji/sanko-detalji-1080.mp4" data-next-sm="../assets/sanko/detalji/sanko-detalji-720.mp4" data-next-poster="../assets/sanko/detalji/poster.webp" data-src="../assets/sanko/spot/sanko-spot-1080.mp4" data-src-sm="../assets/sanko/spot/sanko-spot-720.mp4">
+        <div class="spot-frame">
+          <video playsinline preload="auto" poster="../assets/sanko/spot/poster.webp?v=2" aria-label="Šanko"></video>
+          <div class="spot-cover">
+            <button class="btn spot-start" type="button"><span>Pogledaj reklamu</span><i aria-hidden="true">▶</i></button>
+            <p class="spot-len mono">0:33</p>
+          </div>
+          <a class="spot-more" href="../sanko/#sanko-book"><img src="../assets/sanko/icon.webp" alt="" width="192" height="192"><span>Sve informacije vezane za „Šanko“ aplikaciju</span><i aria-hidden="true">→</i></a>
+          <button class="spot-unmute" type="button"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span>Uključi zvuk</span></button>
+          <div class="spot-ctrl">
+            <button class="spot-toggle" type="button"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+            <input class="spot-seek" type="range" min="0" max="1000" value="0" step="1">
+            <span class="spot-time mono">0:00 / 0:33</span>
+            <button class="spot-sound" type="button"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.6 3 2.7-2.7-1.3-1.3-2.7 2.7-2.7-2.7-1.3 1.3 2.7 2.7-2.7 2.7 1.3 1.3 2.7-2.7 2.7 2.7 1.3-1.3z"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+            <button class="spot-full" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
+          </div>
+          <div class="spot-end">
+            <img src="../assets/sanko/icon.webp" alt="" width="192" height="192">
+            <p class="spot-end-title">To je Šanko.</p>
+            <p class="spot-end-text">Želite li pročitati sve o aplikaciji ili pogledati detaljan video?</p>
+            <p class="spot-end-text n">Sve funkcije, cijene i česta pitanja imate i u tekstu.</p>
+            <div class="actions">
+              <a class="btn" href="../sanko/#sanko-book"><span>Pročitaj sve o aplikaciji</span><i aria-hidden="true">→</i></a>
+              <button class="btn ghost spot-next" type="button"><span>Pogledaj detaljan video · 2:10</span><i aria-hidden="true">▶</i></button>
+            </div>
+            <button class="spot-replay" type="button"><span>Pogledaj ponovo</span><i aria-hidden="true">↻</i></button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <p class="qr-next">Nakon reklame birate: <a href="../sanko/#sanko-book">tekst o aplikaciji</a> ili detaljan video od 2 minute.</p>
+  </div>
+
+  <script src="../spot.js?v=5"></script>
+</body>
+</html>

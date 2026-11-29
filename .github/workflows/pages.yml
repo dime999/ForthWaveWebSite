@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html styles.css main.js spot.js _site/
-          cp -r assets sanko _site/
+          cp -r assets sanko reklama _site/
           echo "fourthwave.info" > _site/CNAME
           touch _site/.nojekyll
 

@@ -27,7 +27,10 @@ const TEXT = {
     "spot.play": "Watch the ad",
     "spot.sound": "Turn the sound on",
     "spot.end.title": "That's Šanko.",
-    "spot.end.text": "A digital bar book for cafés and bars. See exactly how it works, step by step.",
+    "spot.end.ask": "Read all about the app, or watch the detailed video?",
+    "spot.end.after": "Every feature, the price and the common questions are in the text too.",
+    "spot.read": "Read all about the app",
+    "spot.next": "Watch the detailed video · 2:10",
     "spot.more": "All the information about the Šanko app",
     "spot.details": "See how it works",
     "spot.replay": "Watch again",
@@ -77,7 +80,7 @@ const TEXT = {
     "prod.w2": "Works even when the internet goes down",
     "prod.w3": "Staff training takes 15 minutes",
     "prod.w4": "A simple monthly subscription per venue",
-    "prod.demo": "Ask for a free demo",
+    "prod.demo": "Get in touch",
     "prod.toast.now": "now",
     "prod.toast.title": "Korzo: shift 2 closed",
     "prod.toast.due": "To hand over",
@@ -126,7 +129,10 @@ const TEXT = {
     "spot.play": "Pogledaj reklamu",
     "spot.sound": "Uključi zvuk",
     "spot.end.title": "To je Šanko.",
-    "spot.end.text": "Digitalna šankerska knjiga za kafiće i barove. Pogledajte tačno kako radi, korak po korak.",
+    "spot.end.ask": "Želite li pročitati sve o aplikaciji ili pogledati detaljan video?",
+    "spot.end.after": "Sve funkcije, cijene i česta pitanja imate i u tekstu.",
+    "spot.read": "Pročitaj sve o aplikaciji",
+    "spot.next": "Pogledaj detaljan video · 2:10",
     "spot.more": "Sve informacije vezane za „Šanko“ aplikaciju",
     "spot.details": "Pogledaj kako radi",
     "spot.replay": "Pogledaj ponovo",
@@ -176,7 +182,7 @@ const TEXT = {
     "prod.w2": "Radi i kad nestane interneta",
     "prod.w3": "Obuka osoblja traje 15 minuta",
     "prod.w4": "Jednostavna mjesečna pretplata po lokalu",
-    "prod.demo": "Zatražite besplatan demo",
+    "prod.demo": "Javite se",
     "prod.toast.now": "sada",
     "prod.toast.title": "Korzo: smjena 2 zatvorena",
     "prod.toast.due": "Za predaju",
@@ -989,19 +995,6 @@ const PROJECTS = {
 
   $("#year").textContent = new Date().getFullYear();
 
-  /* ---- Šanko: "ask for a demo" */
-
-  // "Ask for a demo" lands on the form with Šanko already chosen; the Šanko
-  // page links here with ?service=sanko#contact.
-  function pickService(value) {
-    const choice = $$('#contactForm input[name="service"]').find((r) => r.value === value);
-    if (choice) choice.checked = true;
-  }
-  document.addEventListener("click", (e) => {
-    const link = e.target.closest("[data-pick]");
-    if (link) pickService(link.dataset.pick);
-  });
-  if (new URLSearchParams(location.search).get("service") === "sanko") pickService("Šanko");
 
 
   /* ================================================ 5. Dialogs and form */

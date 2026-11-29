@@ -3,11 +3,15 @@
  *
  * Markup: a [data-spot] box with data-src (1080p) and data-src-sm (720p).
  * - Clicking the big button plays it with sound.
- * - Opening the page at the box's own #id (the QR code on the business
- *   cards points to sanko/#reklama) plays it at once, muted, because
- *   browsers only allow muted autoplay; a large "sound on" button stays up.
+ * - Opening the page at the box's own #id (sanko/#reklama) plays it at
+ *   once, muted, because browsers only allow muted autoplay; a large
+ *   "sound on" button stays up.
  * - data-after="#id": a "skip to details" link while it plays, and when it
  *   ends the page glides on to that part by itself.
+ * - data-autoplay: plays muted as soon as the page opens (the QR page).
+ * - data-go="url": when it ends, the browser moves on to that page.
+ * - data-next="url" (+ data-next-sm, data-next-poster): a .spot-next button
+ *   in the end panel plays that longer video in the same player.
  */
 (() => {
   const LABELS = {
@@ -71,6 +75,20 @@
     sound.addEventListener("click", () => { v.muted = !v.muted; sync(); });
     q(".spot-replay").addEventListener("click", () => play(false));
 
+    // The end panel offers the longer walkthrough (data-next, data-next-sm,
+    // data-next-poster): it takes over this same player, with sound.
+    const nextBtn = q(".spot-next");
+    if (nextBtn && box.dataset.next) {
+      nextBtn.addEventListener("click", () => {
+        box.classList.add("on-next");
+        if (box.dataset.nextPoster) v.poster = box.dataset.nextPoster;
+        v.src = small && box.dataset.nextSm ? box.dataset.nextSm : box.dataset.next;
+        seek.value = 0;
+        box.style.setProperty("--done", 0);
+        play(false);
+      });
+    }
+
     full.addEventListener("click", () => {
       if (document.fullscreenElement) document.exitFullscreen();
       else if (frame.requestFullscreen) frame.requestFullscreen();
@@ -95,7 +113,11 @@
       box.classList.add("ended");
       sync();
       if (document.fullscreenElement) document.exitFullscreen();
-      if (after) {
+      if (box.dataset.go) {
+        setTimeout(() => {
+          if (box.classList.contains("ended")) location.href = box.dataset.go;
+        }, 1500);
+      } else if (after) {
         setTimeout(() => {
           if (box.classList.contains("ended")) after.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
         }, 1800);
@@ -110,8 +132,11 @@
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     sync();
 
-    // Opened from the QR code: straight to the ad.
-    if (box.id && location.hash === `#${box.id}`) {
+    // The QR page plays it at once; elsewhere a link to the box's #id does.
+    if ("autoplay" in box.dataset) {
+      box.classList.add("qr");
+      play(true);
+    } else if (box.id && location.hash === `#${box.id}`) {
       box.classList.add("qr");
       requestAnimationFrame(() => box.scrollIntoView({ block: "start" }));
       play(true);

@@ -458,6 +458,61 @@
 }
 .bk-tablist button[aria-selected="true"] small { color: var(--brass); opacity: 1; }
 
+/* "Click me": a pencilled note above the tabs, and a pulsing dot on each
+   view not yet opened. sanko.js marks a tab .seen once it has been shown,
+   and the note fades once all three have been. */
+.bk-tabhint {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 0 0 6px 24px;
+  font-family: var(--hand);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brass-ink);
+  transform: rotate(-1.5deg);
+  transform-origin: 0 100%;
+  transition: opacity 0.6s var(--ease);
+}
+.bk-tabhint svg {
+  flex: none;
+  width: 34px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: -10px;
+}
+.bk-tabs.all-seen .bk-tabhint { opacity: 0; }
+
+.bk-tablist button { position: relative; cursor: pointer; }
+.bk-tablist button:not(.seen)::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d9482b;
+  box-shadow: 0 0 0 0 rgba(217, 72, 43, 0.55);
+  animation: tab-ping 1.8s var(--ease) infinite;
+}
+@keyframes tab-ping {
+  0% { box-shadow: 0 0 0 0 rgba(217, 72, 43, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(217, 72, 43, 0); }
+}
+/* The next tab to open gives a little nudge now and then. */
+.bk-tablist button.nudge:not(:hover) { animation: tab-nudge 3.2s var(--ease) 1.2s infinite; }
+@keyframes tab-nudge {
+  0%, 82%, 100% { transform: translateY(6px); }
+  88% { transform: translateY(-2px); }
+  94% { transform: translateY(4px); }
+}
+
 .bk-panel {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -933,6 +988,24 @@
 }
 .in .bk-sign-line::before { clip-path: inset(-20px -20px -20px -20px); }
 
+/* The phone number, written into the book's last page. */
+.bk-end { scroll-margin-top: calc(var(--bar, 72px) + 16px); }
+.bk-call { display: grid; gap: 6px; justify-items: start; }
+.bk-call-who { margin-top: 6px; font-weight: 650; color: var(--ink-soft); }
+.bk-call-num {
+  font-family: var(--slab);
+  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bk-call-num:hover { color: var(--brass-ink); }
+.bk-call-note { max-width: 30em; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+.bk-call .actions { margin-top: 14px; }
+
 @media (max-width: 1100px) {
   .bk-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bk-card.in:nth-child(odd) { transform: rotate(-0.6deg); }
@@ -961,6 +1034,9 @@
   .bk-tablist button { flex: 1; padding: 12px 12px 10px; }
   .bk-tablist button span { font-size: 17px; }
   .bk-tablist button small { display: none; }
+  .bk-tabhint { margin-left: 4px; font-size: 21px; }
+  .bk-tablist button:not(.seen)::after { top: 7px; right: 7px; }
+  .bk-call .actions .btn { flex: 1 1 auto; justify-content: space-between; }
   .bk-panel { padding: 26px 20px; }
   .bk-shot.is-phone { max-width: 220px; }
   .bk-alert .bk-chat { max-width: 420px; }
@@ -1019,5 +1095,6 @@
   .bk-stamp { animation: none !important; opacity: 0.82; transform: rotate(-7deg); }
   .bk-sign-line::before { transition: none; clip-path: none; }
   .bk-panel, .in.bk-chat .bk-bubble { animation: none; }
+  .bk-tablist button::after, .bk-tablist button.nudge { animation: none !important; }
 }
 

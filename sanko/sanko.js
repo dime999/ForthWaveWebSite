@@ -8,7 +8,10 @@ const TEXT = {
     "spot.play": "Watch the ad",
     "spot.sound": "Turn the sound on",
     "spot.end.title": "That's Šanko.",
-    "spot.end.text": "A digital bar book for cafés and bars. See exactly how it works, step by step.",
+    "spot.end.ask": "Read all about the app, or watch the detailed video?",
+    "spot.end.after": "Every feature, the price and the common questions are in the text too.",
+    "spot.read": "Read all about the app",
+    "spot.next": "Watch the detailed video · 2:10",
     "spot.more": "All the information about the Šanko app",
     "spot.details": "See how it works",
     "spot.replay": "Watch again",
@@ -28,7 +31,10 @@ const TEXT = {
     "book.kicker": "All the information about the Šanko app",
     "book.title": "Know what's missing, in whose shift, <em>the moment it happens.</em>",
     "book.lede": "Šanko replaces the notebook and the Excel sheet behind the bar. In a few minutes the waiter enters on the phone what arrived, what was spent from the till and what's left, then hands over the money. The app works out the settlement, the shortage or the surplus, and you see it all on your computer and get a message on your phone, even when you're not in the café.",
-    "book.demo": "Ask for a demo",
+    "book.demo": "Get in touch",
+    "book.call.kicker": "Call or message",
+    "book.call.note": "Call, or send a message on Viber or WhatsApp. We will set up a demo and send you an offer.",
+    "book.call.call": "Call",
     "book.faq.go": "Questions",
     "book.f1": "to train a waiter",
     "book.f2": "sheet brings in your whole bar book",
@@ -71,6 +77,7 @@ const TEXT = {
 
     "book.r.kicker": "Who uses it",
     "book.r.title": "Three sides of the bar.",
+    "book.r.hint": "Click a tab to see all three views",
     "book.r1": "Waiter",
     "book.r1.on": "Android phone",
     "book.r2": "Bar",
@@ -160,7 +167,7 @@ const TEXT = {
     "book.q7": "How is coffee counted?",
     "book.q7.a": "Coffee and instant coffee are kept in grams. You set the weight of one portion, and Šanko works out how many portions were sold.",
     "book.q8": "How much does it cost?",
-    "book.q8.a": "Šanko is a monthly subscription per café. Write to us and we'll send you an offer and set up a demo.",
+    "book.q8.a": "Šanko is a monthly subscription per café. Call us on 060 31 22 945 and we'll send you an offer and set up a demo.",
 
     "book.e.kicker": "Subscription",
     "book.e.title": "A monthly subscription per café. The first step is a demo.",
@@ -170,7 +177,10 @@ const TEXT = {
     "spot.play": "Pogledaj reklamu",
     "spot.sound": "Uključi zvuk",
     "spot.end.title": "To je Šanko.",
-    "spot.end.text": "Digitalna šankerska knjiga za kafiće i barove. Pogledajte tačno kako radi, korak po korak.",
+    "spot.end.ask": "Želite li pročitati sve o aplikaciji ili pogledati detaljan video?",
+    "spot.end.after": "Sve funkcije, cijene i česta pitanja imate i u tekstu.",
+    "spot.read": "Pročitaj sve o aplikaciji",
+    "spot.next": "Pogledaj detaljan video · 2:10",
     "spot.more": "Sve informacije vezane za „Šanko“ aplikaciju",
     "spot.details": "Pogledaj kako radi",
     "spot.replay": "Pogledaj ponovo",
@@ -190,7 +200,10 @@ const TEXT = {
     "book.kicker": "Sve informacije vezane za „Šanko“ aplikaciju",
     "book.title": "Znajte koliko nedostaje, u čijoj smjeni, <em>istog trenutka.</em>",
     "book.lede": "Šanko zamjenjuje svesku i Excel tabelu na šanku. Konobar na telefonu za par minuta upiše šta je stiglo, šta je potrošeno iz kase i koliko je čega ostalo, pa preda novac. Aplikacija sama izračuna obračun, manjak ili višak, a vi sve vidite na računaru i dobijete poruku na telefon, i kad niste u lokalu.",
-    "book.demo": "Zatražite demo",
+    "book.demo": "Javite se",
+    "book.call.kicker": "Pozovite ili pišite",
+    "book.call.note": "Pozovite ili pošaljite poruku na Viber ili WhatsApp. Dogovorit ćemo demo i poslati vam ponudu.",
+    "book.call.call": "Pozovi",
     "book.faq.go": "Česta pitanja",
     "book.f1": "da konobar nauči aplikaciju",
     "book.f2": "tabela i cijela knjiga šanka je unutra",
@@ -233,6 +246,7 @@ const TEXT = {
 
     "book.r.kicker": "Ko ga koristi",
     "book.r.title": "Tri strane šanka.",
+    "book.r.hint": "Klikni na karticu i pogledaj sva tri prikaza",
     "book.r1": "Konobar",
     "book.r1.on": "Android telefon",
     "book.r2": "Šank",
@@ -322,7 +336,7 @@ const TEXT = {
     "book.q7": "Kako se vodi kafa?",
     "book.q7.a": "Kafa i nes vode se u gramima. Upišete gramažu jedne porcije, a Šanko izračuna koliko je porcija prodano.",
     "book.q8": "Koliko košta?",
-    "book.q8.a": "Šanko je mjesečna pretplata po lokalu. Javite nam se, poslat ćemo vam ponudu i dogovoriti demo.",
+    "book.q8.a": "Šanko je mjesečna pretplata po lokalu. Pozovite nas na 060 31 22 945, poslat ćemo vam ponudu i dogovoriti demo.",
 
     "book.e.kicker": "Pretplata",
     "book.e.title": "Mjesečna pretplata po lokalu. Prvi korak je demo.",
@@ -414,7 +428,20 @@ const TEXT = {
       document.getElementById(r.getAttribute("aria-controls")).hidden = !on;
     }
     if (focus) tab.focus();
+    markSeen(tab);
   }
+
+  // The "click me" hints: a dot on every view not yet opened, a nudge on the
+  // next one, and the margin note fades once all three have been seen.
+  function markSeen(tab) {
+    tab.classList.add("seen");
+    const next = roleTabs.find((r) => !r.classList.contains("seen"));
+    roleTabs.forEach((r) => r.classList.toggle("nudge", r === next));
+    const box = tab.closest(".bk-tabs");
+    if (box) box.classList.toggle("all-seen", !next);
+  }
+  const firstTab = roleTabs.find((r) => r.getAttribute("aria-selected") === "true");
+  if (firstTab) markSeen(firstTab);
   roleTabs.forEach((tab, i) => {
     tab.addEventListener("click", () => selectRole(tab));
     tab.addEventListener("keydown", (e) => {

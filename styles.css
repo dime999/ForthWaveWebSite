@@ -1789,6 +1789,26 @@ main, .footer { position: relative; z-index: 1; }
 }
 .spot-end-text { max-width: 32em; color: var(--mute); font-size: clamp(15px, 1.15vw, 18px); line-height: 1.55; }
 .spot-end .actions { justify-content: center; margin-top: 10px; }
+/* After the ad: read about it, or watch the walkthrough. After the
+   walkthrough (.on-next) only the reading is left to offer. */
+.spot-end-text.n,
+.spot.on-next .spot-end-text:not(.n),
+.spot.on-next .spot-next { display: none; }
+.spot.on-next .spot-end-text.n { display: block; }
+.spot-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 4px;
+  color: var(--mute);
+  font: 500 12px "Martian Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.spot-replay i { font-style: normal; color: var(--yellow); }
+.spot-replay:hover { color: var(--text); }
 
 .spot-skip {
   display: none;
@@ -1843,9 +1863,11 @@ main, .footer { position: relative; z-index: 1; }
   .spot-ctrl svg { width: 19px; height: 19px; }
   .spot-time { display: none; }
   .spot-end { gap: 8px; padding: 12px; }
-  .spot-end img, .spot-end-text { display: none; }
-  .spot-end-title { font-size: 24px; }
-  .spot-end .actions { margin-top: 4px; gap: 10px; }
+  .spot-end img, .spot-end-text, .spot.on-next .spot-end-text.n { display: none; }
+  .spot-end-title { font-size: 22px; }
+  .spot-end .actions { margin-top: 2px; gap: 8px; flex-direction: column; align-items: stretch; }
+  .spot-end .btn { justify-content: space-between; }
+  .spot-replay { margin-top: 0; padding: 2px 4px; font-size: 10px; }
   .spot-end .btn { --off: 3px; height: 40px; gap: 10px; padding: 0 14px; font-size: 14px; }
   .spot-end .btn i { height: 18px; padding-left: 10px; font-size: 14px; }
 }
