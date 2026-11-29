@@ -3,7 +3,7 @@
  *
  * Markup: a [data-spot] box with data-src (1080p) and data-src-sm (720p).
  * - Clicking the big button plays it with sound.
- * - Opening the page at the box's own #id (sanko/#reklama) plays it at
+ * - Opening the page at the box's own #id (sanko/#sanko-video) plays it at
  *   once, muted, because browsers only allow muted autoplay; a large
  *   "sound on" button stays up.
  * - data-after="#id": a "skip to details" link while it plays, and when it
@@ -136,7 +136,10 @@
     if ("autoplay" in box.dataset) {
       box.classList.add("qr");
       play(true);
-    } else if (box.id && location.hash === `#${box.id}`) {
+    } else if (box.id && (location.hash === `#${box.id}` ||
+               // Stari linkovi. Element se više ne zove "reklama", jer blokeri
+               // reklama (EasyList: ###reklama) sakriju sve sa tim id-om.
+               (location.hash === "#reklama" && box.id === "sanko-video"))) {
       box.classList.add("qr");
       requestAnimationFrame(() => box.scrollIntoView({ block: "start" }));
       play(true);
