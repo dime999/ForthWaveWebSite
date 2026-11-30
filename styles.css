@@ -1873,6 +1873,50 @@ main, .footer { position: relative; z-index: 1; }
   color: var(--abyss);
 }
 .spot-choice.watch .spot-choice-ico { background: var(--blue); color: #fff; }
+
+/* The walkthrough is a different video from the ad: its card shows a real
+   frame of the app behind the text, carries a "new video" tag and keeps a
+   blue frame, so it reads as the next thing to watch. */
+.spot-choice.watch {
+  border-color: var(--blue);
+  background:
+    linear-gradient(90deg, rgba(8, 18, 30, 0.94) 25%, rgba(8, 18, 30, 0.5)),
+    url("assets/sanko/detalji/thumb.webp") 70% 40% / cover;
+  padding-top: 24px;
+}
+.spot-choice.watch:hover,
+.spot-choice.watch:focus-visible {
+  background:
+    linear-gradient(90deg, rgba(8, 18, 30, 0.9) 25%, rgba(8, 18, 30, 0.3)),
+    url("assets/sanko/detalji/thumb.webp") 70% 40% / cover;
+}
+.spot-choice-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4px 9px;
+  background: var(--yellow);
+  color: var(--abyss);
+  font: 500 10px/1.2 "Martian Mono", monospace;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.spot-choice-tag::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #d9482b;
+  vertical-align: 1px;
+}
+.spot.ended .spot-choice-tag::before { animation: spot-blink 1.2s ease-in-out 1.2s infinite; }
+@keyframes spot-blink { 50% { opacity: 0.25; } }
+.spot.ended .spot-choice-tag { animation: spot-tag 0.6s var(--ease) 1s backwards; }
+@keyframes spot-tag { from { opacity: 0; transform: translateY(-100%); } }
+.spot-choice.watch small { color: var(--text); }
 .spot-choice-ico svg { width: 22px; height: 22px; fill: currentColor; }
 .spot-choice.read .spot-choice-ico svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .spot-choice b { font-size: 17px; font-weight: 700; line-height: 1.15; }
@@ -1991,6 +2035,14 @@ main, .footer { position: relative; z-index: 1; }
   .spot-choice-ico svg { width: 17px; height: 17px; }
   .spot-choice b { font-size: 13px; }
   .spot-choice small { display: none; }
+  .spot-choice.watch {
+    padding-top: 24px;
+    background:
+      linear-gradient(to top, rgba(8, 18, 30, 0.95) 30%, rgba(8, 18, 30, 0.45)),
+      url("assets/sanko/detalji/thumb.webp") 50% 40% / cover;
+  }
+  .spot-choice-tag { right: 0; padding: 3px 4px; font-size: 8px; letter-spacing: 0.04em; text-align: center; }
+  .spot-choice-tag::before { width: 5px; height: 5px; margin-right: 4px; }
   .spot-choice:hover, .spot-choice:focus-visible { box-shadow: 4px 4px 0 var(--blue); }
 }
 
