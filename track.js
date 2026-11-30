@@ -8,7 +8,7 @@
  *   reklama-start     the ad started playing        reklama-kraj  it played to the end
  *   video2-start      the walkthrough started       video2-kraj   it played to the end
  *   klik-tekst        chose "read about the app"    klik-video2   chose the walkthrough
- *   kontakt-*         tapped call, Viber or WhatsApp (data-track on the link)
+ *   kontakt-*         tapped call or WhatsApp (data-track on the link)
  */
 (() => {
   const ENDPOINT = "https://sanko.goatcounter.com/count";

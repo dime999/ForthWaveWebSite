@@ -1919,7 +1919,7 @@ main, .footer { position: relative; z-index: 1; }
 .spot-choice.watch small { color: var(--text); }
 
 /* After the walkthrough the viewer is as interested as they will get, so
-   the end offers a call, Viber or WhatsApp first, and reading after it. */
+   the end offers a call or WhatsApp first, and reading after it. */
 .spot-call { display: none; gap: 10px; justify-items: center; margin-top: 6px; }
 .spot.on-next .spot-call { display: grid; }
 .spot-call-title { font-size: clamp(15px, 1.2vw, 19px); font-weight: 700; }
@@ -1939,7 +1939,6 @@ main, .footer { position: relative; z-index: 1; }
 }
 .spot-call-btn svg { width: 19px; height: 19px; fill: currentColor; }
 .spot-call-btn.tel { border-color: var(--yellow); background: var(--yellow); color: var(--abyss); }
-.spot-call-btn.viber svg { color: #8f7cff; }
 .spot-call-btn.wa svg { color: #25d366; }
 .spot-call-btn:hover,
 .spot-call-btn:focus-visible { transform: translateY(-3px); border-color: var(--yellow); box-shadow: 4px 4px 0 var(--blue); }
@@ -2075,7 +2074,7 @@ main, .footer { position: relative; z-index: 1; }
   }
   .spot-call { gap: 6px; margin-top: 0; width: 100%; }
   .spot-call-title { font-size: 13px; }
-  .spot-call-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .spot-call-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
   .spot-call-btn { justify-content: center; gap: 5px; height: 36px; padding: 0 4px; font-size: 12px; }
   .spot-call-btn svg { width: 15px; height: 15px; }
   /* After the walkthrough the reading card shrinks to one line. */
