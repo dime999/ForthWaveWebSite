@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Šanko letak A6 za štampariju</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /*
+     * Šanko flyer for the print shop: one A6 page, trim 105 × 148 mm,
+     * 3 mm bleed on every side (page 111 × 154 mm), text kept at least
+     * 5 mm inside the trim. Single sided.
+     */
+    :root {
+      --abyss: #0c1c2d;
+      --yellow: #ffb500;
+      --blue: #0096ff;
+      --text: #e8edf1;
+      --mute: #a9b8c5;
+      --paper: #f5f0e4;
+      --ink: #131a26;
+      --ink-soft: #4f5868;
+      --navy: #142a44;
+      --brass-ink: #8c6a2b;
+    }
+    @page { size: 111mm 154mm; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: "Archivo", system-ui, sans-serif; background: #6b7480; color: var(--ink); }
+
+    .a4 {
+      position: relative;
+      width: 111mm;
+      height: 154mm;
+      margin: 10mm auto;
+      display: grid;
+      grid-template-columns: 111mm;
+      grid-template-rows: 154mm;
+      background: #fff;
+    }
+    @media print {
+      body { background: none; }
+      .a4 { margin: 0; }
+    }
+
+    /* Cut marks: short ticks where the two cuts start and end, and a small
+       cross in the middle. They sit in the white edge, never on a flyer. */
+    .cut { position: absolute; background: #9aa3ad; }
+    .cut.v { left: calc(105mm - 0.1mm); width: 0.2mm; height: 4mm; }
+    .cut.h { top: calc(148.5mm - 0.1mm); height: 0.2mm; width: 4mm; }
+    .cut.t { top: 5mm; } .cut.b { bottom: 5mm; }
+    .cut.l { left: 5mm; } .cut.r { right: 5mm; }
+    .cut.mv { top: calc(148.5mm - 3mm); height: 6mm; }
+    .cut.mh { left: calc(105mm - 3mm); width: 6mm; }
+
+    /* ---------------------------------------------------- One flyer */
+
+    .cell { padding: 0; }
+    .flyer {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      background: var(--paper);
+    }
+
+    /* Top: the bar book page, ruled, with the red margin line. */
+    .page {
+      position: relative;
+      padding: 9mm 9mm 4.6mm 19mm;
+      background: repeating-linear-gradient(to bottom, transparent 0 5.6mm, rgba(35, 64, 122, 0.11) 5.6mm 5.8mm);
+      display: grid;
+      align-content: start;
+      gap: 2.8mm;
+    }
+    .page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 14mm;
+      width: 0.35mm;
+      background: rgba(217, 72, 43, 0.55);
+      box-shadow: 0.9mm 0 0 rgba(217, 72, 43, 0.3);
+    }
+    .brand { display: flex; align-items: center; gap: 2.6mm; }
+    .brand img { width: 11mm; height: 11mm; }
+    .brand b { display: block; font: 900 18pt/1 "Roboto Slab", Georgia, serif; color: var(--navy); }
+    .brand span { display: block; margin-top: 0.4mm; font: 700 11pt/1 "Caveat", cursive; color: var(--brass-ink); }
+
+    h1 {
+      font-size: 14pt;
+      font-weight: 800;
+      font-stretch: 110%;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    h1 em { font-style: normal; color: var(--navy); background: linear-gradient(transparent 58%, rgba(255, 181, 0, 0.75) 58%); }
+    .lede { font-size: 7.4pt; line-height: 1.45; color: var(--ink-soft); }
+
+    .list { list-style: none; display: grid; gap: 1.6mm; }
+    .list li { position: relative; padding-left: 4.6mm; font-size: 7.2pt; line-height: 1.35; color: var(--ink); }
+    .list li b { font-weight: 750; }
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.7mm;
+      width: 2.4mm;
+      height: 1.3mm;
+      border-left: 0.5mm solid var(--brass-ink);
+      border-bottom: 0.5mm solid var(--brass-ink);
+      transform: rotate(-45deg);
+    }
+
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; border-top: 0.25mm dotted rgba(19, 26, 38, 0.45); padding-top: 2.2mm; }
+    .facts b { display: block; font: 900 12pt/1 "Roboto Slab", Georgia, serif; color: var(--navy); }
+    .facts span { display: block; margin-top: 0.8mm; font-size: 5.8pt; line-height: 1.25; color: var(--ink-soft); }
+
+    /* Bottom: the dark FourthWave band with the QR code and the phones. */
+    .band {
+      position: relative;
+      padding: 5mm 9mm 8mm;
+      background:
+        radial-gradient(50mm 30mm at 85% 10%, rgba(0, 150, 255, 0.24), transparent 70%),
+        var(--abyss);
+      color: var(--text);
+      display: grid;
+      grid-template-columns: 27mm 1fr;
+      gap: 2.4mm 4.6mm;
+      align-items: center;
+    }
+    .band .sea { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 14mm; opacity: 0.5; }
+    .band > * { position: relative; }
+    .plate {
+      width: 27mm;
+      height: 27mm;
+      padding: 3.1mm; /* 4 modules of quiet zone */
+      background: var(--yellow);
+      box-shadow: 1.3mm 1.3mm 0 var(--blue);
+    }
+    .plate img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+    .scan-copy { display: grid; gap: 1.6mm; }
+    .scan-copy p.k { font: 500 5.4pt "Martian Mono", monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+    .scan-copy h2 { font-size: 11pt; font-weight: 800; font-stretch: 110%; letter-spacing: -0.01em; line-height: 1.08; }
+    .scan-copy h2 em { font-style: normal; color: var(--yellow); }
+    .scan-copy p.s { display: flex; align-items: center; gap: 1.2mm; font-size: 6.4pt; font-weight: 600; }
+    .scan-copy p.s svg { width: 3.2mm; height: 3.2mm; fill: none; stroke: var(--yellow); stroke-width: 2; }
+
+    .people {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+      padding-top: 2.2mm;
+      border-top: 0.25mm solid rgba(169, 184, 197, 0.3);
+    }
+    .people p { font-size: 6.4pt; font-weight: 600; color: var(--mute); }
+    .people a { display: block; margin-top: 0.4mm; font: 800 10.5pt "Roboto Slab", Georgia, serif; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .foot {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+    }
+    .foot span { font: 500 5.4pt "Martian Mono", monospace; color: var(--mute); }
+    .foot img { width: 19mm; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <div class="a4" id="sheet">
+  </div>
+
+  <template id="flyer">
+    <div class="cell">
+      <article class="flyer">
+        <div class="page">
+          <div class="brand">
+            <img src="../vizitka/sanko-logo.png" alt="">
+            <div><b>Šanko</b><span>digitalna knjiga šanka</span></div>
+          </div>
+          <h1>Znajte koliko nedostaje, u čijoj smjeni, <em>istog trenutka.</em></h1>
+          <p class="lede">Šanko zamjenjuje svesku i Excel tabelu na šanku. Konobar za par minuta upiše ulaz, rashod i stanje, a aplikacija sama izračuna manjak ili višak.</p>
+          <ul class="list">
+            <li><b>Svako ima svoj PIN.</b> Uvijek se zna ko je radio smjenu.</li>
+            <li><b>Greška se vidi na vrijeme,</b> prije nego što se smjena zaključi.</li>
+            <li><b>Gazda dobije poruku</b> i vidi obračun na telefonu ili računaru.</li>
+          </ul>
+          <div class="facts">
+            <div><b>15 min</b><span>da konobar nauči aplikaciju</span></div>
+            <div><b>3</b><span>uređaja: Android, Windows, pregledač</span></div>
+            <div><b>0</b><span>interneta treba za rad u smjeni</span></div>
+          </div>
+        </div>
+
+        <div class="band">
+          <svg class="sea" viewBox="0 0 95 14" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="#0096ff" stroke-width="0.25">
+              <path d="M0 4 C 16 1, 32 7, 48 4 S 80 1, 95 4" opacity="0.5"/>
+              <path d="M0 8 C 16 5, 32 11, 48 8 S 80 5, 95 8" opacity="0.35"/>
+              <path d="M0 12 C 16 9, 32 15, 48 12 S 80 9, 95 12" opacity="0.2"/>
+            </g>
+          </svg>
+          <div class="plate"><img src="../vizitka/qr-reklama-transparent.svg" alt="QR kod: fourthwave.info/reklama"></div>
+          <div class="scan-copy">
+            <p class="k">Skeniraj kod</p>
+            <h2>Pogledaj Šanko za <em>33 sekunde.</em></h2>
+            <p class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Uperi kameru telefona u kod</p>
+          </div>
+          <div class="people">
+            <div><p>Adem Halilović</p><a href="tel:+387603122945">060 31 22 945</a></div>
+            <div><p>Kenan Čosić</p><a href="tel:+38761858900">061 858 900</a></div>
+          </div>
+          <div class="foot">
+            <span>fourthwave.info/sanko · za kafiće i restorane</span>
+            <img src="../vizitka/fourthwave-logo.webp" alt="FourthWave">
+          </div>
+        </div>
+      </article>
+    </div>
+  </template>
+
+  <script>
+    // Four identical flyers, filled in reading order.
+    const sheet = document.getElementById("sheet");
+    const tpl = document.getElementById("flyer");
+    for (let i = 0; i < 1; i++) sheet.prepend(tpl.content.cloneNode(true));
+  </script>
+</body>
+</html>

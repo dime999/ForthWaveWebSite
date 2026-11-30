@@ -1778,8 +1778,126 @@ main, .footer { position: relative; z-index: 1; }
   visibility: hidden;
   transition: opacity 0.5s, visibility 0s 0.5s;
 }
-.spot.ended .spot-end { opacity: 1; visibility: visible; transition: opacity 0.5s; }
+.spot.ended .spot-end {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s;
+  animation: spot-end-open 0.9s var(--ease) backwards;
+}
+.spot-end > * { position: relative; z-index: 1; }
 .spot-end img { width: 64px; height: 64px; border-radius: 16px; }
+
+/* The ending opens like a wave from the middle: the panel spreads out of
+   a circle, two rings in the logo's blue and yellow roll past, and the
+   title, the question and the two choices rise in one after another. */
+@keyframes spot-end-open {
+  from { clip-path: circle(0% at 50% 55%); }
+  to { clip-path: circle(100% at 50% 55%); }
+}
+.spot-end::before,
+.spot-end::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.spot-end::after { border-color: var(--yellow); }
+.spot.ended .spot-end::before { animation: spot-ring 1.6s var(--ease) 0.1s; }
+.spot.ended .spot-end::after { animation: spot-ring 1.6s var(--ease) 0.35s; }
+@keyframes spot-ring {
+  0% { opacity: 0.9; transform: scale(0.2); }
+  100% { opacity: 0; transform: scale(16); }
+}
+@keyframes spot-rise {
+  from { opacity: 0; transform: translateY(22px); }
+}
+@keyframes spot-pop {
+  0% { opacity: 0; transform: translateY(34px) scale(0.9) rotate(-1.5deg); }
+  60% { opacity: 1; transform: translateY(-5px) scale(1.02) rotate(0.3deg); }
+}
+.spot.ended .spot-end img { animation: spot-rise 0.7s var(--ease) 0.15s backwards; }
+.spot.ended .spot-end-title { animation: spot-rise 0.7s var(--ease) 0.25s backwards; }
+.spot.ended .spot-end-text { animation: spot-rise 0.7s var(--ease) 0.35s backwards; }
+.spot.ended .spot-choice { animation: spot-pop 0.85s var(--ease) 0.45s backwards; }
+.spot.ended .spot-choice + .spot-choice { animation-delay: 0.58s; }
+.spot.ended .spot-replay { animation: spot-rise 0.7s var(--ease) 0.85s backwards; }
+
+/* The two choices: cards with a round icon, lifting into the logo's blue
+   offset on hover. A light sweeps across them once they are in, and the
+   video's play button keeps pulsing gently. */
+.spot-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 270px));
+  gap: 16px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.spot.on-next .spot-choices { grid-template-columns: minmax(0, 300px); }
+.spot-choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  overflow: hidden;
+  padding: 16px 18px;
+  border: 1.5px solid rgba(170, 205, 235, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease), border-color 0.3s, background 0.3s, box-shadow 0.35s var(--ease);
+}
+.spot-choice:hover,
+.spot-choice:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--yellow);
+  background: rgba(255, 181, 0, 0.08);
+  box-shadow: 6px 6px 0 var(--blue);
+}
+.spot-choice-ico {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--abyss);
+}
+.spot-choice.watch .spot-choice-ico { background: var(--blue); color: #fff; }
+.spot-choice-ico svg { width: 22px; height: 22px; fill: currentColor; }
+.spot-choice.read .spot-choice-ico svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.spot-choice b { font-size: 17px; font-weight: 700; line-height: 1.15; }
+.spot-choice small {
+  margin-top: 5px;
+  color: var(--mute);
+  font: 500 11px "Martian Mono", monospace;
+  letter-spacing: 0.04em;
+}
+.spot-choice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.spot.ended .spot-choice::after { animation: spot-shine 1.1s var(--ease-soft) 1.2s; }
+.spot.ended .spot-choice + .spot-choice::after { animation-delay: 1.45s; }
+@keyframes spot-shine { to { transform: translateX(120%); } }
+.spot.ended .spot-choice.watch .spot-choice-ico { animation: spot-ping 2.2s ease-out 1.6s infinite; }
+@keyframes spot-ping {
+  0% { box-shadow: 0 0 0 0 rgba(0, 150, 255, 0.6); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(0, 150, 255, 0); }
+}
 .spot-end-title {
   font-size: clamp(28px, 3.4vw, 54px);
   font-stretch: 118%;
@@ -1788,7 +1906,6 @@ main, .footer { position: relative; z-index: 1; }
   line-height: 1;
 }
 .spot-end-text { max-width: 32em; color: var(--mute); font-size: clamp(15px, 1.15vw, 18px); line-height: 1.55; }
-.spot-end .actions { justify-content: center; margin-top: 10px; }
 /* After the ad: read about it, or watch the walkthrough. After the
    walkthrough (.on-next) only the reading is left to offer. */
 .spot-end-text.n,
@@ -1865,11 +1982,16 @@ main, .footer { position: relative; z-index: 1; }
   .spot-end { gap: 8px; padding: 12px; }
   .spot-end img, .spot-end-text, .spot.on-next .spot-end-text.n { display: none; }
   .spot-end-title { font-size: 22px; }
-  .spot-end .actions { margin-top: 2px; gap: 8px; flex-direction: column; align-items: stretch; }
-  .spot-end .btn { justify-content: space-between; }
   .spot-replay { margin-top: 0; padding: 2px 4px; font-size: 10px; }
-  .spot-end .btn { --off: 3px; height: 40px; gap: 10px; padding: 0 14px; font-size: 14px; }
-  .spot-end .btn i { height: 18px; padding-left: 10px; font-size: 14px; }
+  /* Two compact cards side by side: an icon over a short label. */
+  .spot-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 2px; }
+  .spot.on-next .spot-choices { grid-template-columns: minmax(0, 220px); justify-content: center; }
+  .spot-choice { grid-template-columns: 1fr; justify-items: center; row-gap: 6px; padding: 10px 8px; text-align: center; }
+  .spot-choice-ico { grid-row: auto; width: 34px; height: 34px; }
+  .spot-choice-ico svg { width: 17px; height: 17px; }
+  .spot-choice b { font-size: 13px; }
+  .spot-choice small { display: none; }
+  .spot-choice:hover, .spot-choice:focus-visible { box-shadow: 4px 4px 0 var(--blue); }
 }
 
 /* ---------------------------------------------------- Section jump wave */
@@ -1955,6 +2077,10 @@ main, .footer { position: relative; z-index: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .spot-unmute { animation: none; }
+  .spot.ended .spot-end,
+  .spot.ended .spot-end *,
+  .spot.ended .spot-end::before,
+  .spot.ended .spot-end::after { animation: none !important; }
   .btn:hover::before, .btn:focus-visible::before { animation: none; }
   .grain { animation: none; }
   .scene { height: auto !important; }
