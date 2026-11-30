@@ -1917,6 +1917,38 @@ main, .footer { position: relative; z-index: 1; }
 .spot.ended .spot-choice-tag { animation: spot-tag 0.6s var(--ease) 1s backwards; }
 @keyframes spot-tag { from { opacity: 0; transform: translateY(-100%); } }
 .spot-choice.watch small { color: var(--text); }
+
+/* After the walkthrough the viewer is as interested as they will get, so
+   the end offers a call, Viber or WhatsApp first, and reading after it. */
+.spot-call { display: none; gap: 10px; justify-items: center; margin-top: 6px; }
+.spot.on-next .spot-call { display: grid; }
+.spot-call-title { font-size: clamp(15px, 1.2vw, 19px); font-weight: 700; }
+.spot-call-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.spot-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1.5px solid rgba(170, 205, 235, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+}
+.spot-call-btn svg { width: 19px; height: 19px; fill: currentColor; }
+.spot-call-btn.tel { border-color: var(--yellow); background: var(--yellow); color: var(--abyss); }
+.spot-call-btn.viber svg { color: #8f7cff; }
+.spot-call-btn.wa svg { color: #25d366; }
+.spot-call-btn:hover,
+.spot-call-btn:focus-visible { transform: translateY(-3px); border-color: var(--yellow); box-shadow: 4px 4px 0 var(--blue); }
+.spot.ended.on-next .spot-call { animation: spot-pop 0.85s var(--ease) 0.4s backwards; }
+.spot.ended.on-next .spot-call-btn.tel { animation: spot-call-ping 2.4s ease-out 1.6s infinite; }
+@keyframes spot-call-ping {
+  0% { box-shadow: 0 0 0 0 rgba(255, 181, 0, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 12px rgba(255, 181, 0, 0); }
+}
 .spot-choice-ico svg { width: 22px; height: 22px; fill: currentColor; }
 .spot-choice.read .spot-choice-ico svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .spot-choice b { font-size: 17px; font-weight: 700; line-height: 1.15; }
@@ -2041,6 +2073,17 @@ main, .footer { position: relative; z-index: 1; }
       linear-gradient(to top, rgba(8, 18, 30, 0.95) 30%, rgba(8, 18, 30, 0.45)),
       url("assets/sanko/detalji/thumb.webp") 50% 40% / cover;
   }
+  .spot-call { gap: 6px; margin-top: 0; width: 100%; }
+  .spot-call-title { font-size: 13px; }
+  .spot-call-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .spot-call-btn { justify-content: center; gap: 5px; height: 36px; padding: 0 4px; font-size: 12px; }
+  .spot-call-btn svg { width: 15px; height: 15px; }
+  /* After the walkthrough the reading card shrinks to one line. */
+  .spot.on-next .spot-choices { grid-template-columns: 1fr; width: 100%; }
+  .spot.on-next .spot-choice { grid-template-columns: auto auto; justify-content: center; column-gap: 8px; padding: 6px 10px; }
+  .spot.on-next .spot-choice-ico { width: 24px; height: 24px; }
+  .spot.on-next .spot-choice-ico svg { width: 13px; height: 13px; }
+  .spot.on-next .spot-end-title { display: none; }
   .spot-choice-tag { right: 0; padding: 3px 4px; font-size: 8px; letter-spacing: 0.04em; text-align: center; }
   .spot-choice-tag::before { width: 5px; height: 5px; margin-right: 4px; }
   .spot-choice:hover, .spot-choice:focus-visible { box-shadow: 4px 4px 0 var(--blue); }
