@@ -5,17 +5,11 @@
  *  2. Smooth wheel scrolling (native scroll underneath, so sticky works)
  *  3. One frame loop: the sea, the hero logo, every scroll scene
  *  4. Reveals, nav state, service previews
- *  5. Dialogs and the contact form
+ *  5. Dialogs (the showreel)
  *
  * Scroll scenes are sections with data-scene. Each frame they get
  * --p (0..1 through the section) and --e (eased); styles.css does the rest.
  */
-
-/*
- * Where contact form messages go. Leave empty until the address is decided;
- * the form then says that email is not set up yet instead of pretending.
- */
-const CONTACT_EMAIL = "";
 
 /* ================================================================ Texts */
 
@@ -41,13 +35,13 @@ const TEXT = {
     "spot.replay": "Watch again",
     "spot.skip": "Skip to the details",
     "nav.services": "Services",
-    "nav.work": "Work",
+    "nav.video": "Video",
     "nav.contact": "Contact",
-    "cta.talk": "Contact us",
+    "cta.talk": "Message us",
+    "cta.call": "Call us",
 
-    "hero.title": ["Web, apps", "and video.", "<em>All from</em>", "<em>one room.</em>"],
-    "hero.lede": "FourthWave is a studio of four. We design and code websites, build mobile apps, edit video and run campaigns. No middlemen and no broken telephone, from the first call to launch you work directly with the people building your product.",
-    "hero.work": "See our work",
+    "hero.title": ["Lift your", "business", "<em>to the crest</em>", "<em>of the wave.</em>"],
+    "hero.kicker": "Everything your business needs",
 
 
     "svc.title": ["What we", "<em>work on.</em>"],
@@ -59,10 +53,16 @@ const TEXT = {
     "svc.video.d": "Reels, ads and promo videos that hold attention. We turn raw footage into a story ready for every platform.",
     "svc.marketing": "Digital Marketing",
     "svc.marketing.d": "Social media content and paid campaigns that bring real enquiries, not just likes.",
+    "svc.lede": "Everything your business needs online, from one team.",
+    "svc.photo": "Photography",
+    "svc.photo.d": "Professional photos of dishes, products and spaces, turned into a menu, a catalogue or posts for social media.",
+    "foto.kicker": "From our work · photography and menu",
+    "foto.title": ["Dishes that", "<em>sell themselves.</em>"],
+    "foto.lede": "We photographed a restaurant's dishes and turned the shots into a complete menu. A good photo on the menu and on social media is often the first thing a guest tastes.",
+    "foto.prev": "Previous photo",
+    "foto.next": "Next photo",
 
-    "web.title": ["Fast sites", "you control", "<em>yourselves.</em>"],
 
-    "mobile.title": ["Apps built", "<em>for real life.</em>"],
 
     "video.title": ["We edit reels,", "ads and", "<em>promo</em>", "<em>videos.</em>"],
     "video.play": "Watch with sound",
@@ -94,38 +94,16 @@ const TEXT = {
 
 
     "contact.title": ["Got an", "idea?", "<em>Let's talk.</em>"],
-    "contact.lede": "Write briefly what you're working on. You don't need a finished plan, a rough idea is quite enough. We get back quickly with a few concrete questions or a suggestion for a short call.",
+    "contact.lede": "You don't need a finished plan, a rough idea is quite enough. Send us a message on WhatsApp or give us a call.",
+    "contact.wa": "A message is ready, just tap send",
+    "contact.call": "Call us, Adem picks up",
 
-    "form.name": "Your name",
-    "form.name.ph": "First and last name",
-    "form.name.err": "Please enter your name.",
-    "form.email": "Your email",
-    "form.email.ph": "name@example.com",
-    "form.email.err": "That email doesn't look right. Try something like name@example.com.",
-    "form.service": "What do you need?",
-    "form.c.web": "Web development",
-    "form.c.mobile": "Mobile app",
-    "form.c.video": "Video editing",
-    "form.c.marketing": "Marketing",
-    "form.multi": "A bit of everything",
-    "form.service.err": "Pick one, even if you're not sure yet.",
-    "form.message": "About the project",
-    "form.message.ph": "Briefly describe what you want to achieve...",
-    "form.message.err": "A couple of sentences helps us a lot (at least 20 characters).",
-    "form.send": "Send message",
-    "form.offline": "The form isn't connected to email yet, so this message wasn't sent. Please try again a little later.",
-    "form.ready": "Your email app should open with the message filled in. Just hit send.",
 
     "footer.line": "FourthWave, a small studio for big ideas. Web, apps, video and marketing.",
     "footer.explore": "Navigation",
     "footer.follow": "Social media (soon)",
     "footer.top": "Back to top",
 
-    "project.visit": "Visit website",
-    "project.soon": "We're writing up this project. Check back soon.",
-    "project.web": "Website",
-    "project.app": "Mobile app",
-    "project.finance": "Personal finance app",
   },
 
   bs: {
@@ -148,13 +126,13 @@ const TEXT = {
     "spot.replay": "Pogledaj ponovo",
     "spot.skip": "Preskoči na detalje",
     "nav.services": "Usluge",
-    "nav.work": "Radovi",
+    "nav.video": "Video",
     "nav.contact": "Kontakt",
     "cta.talk": "Pišite nam",
+    "cta.call": "Pozovite nas",
 
-    "hero.title": ["Web, aplikacije", "i video.", "<em>Sve iz</em>", "<em>jedne sobe.</em>"],
-    "hero.lede": "FourthWave je studio od četvero ljudi. Dizajniramo i kodiramo web stranice, pravimo mobilne aplikacije, montiramo video i vodimo kampanje. Bez posrednika i gluhe telefonije, od prvog poziva do objave radite direktno s ljudima koji prave vaš proizvod.",
-    "hero.work": "Pogledajte radove",
+    "hero.title": ["Podignite", "svoj biznis", "<em>na vrh</em>", "<em>talasa.</em>"],
+    "hero.kicker": "Sve što vašem biznisu treba",
 
 
     "svc.title": ["Čime se", "<em>bavimo.</em>"],
@@ -166,10 +144,16 @@ const TEXT = {
     "svc.video.d": "Reelsi, reklame i promo videi koji drže pažnju. Od sirovog materijala pravimo priču spremnu za svaku mrežu.",
     "svc.marketing": "Digitalni marketing",
     "svc.marketing.d": "Sadržaj za društvene mreže i plaćene kampanje koje donose konkretne upite, a ne samo lajkove.",
+    "svc.lede": "Sve što vašem biznisu treba na internetu, od jednog tima.",
+    "svc.photo": "Fotografija",
+    "svc.photo.d": "Profesionalno fotografisanje jela, proizvoda i prostora, a od tih slika jelovnik, katalog ili objave za mreže.",
+    "foto.kicker": "Iz našeg rada · fotografija i jelovnik",
+    "foto.title": ["Jela koja", "<em>prodaju sama.</em>"],
+    "foto.lede": "Fotografisali smo jela jednog restorana i od tih slika napravili cijeli jelovnik. Dobra slika na meniju i na mrežama je često prvo što gost proba.",
+    "foto.prev": "Prethodna slika",
+    "foto.next": "Sljedeća slika",
 
-    "web.title": ["Brze", "stranice koje", "sami", "<em>kontrolišete.</em>"],
 
-    "mobile.title": ["Aplikacije", "pravljene", "<em>za stvarni</em>", "<em>život.</em>"],
 
     "video.title": ["Montiramo", "reelse,", "reklame i", "<em>promo videe.</em>"],
     "video.play": "Pogledaj sa zvukom",
@@ -201,38 +185,16 @@ const TEXT = {
 
 
     "contact.title": ["Imate", "ideju?", "<em>Hajde da</em>", "<em>pričamo.</em>"],
-    "contact.lede": "Napišite ukratko na čemu radite. Ne morate imati spreman plan, i gruba ideja je sasvim dovoljna. Javljamo se brzo s par konkretnih pitanja ili prijedlogom za kratki poziv.",
+    "contact.lede": "Ne morate imati spreman plan, i gruba ideja je sasvim dovoljna. Pošaljite nam poruku na WhatsApp ili nas pozovite.",
+    "contact.wa": "Poruka je spremna, samo pritisnite pošalji",
+    "contact.call": "Pozovite, javlja se Adem",
 
-    "form.name": "Vaše ime",
-    "form.name.ph": "Ime i prezime",
-    "form.name.err": "Molimo upišite svoje ime.",
-    "form.email": "Vaš email",
-    "form.email.ph": "ime@primjer.com",
-    "form.email.err": "Ovaj email ne izgleda ispravno. Probajte nešto poput ime@primjer.com.",
-    "form.service": "Šta vam treba?",
-    "form.c.web": "Web razvoj",
-    "form.c.mobile": "Mobilna aplikacija",
-    "form.c.video": "Video montaža",
-    "form.c.marketing": "Marketing",
-    "form.multi": "Pomalo od svega",
-    "form.service.err": "Odaberite jedno, čak i ako još niste sigurni.",
-    "form.message": "O projektu",
-    "form.message.ph": "Ukratko opišite šta želite postići...",
-    "form.message.err": "Par rečenica nam mnogo znači (najmanje 20 znakova).",
-    "form.send": "Pošalji poruku",
-    "form.offline": "Forma još nije povezana s emailom, pa ova poruka nije poslana. Pokušajte malo kasnije.",
-    "form.ready": "Vaša email aplikacija bi se trebala otvoriti s popunjenom porukom. Samo pritisnite pošalji.",
 
     "footer.line": "FourthWave, mali studio za velike ideje. Web, aplikacije, video i marketing.",
     "footer.explore": "Navigacija",
     "footer.follow": "Društvene mreže (uskoro)",
     "footer.top": "Na vrh",
 
-    "project.visit": "Posjeti stranicu",
-    "project.soon": "Opis ovog projekta pripremamo. Navratite uskoro.",
-    "project.web": "Web stranica",
-    "project.app": "Mobilna aplikacija",
-    "project.finance": "Aplikacija za lične finansije",
   },
 };
 
@@ -240,13 +202,6 @@ const TEXT = {
  * Project details for the dialogs. Only what is known is filled in; an empty
  * description shows the "coming soon" line, an empty url hides the button.
  */
-const PROJECTS = {
-  perfectcv: { kind: "web", title: "PerfectCV", category: "project.web", image: "assets/content/web-perfectcv.jpg", alt: "Home page of the PerfectCV website.", description: "", url: "" },
-  shift: { kind: "web", title: "SHIFT", category: "project.web", image: "assets/content/web-shift.jpg", alt: "Home page of the SHIFT website.", description: "", url: "" },
-  // The app's real name is not known yet.
-  finance: { kind: "mobile", titleKey: "project.finance", category: "project.app", image: "assets/content/mobile-finance.jpg", alt: "Home screen of a personal finance app.", description: "", url: "" },
-  "shift-app": { kind: "mobile", title: "SHIFT", category: "project.app", image: "assets/content/mobile-shift.jpg", alt: "Check-in screen of the SHIFT app.", description: "", url: "" },
-};
 
 (() => {
   const root = document.documentElement;
@@ -283,6 +238,7 @@ const PROJECTS = {
       el.innerHTML = Array.isArray(value) ? renderLines(value) : value;
     });
     $$("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    $$("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     try { localStorage.setItem("fw-lang", lang); } catch {}
   }
@@ -453,9 +409,9 @@ const PROJECTS = {
     heroBox = { start, end };
     heroLogo.style.width = `${start.w}px`;
 
-    // Phones: the web screens and the app phones go under the text, so
-    // styles.css needs to know where the text ends.
-    $$(".web .scene-text, .mobile .scene-text, .product-copy").forEach((el) => {
+    // Phones: the Šanko devices go under the text, so styles.css needs to
+    // know where the text ends.
+    $$(".product-copy").forEach((el) => {
       el.parentElement.style.setProperty("--text-end", `${el.offsetTop + el.offsetHeight}px`);
     });
 
@@ -623,6 +579,12 @@ const PROJECTS = {
     heroLogo.style.transform = `translate3d(${(cx - w / 2).toFixed(1)}px, ${(cy - (w * RATIO) / 2).toFixed(1)}px, 0) scale(${((w / start.w) * breathe).toFixed(4)})`;
     glow.style.opacity = ((glowAmp + 0.22 * done + born * 0.35 * (1 - tear)) * (1 - m * 0.7)).toFixed(3);
 
+    // The live wave under the headline rises with the scroll and leans
+    // toward the pointer.
+    hero.style.setProperty("--hp", m.toFixed(4));
+    hero.style.setProperty("--mx", pmx.toFixed(4));
+    hero.style.setProperty("--my", pmy.toFixed(4));
+
     // On phones the logo passes through the headline's space, so the words
     // wait until it has nearly settled.
     if (p > (narrow ? 0.6 : 0.3)) heroCopy.classList.add("in");
@@ -748,10 +710,7 @@ const PROJECTS = {
       s.el.style.setProperty("--p", p.toFixed(4));
       s.el.style.setProperty("--in", easeOut(s.vin).toFixed(4));
 
-      if (s.name === "web") {
-        s.el.style.setProperty("--e", easeOut(step(p, 0, 0.55)).toFixed(4));
-        s.el.style.setProperty("--e2", easeOut(step(p, 0.12, 0.7)).toFixed(4));
-      } else if (s.name === "video") {
+      if (s.name === "video") {
         s.el.style.setProperty("--e", easeInOut(step(p, 0.08, 0.62)).toFixed(4));
         const onScreen = r.top < vh && r.bottom > 0;
         if (onScreen !== videoPlaying) {
@@ -773,14 +732,17 @@ const PROJECTS = {
     const heroBottom = hero.getBoundingClientRect().bottom;
     bar.classList.toggle("docked", reduceMotion || heroBottom < vh * 0.55);
     bar.classList.toggle("solid", heroBottom < vh * 0.55);
+    document.body.classList.toggle("past-hero", heroBottom < vh * 0.55);
+    root.style.setProperty("--read", (window.scrollY / Math.max(1, maxScroll())).toFixed(4));
 
     const mid = vh * 0.5;
     let section = "";
-    for (const id of ["services", "web", "mobile", "video", "sanko", "sanko-app", "contact"]) {
+    for (const id of ["services", "video", "sanko", "sanko-app", "contact"]) {
       const r = document.getElementById(id).getBoundingClientRect();
       if (r.top <= mid && r.bottom > mid) section = id;
     }
-    const nav = ["web", "mobile", "video"].includes(section) ? "web" : section === "sanko-app" ? "sanko" : section;
+    const nav = section === "sanko-app" ? "sanko" : section;
+    document.body.classList.toggle("at-contact", section === "contact");
     if (nav !== currentNav) {
       currentNav = nav;
       navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${nav}`));
@@ -930,7 +892,7 @@ const PROJECTS = {
   // the phone layout places the logo above it, so measure again then.
   if ("ResizeObserver" in window) {
     const ro = new ResizeObserver(() => measure());
-    [heroCopy, ...$$(".web .scene-text, .mobile .scene-text, .product-copy")].forEach((el) => ro.observe(el));
+    [heroCopy, ...$$(".product-copy")].forEach((el) => ro.observe(el));
   }
   if (location.hash) {
     const target = document.getElementById(location.hash.slice(1));
@@ -962,7 +924,7 @@ const PROJECTS = {
     });
   }
 
-  /* ===================================== 4. Reveals and service previews */
+  /* ================================ 4. Reveals, service cards, the slider */
 
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -973,41 +935,91 @@ const PROJECTS = {
   }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
   $$(".rv").forEach((el) => io.observe(el));
 
+  /* ---- Service cards lean toward the pointer, and the light follows it. */
   if (finePointer && !reduceMotion) {
-    const preview = $("#svcPreview");
-    const img = $("img", preview);
-    let tx = 0;
-    let ty = 0;
-    let cx = 0;
-    let cy = 0;
-    let follow = 0;
-    const move = () => {
-      cx += (tx - cx) * 0.16;
-      cy += (ty - cy) * 0.16;
-      preview.style.left = `${cx}px`;
-      preview.style.top = `${cy}px`;
-      follow = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5 ? requestAnimationFrame(move) : 0;
-    };
-    $$(".svc").forEach((svc) => {
-      svc.addEventListener("pointerenter", (e) => {
-        if (!preview.classList.contains("on")) { cx = tx = e.clientX + 170; cy = ty = e.clientY; }
-        img.src = svc.dataset.img;
-        preview.classList.add("on");
+    $$(".svc-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--ry", `${((x - 0.5) * 10).toFixed(2)}deg`);
+        card.style.setProperty("--rx", `${((0.5 - y) * 8).toFixed(2)}deg`);
+        card.style.setProperty("--lx", `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty("--ly", `${(y * 100).toFixed(1)}%`);
       });
-      svc.addEventListener("pointermove", (e) => {
-        tx = e.clientX + 170;
-        ty = e.clientY;
-        if (!follow) follow = requestAnimationFrame(move);
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--rx", "0deg");
       });
-      svc.addEventListener("pointerleave", () => preview.classList.remove("on"));
     });
   }
+
+  /* ---- The photo slider: a 3D carousel that turns on its own every few
+     seconds, pauses under the pointer or when off screen, and follows
+     arrows, swipes, a click on a side photo and the arrow keys. */
+  $$("[data-slider]").forEach((slider) => {
+    const slides = $$(".foto-slide", slider);
+    const count = $(".foto-count b", slider);
+    const bar = $(".foto-bar i", slider);
+    const n = slides.length;
+    const DELAY = 3200;
+    let at = 0;
+    let started = performance.now();
+    let paused = false;
+    let visible = false;
+
+    function show(i) {
+      at = (i + n) % n;
+      slides.forEach((el, k) => {
+        let d = k - at;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        el.style.setProperty("--d", d);
+        el.style.setProperty("--ad", Math.abs(d));
+        el.classList.toggle("on", d === 0);
+        el.classList.toggle("far", Math.abs(d) > 3);
+      });
+      count.textContent = String(at + 1).padStart(2, "0");
+      started = performance.now();
+    }
+
+    function tick(now) {
+      if (!paused && visible && !reduceMotion) {
+        const f = (now - started) / DELAY;
+        bar.style.transform = `scaleX(${Math.min(1, f).toFixed(4)})`;
+        if (f >= 1) show(at + 1);
+      } else {
+        started = now - (parseFloat(bar.style.transform.slice(7)) || 0) * DELAY;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    $$(".foto-arrow", slider).forEach((b) => b.addEventListener("click", () => show(at + Number(b.dataset.dir))));
+    slides.forEach((el, k) => el.addEventListener("click", () => { if (k !== at) show(k); }));
+    slider.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
+    slider.addEventListener("pointerleave", () => { paused = false; });
+    slider.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") show(at + 1);
+      if (e.key === "ArrowLeft") show(at - 1);
+    });
+    let downX = null;
+    slider.addEventListener("pointerdown", (e) => { downX = e.clientX; });
+    slider.addEventListener("pointerup", (e) => {
+      if (downX === null) return;
+      const dx = e.clientX - downX;
+      downX = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.3 }).observe(slider);
+    show(0);
+    requestAnimationFrame(tick);
+  });
 
   $("#year").textContent = new Date().getFullYear();
 
 
 
-  /* ================================================ 5. Dialogs and form */
+  /* ===================================================== 5. Dialogs */
 
   function openDialog(dialog) {
     gliding = false;
@@ -1025,23 +1037,24 @@ const PROJECTS = {
     });
   });
 
-  const projectDialog = $("#projectDialog");
-  $$("[data-project]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const project = PROJECTS[button.dataset.project];
-      if (!project) return;
-      const media = $("#projectMedia");
-      media.className = `project-media ${project.kind}`;
-      media.replaceChildren(Object.assign(new Image(), { src: project.image, alt: project.alt }));
-      $("#projectCategory").textContent = t(project.category);
-      $("#projectTitle").textContent = project.titleKey ? t(project.titleKey) : project.title;
-      $("#projectDescription").textContent = project.description || t("project.soon");
-      const link = $("#projectLink");
-      link.hidden = !project.url;
-      if (project.url) link.href = project.url;
-      openDialog(projectDialog);
+  /* ---- Magnetic buttons: with a mouse, buttons lean toward the pointer
+     and spring back when it leaves. */
+  if (finePointer && !reduceMotion) {
+    $$(".btn, .reach-card, .wa-float, .spot-call-btn").forEach((el) => {
+      const pull = el.matches(".reach-card") ? 0.12 : 0.28;
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        el.style.setProperty("--mag", `${(dx * pull).toFixed(1)}px ${(dy * pull).toFixed(1)}px`);
+        el.classList.add("mag");
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.setProperty("--mag", "0px 0px");
+        el.classList.toggle("mag", false);
+      });
     });
-  });
+  }
 
   const videoDialog = $("#videoDialog");
   $("[data-video]").addEventListener("click", () => {
@@ -1053,48 +1066,4 @@ const PROJECTS = {
     videoPlaying = false;
   });
 
-  const form = $("#contactForm");
-  const notice = $("#contactNotice");
-  const fields = $$(".field", form);
-
-  function checkField(field) {
-    let ok;
-    if (field.matches(".choice")) {
-      ok = Boolean(form.elements.service.value);
-    } else {
-      const input = $("input, textarea", field);
-      const min = input.minLength > 0 ? input.minLength : 1;
-      ok = input.checkValidity() && input.value.trim().length >= min;
-    }
-    field.classList.toggle("invalid", !ok);
-    $(".error", field).hidden = ok;
-    return ok;
-  }
-
-  fields.forEach((field) => {
-    field.addEventListener("focusout", () => { if (!field.matches(".choice")) checkField(field); });
-    field.addEventListener("input", () => { if (field.classList.contains("invalid")) checkField(field); });
-    field.addEventListener("change", () => { if (field.classList.contains("invalid")) checkField(field); });
-  });
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const results = fields.map(checkField);
-    const firstBad = results.indexOf(false);
-    if (firstBad >= 0) {
-      $("input, textarea", fields[firstBad])?.focus();
-      return;
-    }
-    notice.hidden = false;
-    if (!CONTACT_EMAIL) {
-      notice.textContent = t("form.offline");
-      return;
-    }
-    // Opens the visitor's email app with the message ready to send.
-    const data = new FormData(form);
-    const subject = `New project: ${data.get("service")}, ${data.get("name")}`;
-    const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    notice.textContent = t("form.ready");
-  });
 })();

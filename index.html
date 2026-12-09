@@ -4,14 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FourthWave</title>
-  <meta name="description" content="FourthWave is a studio of four in web development, mobile apps, video editing and social media marketing.">
+  <meta name="description" content="FourthWave: sve što vašem biznisu treba. Web stranice, aplikacije, video i digitalni marketing.">
   <meta name="theme-color" content="#0c1c2d">
+  <!-- What WhatsApp, Facebook and Viber show when the link is shared. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fourthwave.info/">
+  <meta property="og:site_name" content="FourthWave">
+  <meta property="og:title" content="FourthWave · Podignite svoj biznis na vrh talasa">
+  <meta property="og:description" content="Sve što vašem biznisu treba: web stranice, aplikacije, video i digitalni marketing.">
+  <meta property="og:image" content="https://fourthwave.info/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="bs_BA">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/logo/logo.png">
   <link rel="preload" as="image" href="assets/logo/wave.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=37">
 </head>
 <body>
   <!--
@@ -29,7 +40,7 @@
     </a>
     <nav class="bar-nav" aria-label="Main">
       <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#web" data-i18n="nav.work">Work</a>
+      <a href="#video" data-i18n="nav.video">Video</a>
       <a href="#sanko">Šanko</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -38,7 +49,7 @@
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="bs" aria-pressed="false">BS</button>
       </div>
-      <a class="btn sm" href="#contact"><span data-i18n="cta.talk">Contact us</span></a>
+      <a class="btn sm" href="https://wa.me/387603122945?text=Zdravo%21%20Zanima%20me%20saradnja%20sa%20FourthWave." target="_blank" rel="noopener" data-track="kontakt-whatsapp-traka"><span data-i18n="cta.talk">Contact us</span></a>
     </div>
   </header>
 
@@ -60,13 +71,21 @@
         </div>
 
 
+        <!-- The live wave: the logo's wave, big and blue, rolls in under the
+             headline once the logo has settled, sways on its own, leans
+             toward the pointer and rises as you scroll. -->
+        <div class="hero-sea" aria-hidden="true">
+          <span class="hero-wave back"></span>
+          <span class="hero-wave front"></span>
+        </div>
+
         <div class="hero-copy" id="heroCopy">
-          <h1 class="display" data-i18n="hero.title">Web, apps and video. All from one room.</h1>
+          <h1 class="display" data-i18n="hero.title">Lift your business to the crest of the wave.</h1>
           <div class="hero-side">
-            <p class="lede" data-i18n="hero.lede"></p>
+            <p class="hero-kicker mono" data-i18n="hero.kicker">Everything your business needs</p>
             <div class="actions">
-              <a class="btn" href="#contact"><span data-i18n="cta.talk">Contact us</span><i aria-hidden="true">→</i></a>
-              <a class="btn ghost" href="#web"><span data-i18n="hero.work">See the work</span><i aria-hidden="true">↓</i></a>
+              <a class="btn wa" href="https://wa.me/387603122945?text=Zdravo%21%20Zanima%20me%20saradnja%20sa%20FourthWave." target="_blank" rel="noopener" data-track="kontakt-whatsapp-uvod"><span>WhatsApp</span><i aria-hidden="true">↗</i></a>
+              <a class="btn ghost" href="tel:+387603122945" data-track="kontakt-poziv-uvod"><span data-i18n="cta.call">Call us</span><i aria-hidden="true">→</i></a>
             </div>
           </div>
         </div>
@@ -76,85 +95,76 @@
       </div>
     </section>
 
+    <!-- 01 · Services: five cards that rise and unfold in 3D as they come
+         into view, and tilt toward the pointer. -->
     <section class="services" id="services" data-sea="0.3">
       <header class="sec-head rv">
         <h2 class="h2" data-i18n="svc.title"></h2>
+        <p class="lede" data-i18n="svc.lede"></p>
       </header>
-      <ol class="svc-list">
-        <li class="rv"><a class="svc" href="#web" data-img="assets/sections/web-wide.webp?v=3">
-          <span class="svc-n mono">01</span>
-          <span class="svc-name" data-i18n="svc.web">Web Development</span>
-          <span class="svc-desc" data-i18n="svc.web.d"></span>
-          <span class="svc-go" aria-hidden="true">→</span>
-        </a></li>
-        <li class="rv"><a class="svc" href="#mobile" data-img="assets/sections/mobile-wide.webp?v=3">
-          <span class="svc-n mono">02</span>
-          <span class="svc-name" data-i18n="svc.mobile">Mobile Development</span>
-          <span class="svc-desc" data-i18n="svc.mobile.d"></span>
-          <span class="svc-go" aria-hidden="true">→</span>
-        </a></li>
-        <li class="rv"><a class="svc" href="#video" data-img="assets/sections/video-wide.webp?v=3">
-          <span class="svc-n mono">03</span>
-          <span class="svc-name" data-i18n="svc.video">Video Editing</span>
-          <span class="svc-desc" data-i18n="svc.video.d"></span>
-          <span class="svc-go" aria-hidden="true">→</span>
-        </a></li>
-        <li class="rv"><a class="svc" href="#contact" data-img="assets/sections/marketing-wide.webp?v=3">
-          <span class="svc-n mono">04</span>
-          <span class="svc-name" data-i18n="svc.marketing">Digital Marketing</span>
-          <span class="svc-desc" data-i18n="svc.marketing.d"></span>
-          <span class="svc-go" aria-hidden="true">→</span>
-        </a></li>
-      </ol>
-      <div class="svc-preview" id="svcPreview" aria-hidden="true"><img alt=""></div>
-    </section>
-
-    <!-- 02 · Web: screens tilt up out of the sea and straighten -->
-    <section class="scene web" id="web" data-scene="web" data-sea="0.45">
-      <div class="sticky">
-        <div class="scene-bg" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 760px)" srcset="assets/sections/web-tall.webp?v=3">
-            <img src="assets/sections/web-wide.webp?v=3" alt="" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="scene-text rv">
-          <h2 class="h2" data-i18n="web.title"></h2>
-        </div>
-        <div class="screens">
-          <button class="screen s1" type="button" data-project="perfectcv">
-            <span class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><b>perfectcv</b></span>
-            <img src="assets/content/web-perfectcv.jpg" alt="Home page of the PerfectCV website." loading="lazy">
-            <span class="screen-tag mono">PerfectCV <i aria-hidden="true">↗</i></span>
-          </button>
-          <button class="screen s2" type="button" data-project="shift">
-            <span class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><b>shift</b></span>
-            <img src="assets/content/web-shift.jpg" alt="Home page of the SHIFT website." loading="lazy">
-            <span class="screen-tag mono">SHIFT <i aria-hidden="true">↗</i></span>
-          </button>
-        </div>
+      <div class="svc-grid">
+        <a class="svc-card svc-web rv" href="#contact" style="--i:0; --img:url('assets/sections/web-wide.webp?v=3')">
+          <span class="svc-bg" aria-hidden="true"></span>
+          <span class="svc-top"><span class="svc-n mono">01</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 14l-2 2 2 2M16 14l2 2-2 2M13.5 13l-3 6"/></svg></span></span>
+          <span class="svc-body"><b class="svc-name" data-i18n="svc.web"></b><span class="svc-desc" data-i18n="svc.web.d"></span></span>
+          <span class="svc-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="svc-card svc-mobile rv" href="#sanko-app" style="--i:1; --img:url('assets/sections/mobile-wide.webp?v=3')">
+          <span class="svc-bg" aria-hidden="true"></span>
+          <span class="svc-top"><span class="svc-n mono">02</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3M11 18.5h2"/></svg></span></span>
+          <span class="svc-body"><b class="svc-name" data-i18n="svc.mobile"></b><span class="svc-desc" data-i18n="svc.mobile.d"></span></span>
+          <span class="svc-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="svc-card svc-video rv" href="#video" style="--i:2; --img:url('assets/sections/video-wide.webp?v=3')">
+          <span class="svc-bg" aria-hidden="true"></span>
+          <span class="svc-top"><span class="svc-n mono">03</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span></span>
+          <span class="svc-body"><b class="svc-name" data-i18n="svc.video"></b><span class="svc-desc" data-i18n="svc.video.d"></span></span>
+          <span class="svc-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="svc-card svc-marketing rv" href="#contact" style="--i:3; --img:url('assets/sections/marketing-wide.webp?v=3')">
+          <span class="svc-bg" aria-hidden="true"></span>
+          <span class="svc-top"><span class="svc-n mono">04</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></span></span>
+          <span class="svc-body"><b class="svc-name" data-i18n="svc.marketing"></b><span class="svc-desc" data-i18n="svc.marketing.d"></span></span>
+          <span class="svc-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="svc-card svc-photo rv" href="#foto" style="--i:4; --img:url('assets/sections/foto-wide.webp')">
+          <span class="svc-bg" aria-hidden="true"></span>
+          <span class="svc-top"><span class="svc-n mono">05</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></span>
+          <span class="svc-body"><b class="svc-name" data-i18n="svc.photo"></b><span class="svc-desc" data-i18n="svc.photo.d"></span></span>
+          <span class="svc-go" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
 
-    <!-- 03 · Mobile: two phones pass each other -->
-    <section class="scene mobile" id="mobile" data-scene="mobile" data-sea="0.35">
-      <div class="sticky">
-        <div class="scene-bg" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 760px)" srcset="assets/sections/mobile-tall.webp?v=3">
-            <img src="assets/sections/mobile-wide.webp?v=3" alt="" loading="lazy" decoding="async">
-          </picture>
+    <!-- 01b · Photography: the dishes we shot for a restaurant's menu, in a
+         slider that turns on its own (main.js: the slider). -->
+    <section class="foto" id="foto" data-sea="0.25">
+      <header class="sec-head foto-head rv">
+        <p class="spot-kicker mono"><span data-i18n="foto.kicker">From our work</span></p>
+        <h2 class="h2" data-i18n="foto.title"></h2>
+        <p class="lede" data-i18n="foto.lede"></p>
+      </header>
+      <div class="foto-slider rv" data-slider aria-roledescription="carousel">
+        <div class="foto-track">
+          <figure class="foto-slide"><img src="assets/content/foto/01-m.webp?v=2" srcset="assets/content/foto/01-s.webp?v=2 600w, assets/content/foto/01-m.webp?v=2 900w, assets/content/foto/01.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/02-m.webp?v=2" srcset="assets/content/foto/02-s.webp?v=2 600w, assets/content/foto/02-m.webp?v=2 900w, assets/content/foto/02.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/03-m.webp?v=2" srcset="assets/content/foto/03-s.webp?v=2 600w, assets/content/foto/03-m.webp?v=2 900w, assets/content/foto/03.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/04-m.webp?v=2" srcset="assets/content/foto/04-s.webp?v=2 600w, assets/content/foto/04-m.webp?v=2 900w, assets/content/foto/04.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/05-m.webp?v=2" srcset="assets/content/foto/05-s.webp?v=2 600w, assets/content/foto/05-m.webp?v=2 900w, assets/content/foto/05.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" loading="lazy" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/06-m.webp?v=2" srcset="assets/content/foto/06-s.webp?v=2 600w, assets/content/foto/06-m.webp?v=2 900w, assets/content/foto/06.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" loading="lazy" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/07-m.webp?v=2" srcset="assets/content/foto/07-s.webp?v=2 600w, assets/content/foto/07-m.webp?v=2 900w, assets/content/foto/07.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" loading="lazy" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/08-m.webp?v=2" srcset="assets/content/foto/08-s.webp?v=2 600w, assets/content/foto/08-m.webp?v=2 900w, assets/content/foto/08.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" loading="lazy" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/09-m.webp?v=2" srcset="assets/content/foto/09-s.webp?v=2 600w, assets/content/foto/09-m.webp?v=2 900w, assets/content/foto/09.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" loading="lazy" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/10-m.webp?v=2" srcset="assets/content/foto/10-s.webp?v=2 600w, assets/content/foto/10-m.webp?v=2 900w, assets/content/foto/10.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" loading="lazy" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/11-m.webp?v=2" srcset="assets/content/foto/11-s.webp?v=2 600w, assets/content/foto/11-m.webp?v=2 900w, assets/content/foto/11.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/12-m.webp?v=2" srcset="assets/content/foto/12-s.webp?v=2 600w, assets/content/foto/12-m.webp?v=2 900w, assets/content/foto/12.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" decoding="async"></figure>
+          <figure class="foto-slide"><img src="assets/content/foto/13-m.webp?v=2" srcset="assets/content/foto/13-s.webp?v=2 600w, assets/content/foto/13-m.webp?v=2 900w, assets/content/foto/13.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" decoding="async"></figure>
         </div>
-        <div class="phones">
-          <button class="phone p1" type="button" data-project="finance">
-            <img src="assets/content/mobile-finance.jpg" alt="Home screen of a personal finance app." loading="lazy">
-          </button>
-          <button class="phone p2" type="button" data-project="shift-app">
-            <img src="assets/content/mobile-shift.jpg" alt="Check-in screen of the SHIFT app." loading="lazy">
-          </button>
-        </div>
-        <div class="scene-text rv">
-          <h2 class="h2" data-i18n="mobile.title"></h2>
+        <div class="foto-ui">
+          <button class="foto-arrow" type="button" data-dir="-1" data-i18n-label="foto.prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <p class="foto-count mono"><b>01</b> / 13</p>
+          <span class="foto-bar" aria-hidden="true"><i></i></span>
+          <button class="foto-arrow" type="button" data-dir="1" data-i18n-label="foto.next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
     </section>
@@ -357,38 +367,19 @@
         <p class="lede" data-i18n="contact.lede"></p>
       </div>
 
-      <form class="form rv" id="contactForm" novalidate>
-        <label class="field">
-          <span data-i18n="form.name">Full name</span>
-          <input name="name" type="text" autocomplete="name" required minlength="2" data-i18n-ph="form.name.ph">
-          <em class="error" data-i18n="form.name.err" hidden></em>
-        </label>
-        <label class="field">
-          <span data-i18n="form.email">Email address</span>
-          <input name="email" type="email" autocomplete="email" required data-i18n-ph="form.email.ph">
-          <em class="error" data-i18n="form.email.err" hidden></em>
-        </label>
-        <fieldset class="field field-wide choice">
-          <legend data-i18n="form.service">What can we help with?</legend>
-          <div class="choices">
-            <label><input type="radio" name="service" value="Web" required><span data-i18n="form.c.web">Web development</span></label>
-            <label><input type="radio" name="service" value="Mobile"><span data-i18n="form.c.mobile">Mobile app</span></label>
-            <label><input type="radio" name="service" value="Video"><span data-i18n="form.c.video">Video editing</span></label>
-            <label><input type="radio" name="service" value="Marketing"><span data-i18n="form.c.marketing">Marketing</span></label>
-            <label><input type="radio" name="service" value="Multiple"><span data-i18n="form.multi">Several</span></label>
-          </div>
-          <em class="error" data-i18n="form.service.err" hidden></em>
-        </fieldset>
-        <label class="field field-wide">
-          <span data-i18n="form.message">Project details</span>
-          <textarea name="message" rows="4" required minlength="20" data-i18n-ph="form.message.ph"></textarea>
-          <em class="error" data-i18n="form.message.err" hidden></em>
-        </label>
-        <div class="form-end field-wide">
-          <p class="notice" id="contactNotice" role="status" hidden></p>
-          <button class="btn" type="submit"><span data-i18n="form.send">Send message</span><i aria-hidden="true">→</i></button>
-        </div>
-      </form>
+      <!-- No form: one tap opens WhatsApp with a message ready, or a call. -->
+      <div class="reach rv">
+        <a class="reach-card wa" href="https://wa.me/387603122945?text=Zdravo%21%20Zanima%20me%20saradnja%20sa%20FourthWave." target="_blank" rel="noopener" data-track="kontakt-whatsapp-kontakt">
+          <span class="reach-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.7-1.1.2-.5.2-1 .1-1.1l-.4-.2z"/></svg></span>
+          <span class="reach-text"><b>WhatsApp</b><small data-i18n="contact.wa">A message is ready, just tap send</small></span>
+          <i aria-hidden="true">↗</i>
+        </a>
+        <a class="reach-card tel" href="tel:+387603122945" data-track="kontakt-poziv-kontakt">
+          <span class="reach-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+          <span class="reach-text"><b>060 31 22 945</b><small data-i18n="contact.call">Call us, Adem picks up</small></span>
+          <i aria-hidden="true">→</i>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -401,38 +392,28 @@
       <nav aria-label="Footer">
         <p class="mono" data-i18n="footer.explore">Pages</p>
         <a href="#services" data-i18n="nav.services">Services</a>
-        <a href="#web" data-i18n="nav.work">Work</a>
-      <a href="#sanko">Šanko</a>
+        <a href="#video" data-i18n="nav.video">Video</a>
+        <a href="#sanko">Šanko</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div>
         <p class="mono" data-i18n="footer.follow">Follow</p>
-        <!-- Replace with real profile links when the accounts exist. -->
+        <!-- Replace with the real profile links. -->
         <span class="soon">Instagram</span>
-        <span class="soon">TikTok</span>
-        <span class="soon">YouTube</span>
+        <span class="soon">Facebook</span>
+        <a href="https://wa.me/387603122945?text=Zdravo%21%20Zanima%20me%20saradnja%20sa%20FourthWave." target="_blank" rel="noopener" data-track="kontakt-whatsapp-podnozje">WhatsApp</a>
+        <a href="tel:+387603122945" data-track="kontakt-poziv-podnozje">060 31 22 945</a>
       </div>
     </div>
     <p class="footer-bottom mono"><span>© <span id="year">2026</span> FourthWave</span><a href="#top" data-i18n="footer.top">Back to top</a></p>
   </footer>
 
-  <dialog class="dialog" id="projectDialog" aria-labelledby="projectTitle">
-    <button class="dialog-close" type="button" data-close aria-label="Close">×</button>
-    <div class="project">
-      <div class="project-media" id="projectMedia"></div>
-      <div class="project-text">
-        <p class="mono" id="projectCategory"></p>
-        <h2 class="dialog-title" id="projectTitle"></h2>
-        <p class="lede" id="projectDescription"></p>
-        <a class="btn" id="projectLink" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="project.visit">Visit website</span><i aria-hidden="true">↗</i></a>
-      </div>
-    </div>
-  </dialog>
-
   <dialog class="dialog dialog-video" id="videoDialog" aria-label="Showreel">
     <button class="dialog-close" type="button" data-close aria-label="Close">×</button>
     <video id="videoPlayer" src="assets/content/reel-full.mp4" poster="assets/content/reel-poster.jpg?v=2" controls loop playsinline preload="none"></video>
   </dialog>
+
+  <a class="wa-float" href="https://wa.me/387603122945?text=Zdravo%21%20Zanima%20me%20saradnja%20sa%20FourthWave." target="_blank" rel="noopener" aria-label="WhatsApp" data-track="kontakt-whatsapp-plutajuce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.7-1.1.2-.5.2-1 .1-1.1l-.4-.2z"/></svg><span data-i18n="cta.talk">Contact us</span></a>
 
   <!-- Jumping to a far section: three logo-coloured waves roll over the
        page, it moves while covered, and the waves roll on off the top. -->
@@ -442,7 +423,7 @@
     <i class="jump-l d"><img src="assets/logo/logo.webp" alt=""></i>
   </div>
 
-  <script src="main.js?v=32"></script>
+  <script src="main.js?v=34"></script>
   <script src="track.js?v=2"></script>
   <script src="spot.js?v=6"></script>
 </body>

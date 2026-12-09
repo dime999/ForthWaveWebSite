@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <title>FourthWave naslovna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /*
+     * Facebook cover, 1640 × 924. Desktop shows a band about 1640 × 624
+     * across the middle, phones cut the sides, and the round profile
+     * picture covers the lower left on desktop. The words sit in the
+     * centre; the wave rolls in from the right below them.
+     */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1640px; height: 924px; overflow: hidden; }
+    body {
+      position: relative;
+      font-family: "Archivo", system-ui, sans-serif;
+      color: #e8edf1;
+      background:
+        radial-gradient(1100px 620px at 82% 30%, rgba(0, 150, 255, 0.35), transparent 70%),
+        radial-gradient(900px 500px at 10% 0%, rgba(0, 150, 255, 0.14), transparent 70%),
+        linear-gradient(180deg, #0a1828 0%, #0c1c2d 55%, #0a2340 100%);
+    }
+    /* Fine dots like spray over the sea. */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(232, 237, 241, 0.09) 1.2px, transparent 1.6px);
+      background-size: 26px 26px;
+      -webkit-mask: linear-gradient(180deg, #000 0%, transparent 70%);
+      mask: linear-gradient(180deg, #000 0%, transparent 70%);
+    }
+    /* Two waves from the logo: a faint wide one behind, a bright one in front. */
+    .wave {
+      position: absolute;
+      -webkit-mask: url("../../assets/logo/wave.webp") center / contain no-repeat;
+      mask: url("../../assets/logo/wave.webp") center / contain no-repeat;
+    }
+    .wave.back {
+      left: -380px;
+      bottom: -80px;
+      width: 1700px;
+      height: 514px;
+      background: #0096ff;
+      opacity: 0.16;
+      transform: scaleX(-1);
+    }
+    .wave.front {
+      right: -160px;
+      bottom: -170px;
+      width: 1750px;
+      height: 530px;
+      background: linear-gradient(180deg, #7cc8ff 0%, #0096ff 45%, #0062b0 100%);
+    }
+    .copy {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 190px;
+      display: grid;
+      justify-items: center;
+      text-align: center;
+    }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font: 500 22px "Martian Mono", monospace;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ffb500;
+    }
+    .kicker::before, .kicker::after { content: ""; width: 70px; height: 2px; background: currentColor; opacity: 0.7; }
+    h1 {
+      margin-top: 22px;
+      font-size: 118px;
+      font-stretch: 120%;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      text-shadow: 0 6px 40px rgba(0, 0, 0, 0.35);
+    }
+    h1 em {
+      font-style: normal;
+      color: #ffb500;
+    }
+    .services {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 34px;
+      font-weight: 650;
+      font-stretch: 108%;
+      letter-spacing: -0.01em;
+    }
+    .services i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #0096ff;
+      box-shadow: 0 0 0 5px rgba(0, 150, 255, 0.25);
+    }
+    .url {
+      position: absolute;
+      right: 64px;
+      top: 54px;
+      font: 500 22px "Martian Mono", monospace;
+      color: #0c1c2d;
+      background: #ffb500;
+      padding: 9px 16px;
+      box-shadow: 5px 5px 0 #0096ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wave back" aria-hidden="true"></div>
+  <div class="wave front" aria-hidden="true"></div>
+  <div class="copy">
+    <p class="kicker">Sve što vašem biznisu treba</p>
+    <h1>Podignite svoj biznis<br>na <em>vrh talasa.</em></h1>
+  </div>
+</body>
+</html>
