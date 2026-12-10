@@ -362,6 +362,26 @@ const TEXT = {
   const heroLogo = $("#heroLogo");
   const heroLogoInner = $(".logo", heroLogo);
   const heroCopy = $("#heroCopy");
+  // Where each tracked block sits in the page, read only when the layout
+  // changes. The frame loop works from these and scrollY, so it never makes
+  // the browser lay the page out again between two style writes.
+  const boxes = new Map();
+  function cacheBoxes() {
+    const y = window.scrollY;
+    boxes.forEach((b, el) => {
+      const r = el.getBoundingClientRect();
+      b.top = r.top + y;
+      b.h = r.height;
+    });
+  }
+  function track(el) { if (el && !boxes.has(el)) boxes.set(el, { top: 0, h: 0 }); return el; }
+  let sy = window.scrollY;
+  const rectOf = (el) => {
+    const b = boxes.get(el);
+    const top = b.top - sy;
+    return { top, bottom: top + b.h, height: b.h };
+  };
+
   const scenes = $$("[data-scene]").map((el) => ({ el, name: el.dataset.scene, p: -1, v: -1, vin: -1, pin: -1 }));
   const seaZones = $$("[data-sea]");
   const filmVideo = $(".film video");
@@ -377,6 +397,9 @@ const TEXT = {
     dot: layer("dot"),
   };
   const glow = $("#heroGlow");
+  const waveFront = $(".hero-wave.front");
+  const waveBack = $(".hero-wave.back");
+  let waveKey = "";
   const horizonLine = $("#heroLine");
   const flash = $("#heroFlash");
 
@@ -416,6 +439,7 @@ const TEXT = {
     });
 
     sizeSea();
+    cacheBoxes();
   }
 
   /* ---- Hero */
@@ -581,9 +605,14 @@ const TEXT = {
 
     // The live wave under the headline rises with the scroll and leans
     // toward the pointer.
-    hero.style.setProperty("--hp", m.toFixed(4));
-    hero.style.setProperty("--mx", pmx.toFixed(4));
-    hero.style.setProperty("--my", pmy.toFixed(4));
+    if (waveFront) {
+      const key = `${m.toFixed(3)}|${pmx.toFixed(3)}|${pmy.toFixed(3)}`;
+      if (key !== waveKey) {
+        waveKey = key;
+        waveFront.style.transform = `translate3d(${(pmx * -2.2).toFixed(3)}vw, ${((1 - m) * 7 + pmy * -1).toFixed(3)}vh, 0) scale(${(0.9 + m * 0.14).toFixed(4)})`;
+        waveBack.style.transform = `scaleX(-1) translate3d(${(pmx * -1.2).toFixed(3)}vw, ${((1 - m) * 4).toFixed(3)}vh, 0)`;
+      }
+    }
 
     // On phones the logo passes through the headline's space, so the words
     // wait until it has nearly settled.
@@ -694,7 +723,7 @@ const TEXT = {
   function renderScenes(time, dt) {
     const k = reduceMotion ? 1 : follow(9, dt);
     for (const s of scenes) {
-      const r = s.el.getBoundingClientRect();
+      const r = rectOf(s.el);
       const target = reduceMotion ? 1 : sceneProgress(r);
       const enter = reduceMotion ? 1 : clamp(1 - r.top / vh);
       // A second, lighter smoothing on top of the scroll keeps every scene
@@ -727,22 +756,39 @@ const TEXT = {
   /* ---- Fixed chrome, parallax */
 
   let currentNav = "";
+  let currentSection = null;
+  let chromePast = null;
+  let lastRead = "";
+  let pageMax = 1;
+  const readBar = document.createElement("i");
+  readBar.className = "read-bar";
+  readBar.setAttribute("aria-hidden", "true");
+  document.body.append(readBar);
+  const navZones = {};
+  ["services", "video", "sanko", "sanko-app", "contact"].forEach((id) => { navZones[id] = track(document.getElementById(id)); });
 
   function renderChrome() {
-    const heroBottom = hero.getBoundingClientRect().bottom;
-    bar.classList.toggle("docked", reduceMotion || heroBottom < vh * 0.55);
-    bar.classList.toggle("solid", heroBottom < vh * 0.55);
-    document.body.classList.toggle("past-hero", heroBottom < vh * 0.55);
-    root.style.setProperty("--read", (window.scrollY / Math.max(1, maxScroll())).toFixed(4));
+    const past = rectOf(hero).bottom < vh * 0.55;
+    if (past !== chromePast) {
+      chromePast = past;
+      bar.classList.toggle("docked", reduceMotion || past);
+      bar.classList.toggle("solid", past);
+      document.body.classList.toggle("past-hero", past);
+    }
+    const read = (sy / Math.max(1, pageMax)).toFixed(4);
+    if (read !== lastRead) { lastRead = read; readBar.style.transform = `scaleX(${read})`; }
 
     const mid = vh * 0.5;
     let section = "";
     for (const id of ["services", "video", "sanko", "sanko-app", "contact"]) {
-      const r = document.getElementById(id).getBoundingClientRect();
+      const r = rectOf(navZones[id]);
       if (r.top <= mid && r.bottom > mid) section = id;
     }
     const nav = section === "sanko-app" ? "sanko" : section;
-    document.body.classList.toggle("at-contact", section === "contact");
+    if (section !== currentSection) {
+      currentSection = section;
+      document.body.classList.toggle("at-contact", section === "contact");
+    }
     if (nav !== currentNav) {
       currentNav = nav;
       navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${nav}`));
@@ -762,9 +808,10 @@ const TEXT = {
   let lastY = window.scrollY;
   let px = -9999;
   let pEnergy = 0;
+  let seaOp = "";
 
   function sizeSea() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     seaW = window.innerWidth;
     seaH = window.innerHeight;
     sea.width = Math.round(seaW * dpr);
@@ -774,21 +821,22 @@ const TEXT = {
   function seaTarget() {
     const mid = vh * 0.5;
     for (const zone of seaZones) {
-      const r = zone.getBoundingClientRect();
+      const r = rectOf(zone);
       if (r.top <= mid && r.bottom > mid) return Number(zone.dataset.sea);
     }
     return 0.3;
   }
 
   function drawSea(time) {
-    const y = window.scrollY;
+    const y = sy;
     const v = y - lastY;
     lastY = y;
     phase += v * 0.0026;
     swell += (1 + Math.min(Math.abs(v) * 0.018, 1.3) - swell) * 0.05;
     pEnergy *= 0.97;
     seaAlpha += (seaTarget() - seaAlpha) * 0.05;
-    sea.style.opacity = seaAlpha.toFixed(3);
+    const op = seaAlpha.toFixed(3);
+    if (op !== seaOp) { seaOp = op; sea.style.opacity = op; }
     if (seaAlpha < 0.01) return;
 
     const T = time * 0.001;
@@ -799,7 +847,7 @@ const TEXT = {
     for (let j = shocks.length - 1; j >= 0; j--) if (time - shocks[j].t0 > 2400) shocks.splice(j, 1);
     const lines = narrow ? 26 : 36;
     const horizon = H * 0.5;
-    const stepX = narrow ? 8 : 6;
+    const stepX = narrow ? 10 : 8;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -868,6 +916,7 @@ const TEXT = {
         if (window.scrollY < 40) glideTo(heroTravel() * 0.8);
       }
     }
+    sy = window.scrollY;
     renderScenes(time, dt);
     renderChrome();
     drawSea(time);
@@ -883,11 +932,28 @@ const TEXT = {
 
   window.addEventListener("resize", () => {
     measure();
+    recache();
     scenes.forEach((s) => { s.p = -1; });
     if (reduceMotion) frame(performance.now());
   });
 
+  scenes.forEach((s) => track(s.el));
+  seaZones.forEach(track);
+  track(hero);
+  const recache = () => { pageMax = maxScroll(); cacheBoxes(); };
   measure();
+  recache();
+  // Images, fonts and the language change the page height: read the layout
+  // again then (once per frame at most).
+  if ("ResizeObserver" in window) {
+    let queued = false;
+    new ResizeObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; recache(); });
+    }).observe(document.body);
+  }
+  window.addEventListener("load", recache);
   // The headline changes height with the language and once the fonts load;
   // the phone layout places the logo above it, so measure again then.
   if ("ResizeObserver" in window) {
@@ -932,7 +998,7 @@ const TEXT = {
       entry.target.classList.add("in");
       io.unobserve(entry.target);
     }
-  }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px -9% 0px" });
   $$(".rv").forEach((el) => io.observe(el));
 
   /* ---- Service cards lean toward the pointer, and the light follows it. */
@@ -983,8 +1049,10 @@ const TEXT = {
       started = performance.now();
     }
 
+    let ticking = false;
     function tick(now) {
-      if (!paused && visible && !reduceMotion) {
+      if (!visible) { ticking = false; return; }
+      if (!paused && !reduceMotion) {
         const f = (now - started) / DELAY;
         bar.style.transform = `scaleX(${Math.min(1, f).toFixed(4)})`;
         if (f >= 1) show(at + 1);
@@ -1010,9 +1078,16 @@ const TEXT = {
       downX = null;
       if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
     });
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.3 }).observe(slider);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !ticking) {
+        ticking = true;
+        const f = parseFloat(bar.style.transform.slice(7)) || 0;
+        started = performance.now() - f * DELAY;
+        requestAnimationFrame(tick);
+      }
+    }, { threshold: 0.3 }).observe(slider);
     show(0);
-    requestAnimationFrame(tick);
   });
 
   $("#year").textContent = new Date().getFullYear();
