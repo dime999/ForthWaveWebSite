@@ -745,10 +745,8 @@ main, .footer { position: relative; z-index: 1; }
 .sp .sx-lap { width: min(92%, 560px); }
 .sp .sx-phone { width: clamp(150px, 12.5vw, 205px); padding: 7px; border-radius: 34px; }
 .sp .sx-phone-screen { border-radius: 27px; }
-.sp .sx-phone-island { top: 15px; height: 17px; }
 .sp .sx-edit { width: min(92%, 580px); }
 .sp .sx-pics { width: min(86%, 470px); }
-.sp .sx-post-head { padding-top: 40px; }
 
 /* Laptop */
 .sx-lap { width: min(100%, 760px); }
@@ -780,14 +778,26 @@ main, .footer { position: relative; z-index: 1; }
 .sx-phone {
   position: relative;
   width: clamp(210px, 17vw, 280px);
-  padding: 9px;
-  border-radius: 44px;
-  background: linear-gradient(145deg, #2a3440, #0b1016);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14), 0 50px 90px -30px rgba(0, 0, 0, 0.9);
+  padding: 7px;
+  border-radius: 40px;
+  background: #06090d;
+  box-shadow:
+    0 0 0 1.5px #3b4552,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 50px 90px -30px rgba(0, 0, 0, 0.9);
 }
-.sx-phone-screen { position: relative; aspect-ratio: 600 / 1298; overflow: hidden; border-radius: 35px; background: #fff; }
+.sx-phone::before,
+.sx-phone::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(#5b6876, #2b3540);
+}
+.sx-phone::before { right: -4px; top: 24%; height: 13%; }
+.sx-phone::after { left: -4px; top: 18%; height: 18%; }
+.sx-phone-screen { position: relative; aspect-ratio: 600 / 1298; overflow: hidden; border-radius: 33px; background: #fff; }
 .sx-phone-screen > img:not([data-cycle] > img) { width: 100%; height: 100%; object-fit: cover; }
-.sx-phone-island { position: absolute; top: 20px; left: 50%; width: 30%; height: 22px; margin-left: -15%; border-radius: 20px; background: #05080b; }
 .sp-mobile .sx-phone.back { transform: translate(-42%, 5%) rotate(-9deg) scale(0.9); filter: brightness(0.75); }
 .sp-mobile .sx-phone.front { transform: translate(24%, -2%) rotate(4deg); }
 
@@ -811,7 +821,7 @@ main, .footer { position: relative; z-index: 1; }
 
 /* Sponsored post */
 .sx-post { display: flex; flex-direction: column; background: #fff; color: #111; font-family: "Archivo", sans-serif; }
-.sx-post-head { display: flex; align-items: center; gap: 9px; padding: 52px 12px 10px; }
+.sx-post-head { display: flex; align-items: center; gap: 9px; padding: 14px 12px 10px; }
 .sx-post-head img { width: 32px; height: 32px; border-radius: 50%; }
 .sx-post-head span { display: grid; flex: 1; line-height: 1.15; }
 .sx-post-head b { font-size: 13px; }
@@ -1976,7 +1986,6 @@ main, .footer { position: relative; z-index: 1; }
   .sp .sx-edit { width: 88%; }
   .sp .sx-edit-strip { height: 34px; }
   .sp .sx-pics { width: min(80%, 320px); }
-  .sp .sx-post-head { padding-top: 30px; }
   .sp .sx-post-head img { width: 22px; height: 22px; }
   .sp .sx-post-head b, .sp .sx-post-cta { font-size: 10px; }
   .sp .sx-post-head small, .sp .sx-post-text { font-size: 9px; }
@@ -2140,7 +2149,6 @@ main, .footer { position: relative; z-index: 1; }
 .pr-stage .sx-lap { width: 100%; }
 .pr-stage > .sx-phone { position: absolute; right: 0; bottom: 0; width: 25%; padding: 6px; border-radius: 30px; }
 .pr-stage > .sx-phone .sx-phone-screen { border-radius: 24px; }
-.pr-stage > .sx-phone .sx-phone-island { top: 12px; height: 14px; }
 .pr-stage::before {
   content: "";
   position: absolute;
@@ -2149,12 +2157,11 @@ main, .footer { position: relative; z-index: 1; }
   background: radial-gradient(closest-side, rgba(0, 150, 255, 0.28), transparent);
 }
 
-/* Four features: the shortage wide, the shift tall, the count and the
-   Telegram report under them. */
+/* Three features: the shortage across the top, the two phone screens
+   under it. */
 .pr-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: auto auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   max-width: 1400px;
   margin: 14vh auto 0;
@@ -2174,51 +2181,40 @@ main, .footer { position: relative; z-index: 1; }
 .pr-card:nth-child(3) { transition-delay: 0s, 0s, 0s, 0.16s, 0.16s; }
 .pr-card:nth-child(4) { transition-delay: 0s, 0s, 0s, 0.24s, 0.24s; }
 .pr-card:hover { transform: translate(-3px, -3px); border-color: rgba(255, 181, 0, 0.55); box-shadow: 6px 6px 0 var(--blue); }
-.pr-card.c3 { grid-column: 1 / 3; grid-row: 1; }
-.pr-card.c1 { grid-column: 3; grid-row: 1 / 3; }
-.pr-card.c2 { grid-column: 1; grid-row: 2; }
-.pr-card.c4 { grid-column: 2; grid-row: 2; }
-.pr-text { position: relative; z-index: 1; padding: 26px 26px 0; }
-.pr-text b { display: block; font-size: clamp(20px, 1.6vw, 26px); font-stretch: 112%; font-weight: 740; letter-spacing: -0.02em; }
-.pr-text p { max-width: 28em; margin-top: 10px; color: var(--mute); font-size: 15px; line-height: 1.55; }
-.pr-shot { position: relative; flex: 1; min-height: 200px; margin-top: 24px; }
-.pr-shot img { transition: scale 0.8s var(--ease); }
-.pr-card:hover .pr-shot img { scale: 1.03; }
+.pr-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); align-items: center; gap: 20px 40px; padding: 40px 0 40px 40px; }
+.pr-card.tall { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 36px 40px; }
+.pr-text b { display: block; font-size: clamp(22px, 1.8vw, 30px); font-stretch: 112%; font-weight: 740; letter-spacing: -0.02em; line-height: 1.1; }
+.pr-text p { max-width: 24em; margin-top: 12px; color: var(--mute); font-size: 15.5px; line-height: 1.6; }
 
-/* The shortage: the settlement screen, cut off by the card's corner. */
-.pr-shot.is-desk { margin-left: 26px; overflow: hidden; }
-.pr-shot.is-desk img { position: absolute; left: 0; top: 0; width: 120%; max-width: none; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8); transform-origin: 0 0; }
-
-/* Phones rise out of the bottom of their card. */
-.pr-shot.is-phone { display: flex; justify-content: center; overflow: hidden; }
-.pr-shot.is-phone .sx-phone { position: absolute; top: 0; width: min(68%, 250px); padding: 7px; border-radius: 34px; }
-.pr-shot.is-phone .sx-phone-screen { border-radius: 27px; }
-.pr-shot.is-phone .sx-phone-island { top: 15px; height: 16px; }
-.c2 .pr-shot.is-phone .sx-phone { width: min(62%, 220px); }
-.pr-card:hover .pr-shot.is-phone .sx-phone { translate: 0 -10px; }
-.pr-shot.is-phone .sx-phone { transition: translate 0.6s var(--ease); }
-
-/* The Telegram message the owner gets when a shift is closed (demo data). */
-.pr-shot.is-tg { display: grid; place-items: center; padding: 0 22px 26px; }
-.pr-toast {
-  display: flex;
-  gap: 12px;
-  width: min(100%, 320px);
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: rgba(244, 247, 250, 0.96);
-  color: #111;
-  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.8);
-  transition: translate 0.6s var(--ease);
+/* The settlement screen in a window, the shortage box lifted out of it. */
+.pr-win { position: relative; border: 1px solid rgba(255, 255, 255, 0.1); border-right: 0; background: #f4f6f8; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.85); }
+.pr-win-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #e4e8ed; color: #6b7684; font-size: 12px; }
+.pr-win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #c5ccd4; }
+.pr-win-bar i:first-child { background: #ff5f57; } .pr-win-bar i:nth-child(2) { background: #febc2e; } .pr-win-bar i:nth-child(3) { background: #28c840; }
+.pr-win-bar span { margin-left: 12px; }
+.pr-win-shot { position: relative; }
+.pr-win-shot > img:first-child { display: block; width: 100%; height: auto; }
+.pr-callout {
+  position: absolute;
+  left: 20.9%;
+  top: 70.4%;
+  width: 22.05%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.9), 0 24px 50px -10px rgba(0, 0, 0, 0.6);
+  transform: scale(1.45);
+  transform-origin: 30% 20%;
+  transition: transform 0.7s var(--ease);
+  animation: callout 2.6s ease-in-out infinite;
 }
-.pr-card:hover .pr-toast { translate: 0 -6px; }
-.pr-toast img { width: 38px; height: 38px; border-radius: 9px; }
-.pr-toast > div { flex: 1; min-width: 0; }
-.pr-toast-head { display: flex; justify-content: space-between; color: #6b7280; font-size: 12px; }
-.pr-toast-head b { color: #111; }
-.pr-toast-title { margin: 3px 0 8px; font-size: 14px; font-weight: 700; }
-.pr-toast-line { display: flex; justify-content: space-between; font-size: 13px; }
-.pr-toast-line.short b { color: #d92d20; }
+.pr-card:hover .pr-callout { transform: scale(1.6); }
+@keyframes callout { 50% { box-shadow: 0 0 0 8px rgba(217, 45, 32, 0.25), 0 24px 50px -10px rgba(0, 0, 0, 0.6); } }
+
+/* A whole phone on a soft blue light. */
+.pr-phone { position: relative; display: grid; place-items: center; }
+.pr-phone::before { content: ""; position: absolute; inset: -12% -30%; background: radial-gradient(closest-side, rgba(0, 150, 255, 0.3), transparent); }
+.pr-phone .sx-phone { width: clamp(190px, 15vw, 236px); transition: translate 0.6s var(--ease), rotate 0.6s var(--ease); }
+.pr-card:hover .pr-phone .sx-phone { translate: 0 -8px; rotate: -2deg; }
 
 /* The facts, each with its icon, in one row. */
 .pr-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1400px; margin: 8vh auto 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -2270,14 +2266,11 @@ main, .footer { position: relative; z-index: 1; }
   .pr-stage { padding: 2% 12% 8% 0; }
   .pr-stage.rv:not(.in) { translate: 0 40px; }
   .pr-grid { grid-template-columns: 1fr; margin-top: 9vh; }
-  .pr-card.c1, .pr-card.c2, .pr-card.c3, .pr-card.c4 { grid-column: auto; grid-row: auto; }
-  .pr-card.c1 { order: 1; } .pr-card.c2 { order: 2; } .pr-card.c3 { order: 3; } .pr-card.c4 { order: 4; }
-  .pr-card { min-height: 0; }
-  .pr-card .pr-shot { flex: none; min-height: 0; }
-  .pr-shot.is-phone { height: 280px; }
-  .pr-shot.is-desk { height: 200px; }
-  .pr-shot.is-tg { padding: 4px 18px 24px; }
-  .pr-text { padding: 22px 20px 0; }
+  .pr-card.wide, .pr-card.tall { grid-template-columns: 1fr; padding: 26px 22px 30px; gap: 26px; min-height: 0; }
+  .pr-card.wide { padding-right: 0; }
+  .pr-win { border-right: 0; }
+  .pr-callout { transform: scale(1.3); }
+  .pr-phone .sx-phone { width: min(56vw, 230px); }
   .pr-facts { grid-template-columns: 1fr 1fr; }
   .pr-facts li { padding: 18px 14px; font-size: 14px; }
   .pr-facts li:nth-child(3) { border-left: 0; }

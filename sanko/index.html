@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Šanko · digitalna knjiga šanka · FourthWave</title>
-  <meta name="description" content="Šanko je digitalna knjiga šanka za kafiće i restorane: konobar vodi smjenu na telefonu, gazda vidi obračun, manjak i u čijoj je smjeni, i dobije poruku na Telegram.">
+  <meta name="description" content="Šanko je digitalna knjiga šanka za kafiće i restorane: konobar vodi smjenu na telefonu, gazda vidi obračun, manjak i u čijoj je smjeni.">
   <meta name="theme-color" content="#0c1c2d">
   <link rel="icon" href="../assets/sanko/icon.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&family=Caveat:wght@600..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=43">
-  <link rel="stylesheet" href="sanko.css?v=6">
+  <link rel="stylesheet" href="../styles.css?v=44">
+  <link rel="stylesheet" href="sanko.css?v=7">
 </head>
 <body class="sanko-page">
   <!--
@@ -161,7 +161,7 @@
             <li class="bk-row closed">
               <span class="mono">05</span><b data-i18n="book.s5.t">Closed</b>
               <span data-i18n="book.s5">The shift locks and can't be changed without a record.</span>
-              <span data-i18n="book.s5.r">Sends the owner a message and carries the stock to the next shift.</span>
+              <span data-i18n="book.s5.r">Carries the stock over to the next shift.</span>
               <i class="bk-stamp" aria-hidden="true"><span data-i18n="book.stamp">Closed</span></i>
             </li>
           </ol>
@@ -221,37 +221,10 @@
           </div>
         </div>
 
-        <!-- The message -->
-        <div class="bk-part bk-alert">
-          <div class="bk-rv">
-            <p class="bk-label mono"><b>§5</b><span data-i18n="book.m.kicker">When the shift closes</span></p>
-            <h3 class="bk-h" data-i18n="book.m.title">The numbers come to you.</h3>
-            <p class="bk-sub" data-i18n="book.m.lede">The moment a shift is closed, the owner gets a Telegram message: bar, kitchen, expenses, handed over, any shortage, and items counted higher than they could be.</p>
-            <p class="bk-sub" data-i18n="book.m.link">Connecting takes one click in the admin panel. Several phones or a group chat can get it, say the owner and the manager.</p>
-          </div>
-
-          <figure class="bk-chat bk-rv" aria-label="Telegram">
-            <p class="bk-chat-head"><img src="../assets/sanko/icon.webp" alt="" width="192" height="192"><b>Šanko</b><span class="mono">bot</span></p>
-            <div class="bk-bubble">
-              <p><b data-i18n="book.m.l1">Korzo: shift 2 closed</b></p>
-              <p class="dim">Amra, 15.10.2026. 07:00–15:12</p>
-              <p><span data-i18n="book.m.l2">Bar</span><b>1.213,00 KM</b></p>
-              <p><span data-i18n="book.m.l3">Kitchen</span><b>20,00 KM</b></p>
-              <p><span data-i18n="book.m.l4">Expenses</span><b>5,50 KM</b></p>
-              <p><span data-i18n="book.m.l5">To hand over</span><b>1.227,50 KM</b></p>
-              <p><span data-i18n="book.m.l6">Handed over</span><b>1.217,50 KM</b></p>
-              <p class="warn"><span data-i18n="book.m.l7">⚠️ Short</span><b>10,00 KM</b></p>
-              <p class="dim" data-i18n="book.m.l8">⚠️ Counted higher than possible: KOLA, was 40, entered 42</p>
-              <time class="mono">15:12 ✓✓</time>
-            </div>
-            <figcaption class="bk-note" data-i18n="book.m.note">Example message, demo data.</figcaption>
-          </figure>
-        </div>
-
         <!-- Owner's tools -->
         <div class="bk-part bk-tools">
           <header class="bk-rv">
-            <p class="bk-label mono"><b>§6</b><span data-i18n="book.a.kicker">The admin panel</span></p>
+            <p class="bk-label mono"><b>§5</b><span data-i18n="book.a.kicker">The admin panel</span></p>
             <h3 class="bk-h" data-i18n="book.a.title">Everything the owner needs, on one shelf.</h3>
           </header>
 
@@ -294,13 +267,13 @@
         <!-- Why -->
         <div class="bk-part bk-why">
           <header class="bk-rv">
-            <p class="bk-label mono"><b>§7</b><span data-i18n="book.y.kicker">Why Šanko</span></p>
+            <p class="bk-label mono"><b>§6</b><span data-i18n="book.y.kicker">Why Šanko</span></p>
             <h3 class="bk-h" data-i18n="book.y.title">Eight reasons, no small print.</h3>
           </header>
           <ol class="bk-reasons bk-rv">
             <li data-i18n="book.y1"><b>Loss control.</b> Missing goods and money show per shift and per waiter, not at the end of the month.</li>
             <li data-i18n="book.y2"><b>Responsibility.</b> Every shift has a name, locks when it's closed, and changes only with a record.</li>
-            <li data-i18n="book.y3"><b>Insight from anywhere.</b> A Telegram message, and the whole panel on your phone.</li>
+            <li data-i18n="book.y3"><b>Insight from anywhere.</b> The whole admin panel on your phone too.</li>
             <li data-i18n="book.y4"><b>Time saved.</b> No adding up in a notebook; the settlement, report and order make themselves.</li>
             <li data-i18n="book.y5"><b>Better buying.</b> The order list and the averages say what to buy and how much.</li>
             <li data-i18n="book.y6"><b>Works offline</b> at the bar; data is sent as soon as the connection is back.</li>
@@ -312,7 +285,7 @@
         <!-- Getting started -->
         <div class="bk-part bk-start">
           <header class="bk-rv">
-            <p class="bk-label mono"><b>§8</b><span data-i18n="book.g.kicker">Getting started</span></p>
+            <p class="bk-label mono"><b>§7</b><span data-i18n="book.g.kicker">Getting started</span></p>
             <h3 class="bk-h" data-i18n="book.g.title">From notebook to Šanko in five steps.</h3>
           </header>
           <ol class="bk-steps bk-rv">
@@ -320,14 +293,13 @@
             <li><span class="mono">2</span><p data-i18n="book.g2"><b>We set up the café:</b> items, photos, waiters and PINs.</p></li>
             <li><span class="mono">3</span><p data-i18n="book.g3"><b>Waiters install the app</b> and enter the café code once.</p></li>
             <li><span class="mono">4</span><p data-i18n="book.g4"><b>A short training,</b> about 15 minutes, and a trial period.</p></li>
-            <li><span class="mono">5</span><p data-i18n="book.g5"><b>Connect Telegram</b> for messages, if you want them.</p></li>
           </ol>
         </div>
 
         <!-- FAQ -->
         <div class="bk-part bk-faq" id="sanko-faq">
           <header class="bk-rv">
-            <p class="bk-label mono"><b>§9</b><span data-i18n="book.q.kicker">Questions</span></p>
+            <p class="bk-label mono"><b>§8</b><span data-i18n="book.q.kicker">Questions</span></p>
             <h3 class="bk-h" data-i18n="book.q.title">What owners ask us.</h3>
           </header>
           <div class="bk-qa bk-rv">
@@ -345,7 +317,7 @@
         <!-- Sign here -->
         <footer class="bk-end bk-rv" id="kontakt">
           <div>
-            <p class="bk-label mono"><b>§10</b><span data-i18n="book.e.kicker">Subscription</span></p>
+            <p class="bk-label mono"><b>§9</b><span data-i18n="book.e.kicker">Subscription</span></p>
             <p class="bk-end-title" data-i18n="book.e.title">A monthly subscription per café. The first step is a demo.</p>
           </div>
           <div class="bk-sign">
@@ -402,7 +374,7 @@
     <button class="bk-lb-nav next" type="button" data-step="1" aria-label="›">›</button>
   </dialog>
 
-  <script src="sanko.js?v=13"></script>
+  <script src="sanko.js?v=14"></script>
   <script src="../track.js?v=2"></script>
   <script src="../spot.js?v=6"></script>
 </body>
