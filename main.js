@@ -16,8 +16,12 @@
 // Arrays are headline lines (each rises separately).
 const TEXT = {
   en: {
-    "spot.kicker": "Šanko · the ad",
-    "spot.title": ["Šanko in", "<em>33 seconds.</em>"],
+    "spot.kicker": "An ad we made for Šanko",
+    "spot.title": ["The whole story", "<em>in 33 seconds.</em>"],
+    "spot.f.for": "Made for",
+    "spot.f.fmt": "Format",
+    "spot.f.len": "Length",
+    "spot.lede": "How the waiter runs a shift and how the owner sees a shortage, told in half a minute. At the end of the video you choose what comes next.",
     "spot.play": "Watch the ad",
     "spot.sound": "Turn the sound on",
     "spot.end.title": "That's Šanko.",
@@ -44,34 +48,54 @@ const TEXT = {
     "hero.kicker": "Everything your business needs",
 
 
-    "svc.title": ["What we", "<em>work on.</em>"],
-    "svc.web": "Web Development",
-    "svc.web.d": "Websites and web apps that open in a second, look great on every screen and don't need a developer for every text change.",
-    "svc.mobile": "Mobile Development",
-    "svc.mobile.d": "iOS and Android apps, from the first sketch on paper to launch on the App Store and Google Play.",
-    "svc.video": "Video Editing",
-    "svc.video.d": "Reels, ads and promo videos that hold attention. We turn raw footage into a story ready for every platform.",
-    "svc.marketing": "Digital Marketing",
-    "svc.marketing.d": "Social media content and paid campaigns that bring real enquiries, not just likes.",
-    "svc.lede": "Everything your business needs online, from one team.",
+    "svc.title": ["What we do,", "<em>and where to see it.</em>"],
+    "svc.web": "Websites and web apps",
+    "svc.web.d": "Built from scratch, not from a template. Šanko's web side is one: the owner opens it in a browser and sees every shift live.",
+    "svc.web.tag": "Example · Šanko on a laptop",
+    "svc.mobile": "Mobile apps",
+    "svc.mobile.d": "Android and iOS apps. In the Šanko app, waiters run the whole shift on their phone: stock in, expenses, the count and the handover.",
+    "svc.mobile.tag": "Example · the Šanko app",
+    "svc.video": "Video editing",
+    "svc.video.d": "Reels, ads and promo videos, cut for the network they go on. The reel further down and the Šanko ad are both ours.",
+    "svc.video.tag": "Example · our reel",
+    "svc.marketing": "Digital marketing",
+    "svc.marketing.d": "Posts and paid campaigns on Instagram and Facebook, flyers with a QR code, and a count of who called or wrote afterwards.",
+    "svc.marketing.tag": "Example · the Šanko campaign",
+    "svc.lede": "Every service below has an example on this page: an app we built, a reel we cut, dishes we shot.",
     "svc.photo": "Photography",
-    "svc.photo.d": "Professional photos of dishes, products and spaces, turned into a menu, a catalogue or posts for social media.",
-    "foto.kicker": "From our work · photography and menu",
-    "foto.title": ["Dishes that", "<em>sell themselves.</em>"],
-    "foto.lede": "We photographed a restaurant's dishes and turned the shots into a complete menu. A good photo on the menu and on social media is often the first thing a guest tastes.",
+    "svc.photo.d": "We shoot dishes, products and spaces on location, then lay the photos out as a menu, a catalogue or posts.",
+    "svc.photo.tag": "Example · a restaurant menu",
+    "svc.post.text": "Every shift under control.",
+    "svc.post.cta": "Send message",
+    "svc.post.sponsored": "Sponsored",
+    "foto.title": ["Professional", "<em>photography.</em>"],
+    "foto.lede": "Food and drink, products, interiors, events and people. We bring the light and the gear to your place, then edit every shot for the web, social media or print.",
+    "foto.case": "One shoot: the dishes for a restaurant's new menu",
+    "foto.k5": "Portraits",
+    "foto.k4": "Events",
+    "foto.k3": "Interiors",
+    "foto.k2": "Products",
+    "foto.k1": "Food and drink",
     "foto.prev": "Previous photo",
     "foto.next": "Next photo",
 
 
 
-    "video.title": ["We edit reels,", "ads and", "<em>promo</em>", "<em>videos.</em>"],
+    "video.title": ["Video people", "<em>watch to the end.</em>"],
     "video.play": "Watch with sound",
-    "video.tag": "Our best work",
+    "video.tag": "Cuts from our work",
+    "video.f3.d": "A venue, a product or an evening, from the shoot to the finished video.",
+    "video.f3": "Promo and events",
+    "video.f2.d": "Short, clear and ending with what to do next. The Šanko ad below is ours.",
+    "video.f2": "Ads",
+    "video.f1.d": "Upright 9:16, a first second that stops the scroll and captions for watching without sound.",
+    "video.f1": "Reels and TikTok",
+    "video.lede": "Reels, ads and promo videos, each cut for where it goes: upright for Instagram and TikTok, wide for YouTube and the web. This is our reel, cut by cut.",
 
 
     "prod.tag": "Digital bar book",
     "prod.head": "See a shortage the moment it happens.",
-    "prod.lede": "The waiter runs the shift on a phone, the owner sees every number live on a laptop, and paper and notebooks retire. Our own product, already used in venues every day.",
+    "prod.lede": "The waiter runs the shift on a phone and the owner sees every number live on a laptop, with no notebook or calculator. Šanko is our own product, used in bars every day.",
     "prod.s1": "A shift without the notebook",
     "prod.s1.d": "Quick entry and a clear view of stock without paper or a calculator.",
     "prod.s2": "Counting with pictures",
@@ -80,7 +104,6 @@ const TEXT = {
     "prod.s3.d": "An exact view of the till and the stock at any moment.",
     "prod.s4": "A report on Telegram",
     "prod.s4.d": "As soon as the shift is closed, the owner gets the exact settlement and any shortage on their phone, even when they're not in the venue.",
-    "prod.why": "Why venues choose Šanko",
     "prod.w1": "Runs on Android, Windows and the web",
     "prod.w2": "Works even when the internet goes down",
     "prod.w3": "Staff training takes 15 minutes",
@@ -93,22 +116,26 @@ const TEXT = {
     "prod.more": "All the information about the Šanko app",
 
 
-    "contact.title": ["Got an", "idea?", "<em>Let's talk.</em>"],
-    "contact.lede": "You don't need a finished plan, a rough idea is quite enough. Send us a message on WhatsApp or give us a call.",
+    "contact.title": ["Message us", "<em>or call.</em>"],
+    "contact.lede": "Tell us in a few sentences what you need; no finished plan required. Adem will ask about the rest.",
     "contact.wa": "A message is ready, just tap send",
     "contact.call": "Call us, Adem picks up",
 
 
-    "footer.line": "FourthWave, a small studio for big ideas. Web, apps, video and marketing.",
+    "footer.line": "FourthWave. Websites, apps, video, photography and marketing.",
     "footer.explore": "Navigation",
-    "footer.follow": "Social media (soon)",
+    "footer.follow": "Social media",
     "footer.top": "Back to top",
 
   },
 
   bs: {
-    "spot.kicker": "Šanko · reklama",
-    "spot.title": ["Šanko za", "<em>33 sekunde.</em>"],
+    "spot.kicker": "Reklama koju smo napravili za Šanko",
+    "spot.title": ["Cijela priča", "<em>za 33 sekunde.</em>"],
+    "spot.f.for": "Za",
+    "spot.f.fmt": "Format",
+    "spot.f.len": "Trajanje",
+    "spot.lede": "Kako konobar vodi smjenu i kako gazda vidi manjak, ispričano za pola minute. Na kraju videa birate šta dalje.",
     "spot.play": "Pogledaj reklamu",
     "spot.sound": "Uključi zvuk",
     "spot.end.title": "To je Šanko.",
@@ -135,34 +162,54 @@ const TEXT = {
     "hero.kicker": "Sve što vašem biznisu treba",
 
 
-    "svc.title": ["Čime se", "<em>bavimo.</em>"],
-    "svc.web": "Web razvoj",
-    "svc.web.d": "Web stranice i aplikacije koje se otvaraju u sekundi, izgledaju odlično na svakom ekranu i ne traže programera za svaku izmjenu teksta.",
+    "svc.title": ["Šta radimo,", "<em>i gdje to vidite.</em>"],
+    "svc.web": "Web stranice i aplikacije",
+    "svc.web.d": "Pravimo ih od nule, ne od šablona. Šankov web dio je jedna od njih: gazda ga otvori u pregledniku i vidi svaku smjenu uživo.",
+    "svc.web.tag": "Primjer · Šanko na laptopu",
     "svc.mobile": "Mobilne aplikacije",
-    "svc.mobile.d": "iOS i Android aplikacije, od prve skice na papiru do objave na App Store i Google Play.",
+    "svc.mobile.d": "Aplikacije za Android i iOS. U Šanko aplikaciji konobar na telefonu vodi cijelu smjenu: ulaz robe, rashod, stanje i predaju.",
+    "svc.mobile.tag": "Primjer · Šanko aplikacija",
     "svc.video": "Video montaža",
-    "svc.video.d": "Reelsi, reklame i promo videi koji drže pažnju. Od sirovog materijala pravimo priču spremnu za svaku mrežu.",
+    "svc.video.d": "Reelsi, reklame i promo videi, montirani za mrežu na kojoj idu. Reel malo niže i reklama za Šanko su naš rad.",
+    "svc.video.tag": "Primjer · naš reel",
     "svc.marketing": "Digitalni marketing",
-    "svc.marketing.d": "Sadržaj za društvene mreže i plaćene kampanje koje donose konkretne upite, a ne samo lajkove.",
-    "svc.lede": "Sve što vašem biznisu treba na internetu, od jednog tima.",
+    "svc.marketing.d": "Objave i plaćene kampanje na Instagramu i Facebooku, letci sa QR kodom, i brojanje ko je poslije toga pozvao ili pisao.",
+    "svc.marketing.tag": "Primjer · kampanja za Šanko",
+    "svc.lede": "Za svaku uslugu ispod imate primjer na ovoj stranici: aplikaciju koju smo napravili, video koji smo montirali, jela koja smo fotografisali.",
     "svc.photo": "Fotografija",
-    "svc.photo.d": "Profesionalno fotografisanje jela, proizvoda i prostora, a od tih slika jelovnik, katalog ili objave za mreže.",
-    "foto.kicker": "Iz našeg rada · fotografija i jelovnik",
-    "foto.title": ["Jela koja", "<em>prodaju sama.</em>"],
-    "foto.lede": "Fotografisali smo jela jednog restorana i od tih slika napravili cijeli jelovnik. Dobra slika na meniju i na mrežama je često prvo što gost proba.",
+    "svc.photo.d": "Fotografišemo jela, proizvode i prostor na licu mjesta, pa od slika složimo jelovnik, katalog ili objave.",
+    "svc.photo.tag": "Primjer · jelovnik restorana",
+    "svc.post.text": "Svaka smjena pod kontrolom.",
+    "svc.post.cta": "Pošalji poruku",
+    "svc.post.sponsored": "Sponzorisano",
+    "foto.title": ["Profesionalna", "<em>fotografija.</em>"],
+    "foto.lede": "Hrana i piće, proizvodi, enterijeri, događaji i ljudi. Svjetlo i opremu donosimo na lokaciju, a svaku fotografiju obradimo za web, društvene mreže ili štampu.",
+    "foto.case": "Jedno snimanje: jela za novi jelovnik restorana",
+    "foto.k5": "Portreti",
+    "foto.k4": "Događaji",
+    "foto.k3": "Enterijeri",
+    "foto.k2": "Proizvodi",
+    "foto.k1": "Hrana i piće",
     "foto.prev": "Prethodna slika",
     "foto.next": "Sljedeća slika",
 
 
 
-    "video.title": ["Montiramo", "reelse,", "reklame i", "<em>promo videe.</em>"],
+    "video.title": ["Video koji se", "<em>gleda do kraja.</em>"],
     "video.play": "Pogledaj sa zvukom",
-    "video.tag": "Naši najbolji radovi",
+    "video.tag": "Isječci iz naših radova",
+    "video.f3.d": "Lokal, proizvod ili večer, od snimanja do gotovog videa.",
+    "video.f3": "Promo i događaji",
+    "video.f2.d": "Kratko, jasno i sa porukom šta dalje. Šanko reklama ispod je naš rad.",
+    "video.f2": "Reklame",
+    "video.f1.d": "Uspravno 9:16, prva sekunda koja zaustavi skrolanje i titlovi za gledanje bez zvuka.",
+    "video.f1": "Reelsi i TikTok",
+    "video.lede": "Reelsi, reklame i promo videi, svaki rezan za mjesto gdje ide: uspravno za Instagram i TikTok, položeno za YouTube i web. Ovo je naš reel, kadar po kadar.",
 
 
     "prod.tag": "Digitalna šankerska knjiga",
     "prod.head": "Manjak se vidi istog trenutka.",
-    "prod.lede": "Konobar vodi smjenu na telefonu, gazda vidi svaki broj uživo na laptopu, a papiri i sveske odlaze u penziju. Naš vlastiti proizvod koji se već koristi u lokalima svaki dan.",
+    "prod.lede": "Konobar vodi smjenu na telefonu, a gazda svaki broj vidi uživo na laptopu, bez sveske i digitrona. Šanko je naš proizvod i lokali ga koriste svaki dan.",
     "prod.s1": "Smjena bez sveske",
     "prod.s1.d": "Brzo kucanje i pregled stanja bez papira i digitrona.",
     "prod.s2": "Popis sa slikama",
@@ -171,7 +218,6 @@ const TEXT = {
     "prod.s3.d": "Tačan uvid u stanje kase i robe u svakom trenutku.",
     "prod.s4": "Izvještaj na Telegram",
     "prod.s4.d": "Čim se smjena zaključi, gazdi na mobitel stiže tačan obračun i eventualni manjak, čak i kad nije u lokalu.",
-    "prod.why": "Zašto ugostitelji biraju Šanko",
     "prod.w1": "Radi na Androidu, Windowsu i Webu",
     "prod.w2": "Radi i kad nestane interneta",
     "prod.w3": "Obuka osoblja traje 15 minuta",
@@ -184,15 +230,15 @@ const TEXT = {
     "prod.more": "Sve informacije vezane za „Šanko“ aplikaciju",
 
 
-    "contact.title": ["Imate", "ideju?", "<em>Hajde da</em>", "<em>pričamo.</em>"],
-    "contact.lede": "Ne morate imati spreman plan, i gruba ideja je sasvim dovoljna. Pošaljite nam poruku na WhatsApp ili nas pozovite.",
+    "contact.title": ["Pišite", "<em>ili zovite.</em>"],
+    "contact.lede": "Opišite u par rečenica šta vam treba, gotov plan nije potreban. Adem će vas pitati ostalo.",
     "contact.wa": "Poruka je spremna, samo pritisnite pošalji",
     "contact.call": "Pozovite, javlja se Adem",
 
 
-    "footer.line": "FourthWave, mali studio za velike ideje. Web, aplikacije, video i marketing.",
+    "footer.line": "FourthWave. Web stranice, aplikacije, video, fotografija i marketing.",
     "footer.explore": "Navigacija",
-    "footer.follow": "Društvene mreže (uskoro)",
+    "footer.follow": "Društvene mreže",
     "footer.top": "Na vrh",
 
   },
@@ -432,12 +478,6 @@ const TEXT = {
     heroBox = { start, end };
     heroLogo.style.width = `${start.w}px`;
 
-    // Phones: the Šanko devices go under the text, so styles.css needs to
-    // know where the text ends.
-    $$(".product-copy").forEach((el) => {
-      el.parentElement.style.setProperty("--text-end", `${el.offsetTop + el.offsetHeight}px`);
-    });
-
     sizeSea();
     cacheBoxes();
   }
@@ -628,51 +668,6 @@ const TEXT = {
   }
 
 
-  /* ---- Šanko: the laptop opens, the phone rises, then four screens */
-
-  const prodEl = document.getElementById("sanko-app");
-  const prod = prodEl && {
-    steps: [...prodEl.querySelectorAll(".product-steps li")],
-    dots: [...prodEl.querySelectorAll(".product-dots i")],
-    phone: [...prodEl.querySelectorAll('[data-screens="phone"] img')],
-    desk: [...prodEl.querySelectorAll('[data-screens="laptop"] img')],
-  };
-
-  function renderProduct(el, p) {
-    el.style.setProperty("--open", easeInOut(step(p, 0, 0.18)).toFixed(4));
-    const n = prod.steps.length;
-    const phase = step(p, 0.2, 0.88) * (n - 1);
-    const k = Math.min(n - 2, Math.floor(phase));
-    // Each screen holds still for most of its stretch, then hands over.
-    const tt = easeInOut(step(phase - k, 0.62, 1));
-
-    for (let i = 0; i < n; i++) {
-      const a = i === k ? 1 - tt : i === k + 1 ? tt : 0;
-      prod.steps[i].style.setProperty("--a", a.toFixed(3));
-      prod.steps[i].classList.toggle("on", i === (tt < 0.5 ? k : k + 1));
-      prod.dots[i].style.setProperty("--a", clamp(step(p, 0.06, 0.88) * n - i).toFixed(3));
-
-      // Phone: screens push in from the right, like moving through the app.
-      const ph = prod.phone[i];
-      const dk = prod.desk[i];
-      if (i < k || i > k + 1) {
-        ph.style.opacity = "0";
-        dk.style.opacity = "0";
-        continue;
-      }
-      const isNext = i === k + 1;
-      ph.style.opacity = isNext && tt === 0 ? "0" : "1";
-      ph.style.transform = isNext
-        ? `translate3d(${((1 - tt) * 100).toFixed(2)}%,0,0)`
-        : `translate3d(${(-tt * 28).toFixed(2)}%,0,0) scale(${(1 - tt * 0.04).toFixed(4)})`;
-      ph.style.filter = isNext ? "" : `brightness(${(1 - tt * 0.35).toFixed(3)})`;
-      // Laptop: a soft crossfade with a little settle.
-      dk.style.opacity = isNext ? tt.toFixed(3) : "1";
-      dk.style.transform = isNext ? `scale(${(1.035 - tt * 0.035).toFixed(4)})` : "";
-    }
-    el.style.setProperty("--toast", easeOut(step(p, 0.86, 0.95)).toFixed(4));
-  }
-
   let videoPlaying = false;
 
   /* ---- The reel: timecode, playhead and the clip under it */
@@ -739,18 +734,16 @@ const TEXT = {
       s.el.style.setProperty("--p", p.toFixed(4));
       s.el.style.setProperty("--in", easeOut(s.vin).toFixed(4));
 
-      if (s.name === "video") {
-        s.el.style.setProperty("--e", easeInOut(step(p, 0.08, 0.62)).toFixed(4));
-        const onScreen = r.top < vh && r.bottom > 0;
-        if (onScreen !== videoPlaying) {
-          videoPlaying = onScreen;
-          if (onScreen) filmVideo.play().catch(() => {});
-          else filmVideo.pause();
-        }
-      } else if (s.name === "product" && prod) {
-        renderProduct(s.el, p);
-      }
     }
+  }
+
+  const filmBox = $("#film");
+  if (filmBox) {
+    new IntersectionObserver(([e]) => {
+      videoPlaying = e.isIntersecting;
+      if (videoPlaying && !document.querySelector("dialog[open]")) filmVideo.play().catch(() => {});
+      else filmVideo.pause();
+    }, { threshold: 0.2 }).observe(filmBox);
   }
 
   /* ---- Fixed chrome, parallax */
@@ -958,7 +951,7 @@ const TEXT = {
   // the phone layout places the logo above it, so measure again then.
   if ("ResizeObserver" in window) {
     const ro = new ResizeObserver(() => measure());
-    [heroCopy, ...$$(".product-copy")].forEach((el) => ro.observe(el));
+    ro.observe(heroCopy);
   }
   if (location.hash) {
     const target = document.getElementById(location.hash.slice(1));
@@ -1001,23 +994,80 @@ const TEXT = {
   }, { threshold: 0, rootMargin: "0px 0px -9% 0px" });
   $$(".rv").forEach((el) => io.observe(el));
 
-  /* ---- Service cards lean toward the pointer, and the light follows it. */
-  if (finePointer && !reduceMotion) {
-    $$(".svc-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        card.style.setProperty("--ry", `${((x - 0.5) * 10).toFixed(2)}deg`);
-        card.style.setProperty("--rx", `${((0.5 - y) * 8).toFixed(2)}deg`);
-        card.style.setProperty("--lx", `${(x * 100).toFixed(1)}%`);
-        card.style.setProperty("--ly", `${(y * 100).toFixed(1)}%`);
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.setProperty("--ry", "0deg");
-        card.style.setProperty("--rx", "0deg");
-      });
+  /* ---- Services: split panels. Wide screens open the panel under the
+     pointer or focus; on a phone each card lights up while on screen. A lit
+     panel's device turns through its screens and plays its video. */
+  const spPanels = $$("#sx .sp-panel");
+  const spWide = window.matchMedia("(min-width: 961px)");
+  let spSeen = false;
+
+  function spLight(panel, on) {
+    panel.classList.toggle("on", on);
+    const video = $("video", panel);
+    if (!video) return;
+    if (on && spSeen && !reduceMotion) {
+      if (!video.src) video.src = video.dataset.src;
+      video.play().catch(() => {});
+    } else video.pause();
+  }
+  const spFocus = (i) => spPanels.forEach((panel, k) => spLight(panel, k === i));
+
+  spPanels.forEach((panel, i) => {
+    const open = () => { if (spWide.matches && !panel.classList.contains("on")) spFocus(i); };
+    panel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") open(); });
+    panel.addEventListener("focusin", open);
+    panel.addEventListener("click", (e) => {
+      if (!spWide.matches || panel.classList.contains("on")) return;
+      e.preventDefault();
+      spFocus(i);
     });
+  });
+
+  const spSection = $("#sx");
+  if (spSection) {
+    new IntersectionObserver(([e]) => {
+      spSeen = e.isIntersecting;
+      const lit = spPanels.find((panel) => panel.classList.contains("on"));
+      if (lit && spWide.matches) spLight(lit, true);
+    }, { threshold: 0.2 }).observe(spSection);
+  }
+  const spIo = new IntersectionObserver((entries) => {
+    if (spWide.matches) return;
+    for (const e of entries) spLight(e.target, e.isIntersecting);
+  }, { threshold: 0.5 });
+  spPanels.forEach((panel) => spIo.observe(panel));
+  spWide.addEventListener("change", () => { if (spWide.matches) spFocus(0); });
+
+  if (!reduceMotion) {
+    setInterval(() => {
+      if (document.hidden || !spSeen) return;
+      $$("#sx .sp-panel.on [data-cycle]").forEach((box) => {
+        const all = [...box.children].filter((el) => el.tagName === "IMG");
+        const at = all.findIndex((el) => el.classList.contains("on"));
+        all[at].classList.remove("on");
+        all[(at + 1) % all.length].classList.add("on");
+      });
+      $$("#sx .sp-panel.on [data-stack]").forEach((stack) => {
+        const figs = [...stack.children];
+        figs.forEach((f) => f.style.setProperty("--k", (Number(f.style.getPropertyValue("--k")) - 1 + figs.length) % figs.length));
+      });
+    }, 2600);
+  }
+
+  /* ---- Šanko: the laptop and phone go through the app's screens */
+  const prStage = $(".pr-stage");
+  if (prStage && !reduceMotion) {
+    let prSeen = false;
+    new IntersectionObserver(([e]) => { prSeen = e.isIntersecting; }).observe(prStage);
+    setInterval(() => {
+      if (document.hidden || !prSeen) return;
+      $$("[data-cycle]", prStage).forEach((box) => {
+        const all = [...box.children];
+        const at = all.findIndex((el) => el.classList.contains("on"));
+        all[at].classList.remove("on");
+        all[(at + 1) % all.length].classList.add("on");
+      });
+    }, 3200);
   }
 
   /* ---- The photo slider: a 3D carousel that turns on its own every few
@@ -1106,6 +1156,7 @@ const TEXT = {
     dialog.addEventListener("close", () => {
       root.style.overflow = "";
       $("video", dialog)?.pause();
+      if (videoPlaying) filmVideo.play().catch(() => {});
     });
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog || e.target.closest("[data-close]")) dialog.close();

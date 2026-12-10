@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=38">
+  <link rel="stylesheet" href="styles.css?v=42">
 </head>
 <body>
   <!--
@@ -95,55 +95,81 @@
       </div>
     </section>
 
-    <!-- 01 · Services: five cards that rise and unfold in 3D as they come
-         into view, and tilt toward the pointer. -->
+    <!-- 01 · Services. The width is split into five panels, one per
+         service. The panel under the pointer (or keyboard focus) opens with
+         a piece of our work in a device; on a phone they are cards. -->
     <section class="services" id="services" data-sea="0.3">
       <header class="sec-head rv">
         <h2 class="h2" data-i18n="svc.title"></h2>
         <p class="lede" data-i18n="svc.lede"></p>
       </header>
-      <div class="svc-grid">
-        <a class="svc-card svc-web rv" href="#contact" style="--i:0; --img:url('assets/sections/web-wide.webp?v=3')">
-          <span class="svc-bg" aria-hidden="true"></span>
-          <span class="svc-top"><span class="svc-n mono">01</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 14l-2 2 2 2M16 14l2 2-2 2M13.5 13l-3 6"/></svg></span></span>
-          <span class="svc-body"><b class="svc-name" data-i18n="svc.web"></b><span class="svc-desc" data-i18n="svc.web.d"></span></span>
-          <span class="svc-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="svc-card svc-mobile rv" href="#sanko-app" style="--i:1; --img:url('assets/sections/mobile-wide.webp?v=3')">
-          <span class="svc-bg" aria-hidden="true"></span>
-          <span class="svc-top"><span class="svc-n mono">02</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3M11 18.5h2"/></svg></span></span>
-          <span class="svc-body"><b class="svc-name" data-i18n="svc.mobile"></b><span class="svc-desc" data-i18n="svc.mobile.d"></span></span>
-          <span class="svc-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="svc-card svc-video rv" href="#video" style="--i:2; --img:url('assets/sections/video-wide.webp?v=3')">
-          <span class="svc-bg" aria-hidden="true"></span>
-          <span class="svc-top"><span class="svc-n mono">03</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span></span>
-          <span class="svc-body"><b class="svc-name" data-i18n="svc.video"></b><span class="svc-desc" data-i18n="svc.video.d"></span></span>
-          <span class="svc-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="svc-card svc-marketing rv" href="#contact" style="--i:3; --img:url('assets/sections/marketing-wide.webp?v=3')">
-          <span class="svc-bg" aria-hidden="true"></span>
-          <span class="svc-top"><span class="svc-n mono">04</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></span></span>
-          <span class="svc-body"><b class="svc-name" data-i18n="svc.marketing"></b><span class="svc-desc" data-i18n="svc.marketing.d"></span></span>
-          <span class="svc-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="svc-card svc-photo rv" href="#foto" style="--i:4; --img:url('assets/sections/foto-wide.webp')">
-          <span class="svc-bg" aria-hidden="true"></span>
-          <span class="svc-top"><span class="svc-n mono">05</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></span>
-          <span class="svc-body"><b class="svc-name" data-i18n="svc.photo"></b><span class="svc-desc" data-i18n="svc.photo.d"></span></span>
-          <span class="svc-go" aria-hidden="true">↗</span>
-        </a>
+      <div class="sp" id="sx">
+        <div class="sp-panel sp-web on" data-i="0" tabindex="0">
+          <div class="sp-bg" aria-hidden="true"><img src="assets/sanko/desk-1.webp" alt="" loading="lazy" decoding="async"></div>
+          <p class="sp-vert" aria-hidden="true"><span data-i18n="svc.web"></span><i>+</i></p>
+          <div class="sp-device" aria-hidden="true"><div class="sx-lap"><div class="sx-lap-lid"><div class="sx-lap-screen" data-cycle><img class="on" src="assets/sanko/desk-1.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><img src="assets/sanko/desk-2.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><img src="assets/sanko/desk-3.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><img src="assets/sanko/desk-4.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></div><i class="sx-lap-cam"></i></div><div class="sx-lap-base"><i></i></div></div></div>
+          <div class="sp-info">
+            <h3 class="sp-name" data-i18n="svc.web"></h3>
+            <p class="sp-desc" data-i18n="svc.web.d"></p>
+            <a class="sp-link mono" href="#sanko-app"><span data-i18n="svc.web.tag"></span><i aria-hidden="true">↓</i></a>
+          </div>
+        </div>
+        <div class="sp-panel sp-mobile" data-i="1" tabindex="0">
+          <div class="sp-bg" aria-hidden="true"><img src="assets/sanko/phone-2.webp" alt="" loading="lazy" decoding="async"></div>
+          <p class="sp-vert" aria-hidden="true"><span data-i18n="svc.mobile"></span><i>+</i></p>
+          <div class="sp-device" aria-hidden="true"><div class="sx-phone back"><div class="sx-phone-screen"><img src="assets/sanko/phone-3.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"></div><i class="sx-phone-island"></i></div><div class="sx-phone front"><div class="sx-phone-screen" data-cycle><img class="on" src="assets/sanko/phone-1.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"><img src="assets/sanko/phone-2.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"><img src="assets/sanko/phone-4.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"></div><i class="sx-phone-island"></i></div></div>
+          <div class="sp-info">
+            <h3 class="sp-name" data-i18n="svc.mobile"></h3>
+            <p class="sp-desc" data-i18n="svc.mobile.d"></p>
+            <a class="sp-link mono" href="#sanko-app"><span data-i18n="svc.mobile.tag"></span><i aria-hidden="true">↓</i></a>
+          </div>
+        </div>
+        <div class="sp-panel sp-video" data-i="2" tabindex="0">
+          <div class="sp-bg" aria-hidden="true"><img src="assets/content/reel-poster.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
+          <p class="sp-vert" aria-hidden="true"><span data-i18n="svc.video"></span><i>+</i></p>
+          <div class="sp-device" aria-hidden="true"><div class="sx-edit"><div class="sx-edit-frame"><video muted loop playsinline preload="none" poster="assets/content/reel-poster.jpg?v=2" data-src="assets/content/reel-loop.mp4?v=2"></video><span class="sx-edit-tc mono">V1 · 1080p</span></div><div class="sx-edit-strip"><img src="assets/content/reel/01.webp" alt="" width="128" height="96" loading="lazy" decoding="async"><img src="assets/content/reel/02.webp" alt="" width="128" height="96" loading="lazy" decoding="async"><img src="assets/content/reel/03.webp" alt="" width="128" height="96" loading="lazy" decoding="async"><img src="assets/content/reel/04.webp" alt="" width="128" height="96" loading="lazy" decoding="async"><img src="assets/content/reel/05.webp" alt="" width="128" height="96" loading="lazy" decoding="async"><img src="assets/content/reel/06.webp" alt="" width="128" height="96" loading="lazy" decoding="async"><img src="assets/content/reel/07.webp" alt="" width="128" height="96" loading="lazy" decoding="async"><img src="assets/content/reel/08.webp" alt="" width="128" height="96" loading="lazy" decoding="async"><img src="assets/content/reel/09.webp" alt="" width="128" height="96" loading="lazy" decoding="async"><i class="sx-edit-head"></i></div></div></div>
+          <div class="sp-info">
+            <h3 class="sp-name" data-i18n="svc.video"></h3>
+            <p class="sp-desc" data-i18n="svc.video.d"></p>
+            <a class="sp-link mono" href="#video"><span data-i18n="svc.video.tag"></span><i aria-hidden="true">↓</i></a>
+          </div>
+        </div>
+        <div class="sp-panel sp-marketing" data-i="3" tabindex="0">
+          <div class="sp-bg" aria-hidden="true"><img src="assets/sanko/spot/poster.webp" alt="" loading="lazy" decoding="async"></div>
+          <p class="sp-vert" aria-hidden="true"><span data-i18n="svc.marketing"></span><i>+</i></p>
+          <div class="sp-device" aria-hidden="true"><div class="sx-phone front"><div class="sx-phone-screen sx-post"><div class="sx-post-head"><img src="assets/sanko/icon.webp" alt="" width="64" height="64" loading="lazy"><span><b>Šanko</b><small data-i18n="svc.post.sponsored">Sponsored</small></span><i>···</i></div><div class="sx-post-media"><img src="assets/sanko/spot/poster.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="sx-post-cta"><span data-i18n="svc.post.cta">Send message</span><i>›</i></div><div class="sx-post-act" aria-hidden="true"><i>♡</i><i>◯</i><i>➤</i></div><p class="sx-post-text"><b>Šanko</b> <span data-i18n="svc.post.text">Every shift under control.</span></p></div><i class="sx-phone-island"></i></div></div>
+          <div class="sp-info">
+            <h3 class="sp-name" data-i18n="svc.marketing"></h3>
+            <p class="sp-desc" data-i18n="svc.marketing.d"></p>
+            <a class="sp-link mono" href="#sanko"><span data-i18n="svc.marketing.tag"></span><i aria-hidden="true">↓</i></a>
+          </div>
+        </div>
+        <div class="sp-panel sp-photo" data-i="4" tabindex="0">
+          <div class="sp-bg" aria-hidden="true"><img src="assets/content/foto/01-s.webp?v=2" alt="" loading="lazy" decoding="async"></div>
+          <p class="sp-vert" aria-hidden="true"><span data-i18n="svc.photo"></span><i>+</i></p>
+          <div class="sp-device" aria-hidden="true"><div class="sx-pics" data-stack><figure style="--k:0"><img src="assets/content/foto/01-s.webp?v=2" alt="" width="600" height="750" loading="lazy" decoding="async"></figure><figure style="--k:1"><img src="assets/content/foto/03-s.webp?v=2" alt="" width="600" height="750" loading="lazy" decoding="async"></figure><figure style="--k:2"><img src="assets/content/foto/04-s.webp?v=2" alt="" width="600" height="750" loading="lazy" decoding="async"></figure><figure style="--k:3"><img src="assets/content/foto/02-s.webp?v=2" alt="" width="600" height="750" loading="lazy" decoding="async"></figure><figure style="--k:4"><img src="assets/content/foto/06-s.webp?v=2" alt="" width="600" height="750" loading="lazy" decoding="async"></figure><figure style="--k:5"><img src="assets/content/foto/08-s.webp?v=2" alt="" width="600" height="750" loading="lazy" decoding="async"></figure></div></div>
+          <div class="sp-info">
+            <h3 class="sp-name" data-i18n="svc.photo"></h3>
+            <p class="sp-desc" data-i18n="svc.photo.d"></p>
+            <a class="sp-link mono" href="#foto"><span data-i18n="svc.photo.tag"></span><i aria-hidden="true">↓</i></a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 01b · Photography: the dishes we shot for a restaurant's menu, in a
-         slider that turns on its own (main.js: the slider). -->
+    <!-- 01b · Photography: what we shoot, then one shoot as the example (the
+         dishes for a restaurant's menu) in a slider that turns on its own. -->
     <section class="foto" id="foto" data-sea="0.25">
       <header class="sec-head foto-head rv">
-        <p class="spot-kicker mono"><span data-i18n="foto.kicker">From our work</span></p>
         <h2 class="h2" data-i18n="foto.title"></h2>
-        <p class="lede" data-i18n="foto.lede"></p>
+        <div class="foto-side">
+          <p class="lede" data-i18n="foto.lede"></p>
+          <ul class="foto-kinds">
+            <li data-i18n="foto.k1"></li><li data-i18n="foto.k2"></li><li data-i18n="foto.k3"></li><li data-i18n="foto.k4"></li><li data-i18n="foto.k5"></li>
+          </ul>
+        </div>
       </header>
+      <p class="foto-case rv"><span data-i18n="foto.case"></span></p>
       <div class="foto-slider rv" data-slider aria-roledescription="carousel">
         <div class="foto-track">
           <figure class="foto-slide"><img src="assets/content/foto/01-m.webp?v=2" srcset="assets/content/foto/01-s.webp?v=2 600w, assets/content/foto/01-m.webp?v=2 900w, assets/content/foto/01.webp?v=2 1400w" sizes="(max-width: 700px) 64vw, 400px" alt="" width="1400" height="1750" decoding="async"></figure>
@@ -169,79 +195,83 @@
       </div>
     </section>
 
-    <!-- 04 · Video: the frame opens up to fill the screen -->
-    <section class="scene video" id="video" data-scene="video" data-sea="0">
-      <div class="sticky">
-        <div class="scene-bg" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 760px)" srcset="assets/sections/video-tall.webp?v=3">
-            <img src="assets/sections/video-wide.webp?v=3" alt="" loading="lazy" decoding="async">
-          </picture>
+    <!-- 04 · Video: what we cut, then our reel playing in a frame with its
+         real timeline (each cut is a clip you can jump to). -->
+    <section class="vx" id="video" data-sea="0">
+      <header class="vx-head rv">
+        <h2 class="h2" data-i18n="video.title"></h2>
+        <div class="vx-side">
+          <p class="lede" data-i18n="video.lede"></p>
+          <button class="btn" type="button" data-video><span data-i18n="video.play">Watch with sound</span><i aria-hidden="true">▶</i></button>
         </div>
+      </header>
+      <div class="vx-player rv">
         <div class="film" id="film">
           <video src="assets/content/reel-loop.mp4?v=2" poster="assets/content/reel-poster.jpg?v=2" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <p class="vx-tag" aria-hidden="true"><i></i><span data-i18n="video.tag">Cuts from our work</span><b id="reelClip">01 / 29</b></p>
         </div>
-
-        <!-- The reel shown like an edit in progress: crop marks, a live
-             timecode and the real cuts of the reel on a timeline. -->
-        <div class="film-ui">
-          <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span>
-          <span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
-          <p class="film-tag mono" aria-hidden="true"><i></i><span data-i18n="video.tag">Our best edits</span><b id="reelClip">01 / 29</b></p>
-          <div class="timeline">
-            <div class="timeline-head mono" aria-hidden="true">
-              <span>V1</span><b id="reelTc">00:00:00:00</b><span id="reelDur">00:00:42:14</span>
-            </div>
+        <div class="vx-edit">
+          <div class="vx-time mono" aria-hidden="true"><span>V1</span><b id="reelTc">00:00:00:00</b><span id="reelDur">00:00:42:14</span></div>
+          <div class="vx-scroll">
             <div class="reel-wrap">
-              <ol class="reel-track" id="reelTrack">
-              <li style="--w:1.00"><button type="button" aria-label="Clip 1" data-t="0.00"><img src="assets/content/reel/01.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.38"><button type="button" aria-label="Clip 2" data-t="1.00"><img src="assets/content/reel/02.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:2.09"><button type="button" aria-label="Clip 3" data-t="2.38"><img src="assets/content/reel/03.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:0.83"><button type="button" aria-label="Clip 4" data-t="4.46"><img src="assets/content/reel/04.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.25"><button type="button" aria-label="Clip 5" data-t="5.30"><img src="assets/content/reel/05.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:2.25"><button type="button" aria-label="Clip 6" data-t="6.55"><img src="assets/content/reel/06.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.75"><button type="button" aria-label="Clip 7" data-t="8.80"><img src="assets/content/reel/07.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:2.09"><button type="button" aria-label="Clip 8" data-t="10.55"><img src="assets/content/reel/08.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.50"><button type="button" aria-label="Clip 9" data-t="12.64"><img src="assets/content/reel/09.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:0.71"><button type="button" aria-label="Clip 10" data-t="14.14"><img src="assets/content/reel/10.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.38"><button type="button" aria-label="Clip 11" data-t="14.85"><img src="assets/content/reel/11.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.25"><button type="button" aria-label="Clip 12" data-t="16.22"><img src="assets/content/reel/12.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.00"><button type="button" aria-label="Clip 13" data-t="17.48"><img src="assets/content/reel/13.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.00"><button type="button" aria-label="Clip 14" data-t="18.48"><img src="assets/content/reel/14.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:2.21"><button type="button" aria-label="Clip 15" data-t="19.48"><img src="assets/content/reel/15.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:3.13"><button type="button" aria-label="Clip 16" data-t="21.69"><img src="assets/content/reel/16.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:2.75"><button type="button" aria-label="Clip 17" data-t="24.82"><img src="assets/content/reel/17.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.38"><button type="button" aria-label="Clip 18" data-t="27.57"><img src="assets/content/reel/18.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.17"><button type="button" aria-label="Clip 19" data-t="28.95"><img src="assets/content/reel/19.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.25"><button type="button" aria-label="Clip 20" data-t="30.11"><img src="assets/content/reel/20.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:0.83"><button type="button" aria-label="Clip 21" data-t="31.36"><img src="assets/content/reel/21.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.00"><button type="button" aria-label="Clip 22" data-t="32.20"><img src="assets/content/reel/22.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.08"><button type="button" aria-label="Clip 23" data-t="33.20"><img src="assets/content/reel/23.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.17"><button type="button" aria-label="Clip 24" data-t="34.28"><img src="assets/content/reel/24.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.17"><button type="button" aria-label="Clip 25" data-t="35.45"><img src="assets/content/reel/25.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:2.34"><button type="button" aria-label="Clip 26" data-t="36.62"><img src="assets/content/reel/26.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.08"><button type="button" aria-label="Clip 27" data-t="38.96"><img src="assets/content/reel/27.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.08"><button type="button" aria-label="Clip 28" data-t="40.04"><img src="assets/content/reel/28.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              <li style="--w:1.46"><button type="button" aria-label="Clip 29" data-t="41.12"><img src="assets/content/reel/29.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-              </ol>
+            <ol class="reel-track" id="reelTrack">
+            <li style="--w:1.00"><button type="button" aria-label="Clip 1" data-t="0.00"><img src="assets/content/reel/01.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.38"><button type="button" aria-label="Clip 2" data-t="1.00"><img src="assets/content/reel/02.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:2.09"><button type="button" aria-label="Clip 3" data-t="2.38"><img src="assets/content/reel/03.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:0.83"><button type="button" aria-label="Clip 4" data-t="4.46"><img src="assets/content/reel/04.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.25"><button type="button" aria-label="Clip 5" data-t="5.30"><img src="assets/content/reel/05.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:2.25"><button type="button" aria-label="Clip 6" data-t="6.55"><img src="assets/content/reel/06.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.75"><button type="button" aria-label="Clip 7" data-t="8.80"><img src="assets/content/reel/07.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:2.09"><button type="button" aria-label="Clip 8" data-t="10.55"><img src="assets/content/reel/08.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.50"><button type="button" aria-label="Clip 9" data-t="12.64"><img src="assets/content/reel/09.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:0.71"><button type="button" aria-label="Clip 10" data-t="14.14"><img src="assets/content/reel/10.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.38"><button type="button" aria-label="Clip 11" data-t="14.85"><img src="assets/content/reel/11.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.25"><button type="button" aria-label="Clip 12" data-t="16.22"><img src="assets/content/reel/12.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.00"><button type="button" aria-label="Clip 13" data-t="17.48"><img src="assets/content/reel/13.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.00"><button type="button" aria-label="Clip 14" data-t="18.48"><img src="assets/content/reel/14.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:2.21"><button type="button" aria-label="Clip 15" data-t="19.48"><img src="assets/content/reel/15.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:3.13"><button type="button" aria-label="Clip 16" data-t="21.69"><img src="assets/content/reel/16.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:2.75"><button type="button" aria-label="Clip 17" data-t="24.82"><img src="assets/content/reel/17.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.38"><button type="button" aria-label="Clip 18" data-t="27.57"><img src="assets/content/reel/18.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.17"><button type="button" aria-label="Clip 19" data-t="28.95"><img src="assets/content/reel/19.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.25"><button type="button" aria-label="Clip 20" data-t="30.11"><img src="assets/content/reel/20.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:0.83"><button type="button" aria-label="Clip 21" data-t="31.36"><img src="assets/content/reel/21.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.00"><button type="button" aria-label="Clip 22" data-t="32.20"><img src="assets/content/reel/22.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.08"><button type="button" aria-label="Clip 23" data-t="33.20"><img src="assets/content/reel/23.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.17"><button type="button" aria-label="Clip 24" data-t="34.28"><img src="assets/content/reel/24.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.17"><button type="button" aria-label="Clip 25" data-t="35.45"><img src="assets/content/reel/25.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:2.34"><button type="button" aria-label="Clip 26" data-t="36.62"><img src="assets/content/reel/26.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.08"><button type="button" aria-label="Clip 27" data-t="38.96"><img src="assets/content/reel/27.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.08"><button type="button" aria-label="Clip 28" data-t="40.04"><img src="assets/content/reel/28.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            <li style="--w:1.46"><button type="button" aria-label="Clip 29" data-t="41.12"><img src="assets/content/reel/29.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
+            </ol>
               <span class="playhead" id="reelHead" aria-hidden="true"></span>
             </div>
           </div>
         </div>
-        <div class="film-text">
-          <h2 class="h2 huge" data-i18n="video.title"></h2>
-        </div>
-        <div class="film-foot">
-          <button class="btn" type="button" data-video><span data-i18n="video.play">Watch with sound</span><i aria-hidden="true">▶</i></button>
-        </div>
       </div>
+      <ul class="vx-formats">
+        <li class="vx-format"><span class="vx-ratio r916" aria-hidden="true"><i></i></span><div><b data-i18n="video.f1"></b><p data-i18n="video.f1.d"></p></div></li>
+        <li class="vx-format"><span class="vx-ratio r169" aria-hidden="true"><i></i></span><div><b data-i18n="video.f2"></b><p data-i18n="video.f2.d"></p></div></li>
+        <li class="vx-format"><span class="vx-ratio r45" aria-hidden="true"><i></i></span><div><b data-i18n="video.f3"></b><p data-i18n="video.f3.d"></p></div></li>
+      </ul>
     </section>
 
     <!-- 06 · Šanko: the ad first, then the scene below shows how it works. -->
     <section class="spot-sec" id="sanko" data-sea="0.3">
-      <header class="sec-head rv">
-        <p class="spot-kicker mono"><img src="assets/sanko/icon.webp" alt="" width="192" height="192"><span data-i18n="spot.kicker">Šanko · the ad</span></p>
-        <h2 class="h2" data-i18n="spot.title"></h2>
+      <header class="ad-head rv">
+        <div>
+          <p class="ad-by"><img src="assets/sanko/icon.webp" alt="" width="192" height="192"><span data-i18n="spot.kicker">An ad we made for Šanko</span></p>
+          <h2 class="h2" data-i18n="spot.title"></h2>
+        </div>
+        <div class="ad-side">
+          <p class="lede" data-i18n="spot.lede"></p>
+          <dl class="ad-facts">
+            <div><dt data-i18n="spot.f.len">Length</dt><dd>0:33</dd></div>
+            <div><dt data-i18n="spot.f.fmt">Format</dt><dd>16:9</dd></div>
+            <div><dt data-i18n="spot.f.for">For</dt><dd>Instagram · Facebook · web</dd></div>
+          </dl>
+        </div>
       </header>
       <div class="spot" id="sanko-spot" data-spot data-next="assets/sanko/detalji/sanko-detalji-1080.mp4" data-next-sm="assets/sanko/detalji/sanko-detalji-720.mp4" data-next-poster="assets/sanko/detalji/poster.webp" data-src="assets/sanko/spot/sanko-spot-1080.mp4" data-src-sm="assets/sanko/spot/sanko-spot-720.mp4">
         <div class="spot-frame">
@@ -281,84 +311,61 @@
       </div>
     </section>
 
-    <!-- 06b · Šanko: our own product. A laptop opens, a phone rises, and the
-         two screens walk through one shift together while you scroll. -->
-    <section class="scene product" id="sanko-app" data-scene="product" data-sea="0.3">
-      <div class="sticky">
-
-        <div class="product-copy">
-          <div class="product-name">
+    <!-- 06b · Šanko: our own product. The pitch beside the app on a laptop
+         and a phone, then what it does (real screens) and the facts. -->
+    <section class="pr" id="sanko-app" data-sea="0.3">
+      <div class="pr-top">
+        <div class="pr-copy rv">
+          <div class="pr-name">
             <img src="assets/sanko/icon.webp" alt="" width="192" height="192">
-            <div>
-              <h2 class="h2">Šanko</h2>
-              <p data-i18n="prod.tag">Digital bar book</p>
-            </div>
+            <div><h2 class="pr-title">Šanko</h2><p data-i18n="prod.tag">Digital bar book</p></div>
           </div>
-          <p class="product-head" data-i18n="prod.head">See a shortage the moment it happens.</p>
+          <p class="pr-head" data-i18n="prod.head">See a shortage the moment it happens.</p>
           <p class="lede" data-i18n="prod.lede"></p>
-
-          <ol class="product-steps">
-            <li><span class="mono">01</span><div><b data-i18n="prod.s1"></b><p data-i18n="prod.s1.d"></p></div></li>
-            <li><span class="mono">02</span><div><b data-i18n="prod.s2"></b><p data-i18n="prod.s2.d"></p></div></li>
-            <li><span class="mono">03</span><div><b data-i18n="prod.s3"></b><p data-i18n="prod.s3.d"></p></div></li>
-            <li><span class="mono">04</span><div><b data-i18n="prod.s4"></b><p data-i18n="prod.s4.d"></p></div></li>
-          </ol>
-
-          <div class="product-why">
-            <p class="mono" data-i18n="prod.why">Why venues choose Šanko</p>
-            <ul>
-              <li data-i18n="prod.w1">Runs on Android, Windows and the web</li>
-              <li data-i18n="prod.w2">Works even when the internet goes down</li>
-              <li data-i18n="prod.w3">Staff training takes 15 minutes</li>
-              <li data-i18n="prod.w4">A simple monthly subscription per venue</li>
-            </ul>
-          </div>
-
-          <div class="product-foot actions">
+          <div class="actions pr-actions">
             <a class="btn" href="sanko/#kontakt"><span data-i18n="prod.demo">Ask for a free demo</span><i aria-hidden="true">→</i></a>
             <a class="btn ghost" href="sanko/"><span data-i18n="prod.more">All the information about the Šanko app</span><i aria-hidden="true">↗</i></a>
           </div>
         </div>
-
-        <div class="devices" aria-label="Šanko on a laptop and a phone" role="img">
-          <div class="laptop">
-            <div class="laptop-lid">
-              <span class="laptop-back" aria-hidden="true"></span>
-              <span class="laptop-cam" aria-hidden="true"></span>
-              <div class="laptop-screen" data-screens="laptop">
-                <img src="assets/sanko/desk-1.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
-                <img src="assets/sanko/desk-2.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
-                <img src="assets/sanko/desk-3.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
-                <img src="assets/sanko/desk-4.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="laptop-base" aria-hidden="true"><i></i></div>
-          </div>
-
-          <div class="handset">
-            <div class="handset-screen" data-screens="phone">
-              <img src="assets/sanko/phone-1.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
-              <img src="assets/sanko/phone-2.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
-              <img src="assets/sanko/phone-3.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
-              <img src="assets/sanko/phone-4.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
-            </div>
-            <span class="island" aria-hidden="true"></span>
-          </div>
-
-          <!-- The Telegram message the owner gets when a shift is closed (demo data). -->
-          <div class="toast" aria-hidden="true">
-            <img src="assets/sanko/icon.webp" alt="" width="192" height="192">
-            <div>
-              <p class="toast-head"><b>Šanko</b><span data-i18n="prod.toast.now">now</span></p>
-              <p class="toast-title" data-i18n="prod.toast.title">Korzo: shift 2 closed</p>
-              <p class="toast-line"><span data-i18n="prod.toast.due">To hand over</span><b>1.227,50 KM</b></p>
-              <p class="toast-line short"><span data-i18n="prod.toast.short">Short</span><b>10,00 KM</b></p>
-            </div>
-          </div>
+        <div class="pr-stage rv" role="img" aria-label="Šanko on a laptop and a phone">
+          <div class="sx-lap"><div class="sx-lap-lid"><div class="sx-lap-screen" data-cycle><img class="on" src="assets/sanko/desk-1.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><img src="assets/sanko/desk-2.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><img src="assets/sanko/desk-3.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><img src="assets/sanko/desk-4.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></div><i class="sx-lap-cam"></i></div><div class="sx-lap-base"><i></i></div></div>
+          <div class="sx-phone"><div class="sx-phone-screen" data-cycle><img class="on" src="assets/sanko/phone-1.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"><img src="assets/sanko/phone-2.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"><img src="assets/sanko/phone-3.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"><img src="assets/sanko/phone-4.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"></div><i class="sx-phone-island"></i></div>
         </div>
-
-        <div class="product-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
+
+      <ul class="pr-grid">
+        <li class="pr-card c3 rv">
+          <div class="pr-text"><b data-i18n="prod.s3"></b><p data-i18n="prod.s3.d"></p></div>
+          <div class="pr-shot is-desk"><img src="assets/sanko/desk-1.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></div>
+        </li>
+        <li class="pr-card c1 rv">
+          <div class="pr-text"><b data-i18n="prod.s1"></b><p data-i18n="prod.s1.d"></p></div>
+          <div class="pr-shot is-phone"><div class="sx-phone"><div class="sx-phone-screen"><img src="assets/sanko/phone-1.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"></div><i class="sx-phone-island"></i></div></div>
+        </li>
+        <li class="pr-card c2 rv">
+          <div class="pr-text"><b data-i18n="prod.s2"></b><p data-i18n="prod.s2.d"></p></div>
+          <div class="pr-shot is-phone"><div class="sx-phone"><div class="sx-phone-screen"><img src="assets/sanko/phone-2.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"></div><i class="sx-phone-island"></i></div></div>
+        </li>
+        <li class="pr-card c4 rv">
+          <div class="pr-text"><b data-i18n="prod.s4"></b><p data-i18n="prod.s4.d"></p></div>
+          <div class="pr-shot is-tg"><div class="pr-toast" aria-hidden="true">
+              <img src="assets/sanko/icon.webp" alt="" width="192" height="192">
+              <div>
+                <p class="pr-toast-head"><b>Šanko</b><span data-i18n="prod.toast.now">now</span></p>
+                <p class="pr-toast-title" data-i18n="prod.toast.title">Korzo: shift 2 closed</p>
+                <p class="pr-toast-line"><span data-i18n="prod.toast.due">To hand over</span><b>1.227,50 KM</b></p>
+                <p class="pr-toast-line short"><span data-i18n="prod.toast.short">Short</span><b>10,00 KM</b></p>
+              </div>
+            </div></div>
+        </li>
+      </ul>
+
+      <ul class="pr-facts rv">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13v9H3zM1 17h17M18 9h5v11h-5z"/></svg><span data-i18n="prod.w1"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"/></svg><span data-i18n="prod.w2"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="prod.w3"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><span data-i18n="prod.w4"></span></li>
+      </ul>
     </section>
 
     <section class="contact" id="contact" data-sea="1">
@@ -422,7 +429,7 @@
     <i class="jump-l d"><img src="assets/logo/logo.webp" alt=""></i>
   </div>
 
-  <script src="main.js?v=35"></script>
+  <script src="main.js?v=39"></script>
   <script src="track.js?v=2"></script>
   <script src="spot.js?v=6"></script>
 </body>
