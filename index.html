@@ -22,9 +22,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=42">
+  <link rel="stylesheet" href="styles.css?v=43">
 </head>
 <body>
+  <!-- Loading screen: three waves run while the page loads, then it lifts
+       off the top with a wavy edge and the hero intro starts. -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mid">
+      <svg class="loader-waves" viewBox="0 0 120 60">
+        <path class="w1" d="M0 16c10 0 10-8 20-8s10 8 20 8 10-8 20-8 10 8 20 8 10-8 20-8 10 8 20 8"/>
+        <path class="w2" d="M0 32c10 0 10-8 20-8s10 8 20 8 10-8 20-8 10 8 20 8 10-8 20-8 10 8 20 8"/>
+        <path class="w3" d="M0 48c10 0 10-8 20-8s10 8 20 8 10-8 20-8 10 8 20 8 10-8 20-8 10 8 20 8"/>
+      </svg>
+      <span class="loader-bar"><i></i></span>
+    </div>
+    <svg class="loader-edge" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0h1440v56c-120 40-240 40-360 0s-240-40-360 0-240 40-360 0-240-40-360 0z"/></svg>
+  </div>
   <!--
     Structure: a fixed sea of wave lines (canvas) sits behind everything.
     Sections marked data-scene are tall; their .sticky child stays on screen
@@ -195,8 +208,8 @@
       </div>
     </section>
 
-    <!-- 04 · Video: what we cut, then our reel playing in a frame with its
-         real timeline (each cut is a clip you can jump to). -->
+    <!-- 04 · Video: what we cut, then our reel in four parts, each playing
+         on its own card. A card opens into the whole reel with sound. -->
     <section class="vx" id="video" data-sea="0">
       <header class="vx-head rv">
         <h2 class="h2" data-i18n="video.title"></h2>
@@ -205,50 +218,44 @@
           <button class="btn" type="button" data-video><span data-i18n="video.play">Watch with sound</span><i aria-hidden="true">▶</i></button>
         </div>
       </header>
-      <div class="vx-player rv">
-        <div class="film" id="film">
-          <video src="assets/content/reel-loop.mp4?v=2" poster="assets/content/reel-poster.jpg?v=2" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-          <p class="vx-tag" aria-hidden="true"><i></i><span data-i18n="video.tag">Cuts from our work</span><b id="reelClip">01 / 29</b></p>
-        </div>
-        <div class="vx-edit">
-          <div class="vx-time mono" aria-hidden="true"><span>V1</span><b id="reelTc">00:00:00:00</b><span id="reelDur">00:00:42:14</span></div>
-          <div class="vx-scroll">
-            <div class="reel-wrap">
-            <ol class="reel-track" id="reelTrack">
-            <li style="--w:1.00"><button type="button" aria-label="Clip 1" data-t="0.00"><img src="assets/content/reel/01.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.38"><button type="button" aria-label="Clip 2" data-t="1.00"><img src="assets/content/reel/02.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:2.09"><button type="button" aria-label="Clip 3" data-t="2.38"><img src="assets/content/reel/03.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:0.83"><button type="button" aria-label="Clip 4" data-t="4.46"><img src="assets/content/reel/04.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.25"><button type="button" aria-label="Clip 5" data-t="5.30"><img src="assets/content/reel/05.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:2.25"><button type="button" aria-label="Clip 6" data-t="6.55"><img src="assets/content/reel/06.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.75"><button type="button" aria-label="Clip 7" data-t="8.80"><img src="assets/content/reel/07.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:2.09"><button type="button" aria-label="Clip 8" data-t="10.55"><img src="assets/content/reel/08.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.50"><button type="button" aria-label="Clip 9" data-t="12.64"><img src="assets/content/reel/09.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:0.71"><button type="button" aria-label="Clip 10" data-t="14.14"><img src="assets/content/reel/10.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.38"><button type="button" aria-label="Clip 11" data-t="14.85"><img src="assets/content/reel/11.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.25"><button type="button" aria-label="Clip 12" data-t="16.22"><img src="assets/content/reel/12.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.00"><button type="button" aria-label="Clip 13" data-t="17.48"><img src="assets/content/reel/13.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.00"><button type="button" aria-label="Clip 14" data-t="18.48"><img src="assets/content/reel/14.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:2.21"><button type="button" aria-label="Clip 15" data-t="19.48"><img src="assets/content/reel/15.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:3.13"><button type="button" aria-label="Clip 16" data-t="21.69"><img src="assets/content/reel/16.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:2.75"><button type="button" aria-label="Clip 17" data-t="24.82"><img src="assets/content/reel/17.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.38"><button type="button" aria-label="Clip 18" data-t="27.57"><img src="assets/content/reel/18.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.17"><button type="button" aria-label="Clip 19" data-t="28.95"><img src="assets/content/reel/19.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.25"><button type="button" aria-label="Clip 20" data-t="30.11"><img src="assets/content/reel/20.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:0.83"><button type="button" aria-label="Clip 21" data-t="31.36"><img src="assets/content/reel/21.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.00"><button type="button" aria-label="Clip 22" data-t="32.20"><img src="assets/content/reel/22.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.08"><button type="button" aria-label="Clip 23" data-t="33.20"><img src="assets/content/reel/23.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.17"><button type="button" aria-label="Clip 24" data-t="34.28"><img src="assets/content/reel/24.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.17"><button type="button" aria-label="Clip 25" data-t="35.45"><img src="assets/content/reel/25.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:2.34"><button type="button" aria-label="Clip 26" data-t="36.62"><img src="assets/content/reel/26.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.08"><button type="button" aria-label="Clip 27" data-t="38.96"><img src="assets/content/reel/27.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.08"><button type="button" aria-label="Clip 28" data-t="40.04"><img src="assets/content/reel/28.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            <li style="--w:1.46"><button type="button" aria-label="Clip 29" data-t="41.12"><img src="assets/content/reel/29.webp" alt="" width="128" height="96" loading="lazy" decoding="async"></button></li>
-            </ol>
-              <span class="playhead" id="reelHead" aria-hidden="true"></span>
-            </div>
-          </div>
-        </div>
+      <p class="vx-hint rv"><i aria-hidden="true"></i><span data-i18n="video.hint"></span></p>
+      <div class="vx-cards" id="vxCards">
+        <button class="vx-card rv" type="button" style="--i:0" data-i18n-label="video.open" aria-label="Watch the whole reel with sound">
+          <video src="assets/content/reel/q1.mp4" poster="assets/content/reel/q1.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="vx-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vx-meta" aria-hidden="true">
+            <b><span data-i18n="video.part">Part</span> 1</b>
+            <span>7 <span data-i18n="video.cuts">cuts</span> · 0:00–0:10</span>
+          </span>
+          <span class="vx-bar" aria-hidden="true"><i></i></span>
+        </button>
+        <button class="vx-card rv" type="button" style="--i:1" data-i18n-label="video.open" aria-label="Watch the whole reel with sound">
+          <video src="assets/content/reel/q2.mp4" poster="assets/content/reel/q2.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="vx-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vx-meta" aria-hidden="true">
+            <b><span data-i18n="video.part">Part</span> 2</b>
+            <span>8 <span data-i18n="video.cuts">cuts</span> · 0:10–0:21</span>
+          </span>
+          <span class="vx-bar" aria-hidden="true"><i></i></span>
+        </button>
+        <button class="vx-card rv" type="button" style="--i:2" data-i18n-label="video.open" aria-label="Watch the whole reel with sound">
+          <video src="assets/content/reel/q3.mp4" poster="assets/content/reel/q3.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="vx-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vx-meta" aria-hidden="true">
+            <b><span data-i18n="video.part">Part</span> 3</b>
+            <span>6 <span data-i18n="video.cuts">cuts</span> · 0:21–0:32</span>
+          </span>
+          <span class="vx-bar" aria-hidden="true"><i></i></span>
+        </button>
+        <button class="vx-card rv" type="button" style="--i:3" data-i18n-label="video.open" aria-label="Watch the whole reel with sound">
+          <video src="assets/content/reel/q4.mp4" poster="assets/content/reel/q4.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="vx-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vx-meta" aria-hidden="true">
+            <b><span data-i18n="video.part">Part</span> 4</b>
+            <span>8 <span data-i18n="video.cuts">cuts</span> · 0:32–0:42</span>
+          </span>
+          <span class="vx-bar" aria-hidden="true"><i></i></span>
+        </button>
       </div>
       <ul class="vx-formats">
         <li class="vx-format"><span class="vx-ratio r916" aria-hidden="true"><i></i></span><div><b data-i18n="video.f1"></b><p data-i18n="video.f1.d"></p></div></li>
@@ -414,9 +421,10 @@
     <p class="footer-bottom mono"><span>© <span id="year">2026</span> FourthWave</span><a href="#top" data-i18n="footer.top">Back to top</a></p>
   </footer>
 
-  <dialog class="dialog dialog-video" id="videoDialog" aria-label="Showreel">
+  <dialog class="reel-dialog" id="videoDialog" aria-label="Showreel">
+    <div class="reel-shade"></div>
+    <div class="reel-box"><video id="videoPlayer" src="assets/content/reel-full.mp4" poster="assets/content/reel-poster.jpg?v=2" loop playsinline preload="none"></video></div>
     <button class="dialog-close" type="button" data-close aria-label="Close">×</button>
-    <video id="videoPlayer" src="assets/content/reel-full.mp4" poster="assets/content/reel-poster.jpg?v=2" controls loop playsinline preload="none"></video>
   </dialog>
 
   <a class="wa-float" href="https://wa.me/387603122945?text=Zdravo%21%20Zanima%20me%20saradnja%20sa%20FourthWave." target="_blank" rel="noopener" aria-label="WhatsApp" data-track="kontakt-whatsapp-plutajuce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.7-1.1.2-.5.2-1 .1-1.1l-.4-.2z"/></svg><span data-i18n="cta.talk">Contact us</span></a>
@@ -429,7 +437,7 @@
     <i class="jump-l d"><img src="assets/logo/logo.webp" alt=""></i>
   </div>
 
-  <script src="main.js?v=39"></script>
+  <script src="main.js?v=40"></script>
   <script src="track.js?v=2"></script>
   <script src="spot.js?v=6"></script>
 </body>

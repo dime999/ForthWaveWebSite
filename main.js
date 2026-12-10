@@ -84,6 +84,10 @@ const TEXT = {
     "video.title": ["Video people", "<em>watch to the end.</em>"],
     "video.play": "Watch with sound",
     "video.tag": "Cuts from our work",
+    "video.open": "Watch the whole reel with sound",
+    "video.cuts": "cuts",
+    "video.part": "Part",
+    "video.hint": "Our reel in four parts. Open any of them for the whole video with sound.",
     "video.f3.d": "A venue, a product or an evening, from the shoot to the finished video.",
     "video.f3": "Promo and events",
     "video.f2.d": "Short, clear and ending with what to do next. The Šanko ad below is ours.",
@@ -198,6 +202,10 @@ const TEXT = {
     "video.title": ["Video koji se", "<em>gleda do kraja.</em>"],
     "video.play": "Pogledaj sa zvukom",
     "video.tag": "Isječci iz naših radova",
+    "video.open": "Pogledaj cijeli reel sa zvukom",
+    "video.cuts": "kadrova",
+    "video.part": "Dio",
+    "video.hint": "Naš reel u četiri dijela. Otvorite bilo koji za cijeli video sa zvukom.",
     "video.f3.d": "Lokal, proizvod ili večer, od snimanja do gotovog videa.",
     "video.f3": "Promo i događaji",
     "video.f2.d": "Kratko, jasno i sa porukom šta dalje. Šanko reklama ispod je naš rad.",
@@ -250,6 +258,13 @@ const TEXT = {
  */
 
 (() => {
+  // A reload always starts from the top (and drops the #section).
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const navType = performance.getEntriesByType?.("navigation")[0]?.type;
+  if (navType === "reload") {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -430,7 +445,6 @@ const TEXT = {
 
   const scenes = $$("[data-scene]").map((el) => ({ el, name: el.dataset.scene, p: -1, v: -1, vin: -1, pin: -1 }));
   const seaZones = $$("[data-sea]");
-  const filmVideo = $(".film video");
   const navLinks = $$(".bar-nav a");
 
   const layer = (name) => $(`[data-layer="${name}"]`);
@@ -668,53 +682,6 @@ const TEXT = {
   }
 
 
-  let videoPlaying = false;
-
-  /* ---- The reel: timecode, playhead and the clip under it */
-
-  const reelTrack = $("#reelTrack");
-  const reelClips = $$("#reelTrack button");
-  const reelStarts = reelClips.map((b) => Number(b.dataset.t));
-  const reelHead = $("#reelHead");
-  const reelTc = $("#reelTc");
-  const reelClip = $("#reelClip");
-  const FPS = 24;
-  let reelOn = -1;
-  let reelLoop = false;
-
-  const pad = (n) => String(n).padStart(2, "0");
-  const timecode = (t) => {
-    const f = Math.floor(t * FPS);
-    return `00:${pad(Math.floor(f / (FPS * 60)))}:${pad(Math.floor(f / FPS) % 60)}:${pad(f % FPS)}`;
-  };
-
-  function reelTick() {
-    const d = filmVideo.duration || 1;
-    const t = filmVideo.currentTime;
-    reelHead.style.setProperty("--t", (t / d).toFixed(4));
-    reelTc.textContent = timecode(t);
-    let i = reelStarts.length - 1;
-    while (i > 0 && reelStarts[i] > t) i--;
-    if (i !== reelOn) {
-      if (reelOn >= 0) reelClips[reelOn].classList.remove("on");
-      reelClips[i].classList.add("on");
-      reelOn = i;
-      reelClip.textContent = `${pad(i + 1)} / ${pad(reelClips.length)}`;
-    }
-    if (reelLoop) requestAnimationFrame(reelTick);
-  }
-
-  if (reelTrack) {
-    filmVideo.addEventListener("loadedmetadata", () => { $("#reelDur").textContent = timecode(filmVideo.duration); reelTick(); });
-    filmVideo.addEventListener("play", () => { if (!reelLoop) { reelLoop = true; requestAnimationFrame(reelTick); } });
-    filmVideo.addEventListener("pause", () => { reelLoop = false; });
-    filmVideo.addEventListener("seeked", reelTick);
-    reelClips.forEach((b) => b.addEventListener("click", () => {
-      filmVideo.currentTime = Number(b.dataset.t) + 0.02;
-      filmVideo.play().catch(() => {});
-    }));
-  }
-
   function renderScenes(time, dt) {
     const k = reduceMotion ? 1 : follow(9, dt);
     for (const s of scenes) {
@@ -735,15 +702,6 @@ const TEXT = {
       s.el.style.setProperty("--in", easeOut(s.vin).toFixed(4));
 
     }
-  }
-
-  const filmBox = $("#film");
-  if (filmBox) {
-    new IntersectionObserver(([e]) => {
-      videoPlaying = e.isIntersecting;
-      if (videoPlaying && !document.querySelector("dialog[open]")) filmVideo.play().catch(() => {});
-      else filmVideo.pause();
-    }, { threshold: 0.2 }).observe(filmBox);
   }
 
   /* ---- Fixed chrome, parallax */
@@ -962,22 +920,44 @@ const TEXT = {
 
   /* ---- Intro: the logo puts itself together while the page loads */
 
+  // The loading screen stays at least a moment, fills its bar, then lifts.
+  // Resolves when the lift is far enough along for the intro to start.
+  function liftLoader() {
+    const loader = $("#loader");
+    if (!loader) return Promise.resolve();
+    const hold = Math.max(0, 900 - performance.now());
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        loader.classList.add("full");
+        setTimeout(() => {
+          loader.classList.add("done");
+          setTimeout(resolve, reduceMotion ? 0 : 420);
+          setTimeout(() => loader.remove(), 1400);
+        }, reduceMotion ? 0 : 260);
+      }, hold);
+    });
+  }
+
   function playIntro() {
     const pieces = Object.values(L).filter((el) => el.tagName === "IMG");
     const loaded = Promise.all(pieces.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
     const timeout = new Promise((resolve) => setTimeout(resolve, 2500));
+
+    const fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+    const ready = Promise.race([Promise.all([loaded, fonts]), timeout]);
 
     if (reduceMotion || window.scrollY > 40) {
       introStart = 0;
       introT = 1e9;
       assembled = 1;
       heroLogo.classList.add("ready");
+      ready.then(liftLoader);
       return;
     }
 
     introRunning = true;
     root.style.overflow = "hidden";
-    Promise.race([loaded, timeout]).then(() => {
+    ready.then(liftLoader).then(() => {
       heroLogo.classList.add("ready");
       requestAnimationFrame((now) => { introStart = now; });
     });
@@ -1152,11 +1132,10 @@ const TEXT = {
     dialog.showModal();
   }
 
-  $$("dialog").forEach((dialog) => {
+  $$("dialog:not(#videoDialog)").forEach((dialog) => {
     dialog.addEventListener("close", () => {
       root.style.overflow = "";
       $("video", dialog)?.pause();
-      if (videoPlaying) filmVideo.play().catch(() => {});
     });
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog || e.target.closest("[data-close]")) dialog.close();
@@ -1182,14 +1161,102 @@ const TEXT = {
     });
   }
 
-  const videoDialog = $("#videoDialog");
-  $("[data-video]").addEventListener("click", () => {
-    openDialog(videoDialog);
-    const player = $("#videoPlayer");
-    player.currentTime = 0;
-    player.play().catch(() => {});
-    filmVideo.pause();
-    videoPlaying = false;
+  /* ---- The reel in four cards. Each plays its part while on screen; a
+     click grows the card into the whole reel with sound, and closing
+     shrinks it back into the card. */
+  const reelDialog = $("#videoDialog");
+  const reelBox = $(".reel-box", reelDialog);
+  const reelShade = $(".reel-shade", reelDialog);
+  const reelPlayer = $("#videoPlayer");
+  const vxCards = $$(".vx-card");
+  let reelFrom = null;
+  let vxPlaying = 0;
+  let vxRaf = 0;
+
+  function vxTick() {
+    vxCards.forEach((card) => {
+      const v = $("video", card);
+      if (!v.paused && v.duration) card.style.setProperty("--q", (v.currentTime / v.duration).toFixed(4));
+    });
+    vxRaf = vxPlaying > 0 ? requestAnimationFrame(vxTick) : 0;
+  }
+  vxCards.forEach((card) => {
+    const v = $("video", card);
+    v.addEventListener("play", () => { vxPlaying++; if (!vxRaf) vxRaf = requestAnimationFrame(vxTick); });
+    v.addEventListener("pause", () => { vxPlaying = Math.max(0, vxPlaying - 1); });
+  });
+  const vxSeen = new Set();
+  const vxIo = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = $("video", e.target);
+      if (e.isIntersecting) vxSeen.add(e.target); else vxSeen.delete(e.target);
+      if (e.isIntersecting && !reelDialog.open) { v.preload = "auto"; v.play().catch(() => {}); }
+      else v.pause();
+    }
+  }, { threshold: 0.35 });
+  vxCards.forEach((card) => vxIo.observe(card));
+
+  const boxAt = (r) => ({ left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+  function reelTarget() {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const w = Math.min(W - 32, ((H - 110) * 4) / 3, 1280);
+    const hh = (w * 3) / 4;
+    return { left: (W - w) / 2, top: (H - hh) / 2, width: w, height: hh };
+  }
+
+  function openReel(card) {
+    if (reelDialog.open) return;
+    reelFrom = card;
+    vxCards.forEach((c) => $("video", c).pause());
+    const from = card.getBoundingClientRect();
+    reelPlayer.poster = $("video", card).poster;
+    reelPlayer.controls = false;
+    gliding = false;
+    root.style.overflow = "hidden";
+    reelDialog.showModal();
+    const to = reelTarget();
+    Object.assign(reelBox.style, boxAt(to));
+    const time = reduceMotion ? 1 : 750;
+    reelShade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: time * 0.7, fill: "both" });
+    const grow = reelBox.animate([boxAt(from), boxAt(to)], { duration: time, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+    reelPlayer.currentTime = 0;
+    reelPlayer.play().catch(() => {});
+    grow.finished.then(() => {
+      reelPlayer.controls = true;
+      reelDialog.classList.add("shown");
+    }).catch(() => {});
+  }
+
+  function closeReel() {
+    if (!reelDialog.open || reelDialog.classList.contains("closing")) return;
+    reelDialog.classList.add("closing");
+    reelDialog.classList.remove("shown");
+    reelPlayer.controls = false;
+    reelPlayer.pause();
+    const from = reelBox.getBoundingClientRect();
+    const to = reelFrom ? reelFrom.getBoundingClientRect() : from;
+    const time = reduceMotion ? 1 : 620;
+    reelShade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: time, fill: "both" });
+    reelBox.animate([boxAt(from), boxAt(to)], { duration: time, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" })
+      .finished.then(() => {
+        reelDialog.close();
+        reelDialog.classList.remove("closing");
+        reelBox.getAnimations().forEach((an) => an.cancel());
+        reelShade.getAnimations().forEach((an) => an.cancel());
+        root.style.overflow = "";
+        vxSeen.forEach((c) => $("video", c).play().catch(() => {}));
+      }).catch(() => {});
+  }
+
+  reelDialog.addEventListener("cancel", (e) => { e.preventDefault(); closeReel(); });
+  reelDialog.addEventListener("click", (e) => {
+    if (e.target === reelDialog || e.target === reelShade || e.target.closest("[data-close]")) closeReel();
+  });
+  vxCards.forEach((card) => card.addEventListener("click", () => openReel(card)));
+  $("[data-video]").addEventListener("click", () => openReel(vxCards[0]));
+  window.addEventListener("resize", () => {
+    if (reelDialog.open && !reelDialog.classList.contains("closing")) Object.assign(reelBox.style, boxAt(reelTarget()));
   });
 
 })();
