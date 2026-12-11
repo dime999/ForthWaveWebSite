@@ -46,6 +46,10 @@ const TEXT = {
 
     "hero.title": ["Lift your", "business", "<em>to the crest</em>", "<em>of the wave.</em>"],
     "hero.kicker": "Everything your business needs",
+    "wall.foto": "Photography",
+    "wall.video": "Video",
+    "wall.app": "Šanko app",
+    "wall.web": "Web",
 
 
     "svc.title": ["What we do,", "<em>and where to see it.</em>"],
@@ -158,6 +162,10 @@ const TEXT = {
 
     "hero.title": ["Podignite", "svoj biznis", "<em>na vrh</em>", "<em>talasa.</em>"],
     "hero.kicker": "Sve što vašem biznisu treba",
+    "wall.foto": "Fotografija",
+    "wall.video": "Video",
+    "wall.app": "Šanko aplikacija",
+    "wall.web": "Web",
 
 
     "svc.title": ["Šta radimo,", "<em>i gdje to vidite.</em>"],
@@ -475,7 +483,10 @@ const TEXT = {
       const w = Math.max(120, Math.min(vw - gutter * 2, room / RATIO));
       end = { w, cx: vw / 2, cy: top + Math.max(room, w * RATIO) / 2 };
     } else {
-      end = { w: Math.min(vw * 0.4, 640), cx: vw - gutter - Math.min(vw * 0.4, 640) / 2, cy: vh * 0.34 };
+      // Beside the wall: the logo settles on the left, just above the headline.
+      const w = Math.min(vw * 0.24, 360);
+      const bar = parseFloat(getComputedStyle(root).getPropertyValue("--bar")) || 76;
+      end = { w, cx: gutter + w / 2, cy: Math.max(bar + 12 + (w * RATIO) / 2, heroCopy.offsetTop - 30 - (w * RATIO) / 2) };
     }
     heroBox = { start, end };
     heroLogo.style.width = `${start.w}px`;
@@ -636,7 +647,9 @@ const TEXT = {
       `rotateY(${(pmx * 6 * done).toFixed(2)}deg) rotateX(${(-pmy * 4 * done).toFixed(2)}deg)`;
 
     // Scrolling moves it aside to make room for the headline.
-    const m = easeInOut(step(p, 0, 0.75));
+    // Once the logo has landed it moves aside by itself and the wall and
+    // the headline come in; no scrolling needed.
+    const m = easeInOut(clamp((introT - (INTRO_END - 250)) / 1100));
     const { start, end } = heroBox;
     const w = lerp(start.w, end.w, m);
     const cx = lerp(start.cx, end.cx, m) + shakeX;
@@ -658,8 +671,7 @@ const TEXT = {
 
     // On phones the logo passes through the headline's space, so the words
     // wait until it has nearly settled.
-    if (p > (narrow ? 0.6 : 0.3)) heroCopy.classList.add("in");
-    else if (p < (narrow ? 0.45 : 0.18)) heroCopy.classList.remove("in");
+    if (m > (narrow ? 0.7 : 0.35)) heroCopy.classList.add("in");
   }
 
   /* ---- Scenes */

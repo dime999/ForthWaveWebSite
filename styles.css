@@ -346,7 +346,7 @@ main, .footer { position: relative; z-index: 1; }
 
 /* ---------------------------------------------------------------- Hero */
 
-.hero { height: 210vh; }
+.hero { height: 100vh; height: 100svh; }
 
 .hero-logo {
   position: absolute;
@@ -554,6 +554,134 @@ main, .footer { position: relative; z-index: 1; }
   to { rotate: -0.6deg; scale: 1.03 0.96; }
 }
 .hero-copy { z-index: 2; text-shadow: 0 4px 30px rgba(6, 14, 24, 0.55); }
+
+/* ---- The wall beside the headline: tilted columns of our work drifting
+   up and down, one service per column. It comes in with the headline. */
+.hero-wall {
+  position: absolute;
+  inset: -34% -4% -34% 30%;
+  display: flex;
+  gap: 22px;
+  transform: perspective(2200px) rotateX(18deg) rotateY(-12deg) rotate(6deg);
+  transform-origin: 50% 40%;
+  opacity: 0;
+  translate: 6vw 0;
+  transition: opacity 1.6s var(--ease), translate 2s var(--ease);
+}
+.hero .sticky:has(.hero-copy.in) .hero-wall { opacity: 1; translate: 0 0; }
+.hw-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: hw-up var(--d, 80s) linear infinite;
+  will-change: transform;
+}
+.hw-col.down { animation-name: hw-down; }
+.hw-col:has(.hw-tile:hover) { animation-play-state: paused; }
+@keyframes hw-up { to { transform: translateY(calc(-50% - 11px)); } }
+@keyframes hw-down { from { transform: translateY(calc(-50% - 11px)); } to { transform: none; } }
+
+.hw-tile {
+  position: relative;
+  flex: none;
+  display: block;
+  overflow: hidden;
+  background: #10263b;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 50px -12px rgba(0, 0, 0, 0.8);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.hw-tile img { display: block; width: 100%; height: auto; }
+.hw-tile.is-p { padding: 10px 10px 0; background: #06090d; }
+.hw-tile.is-p img { border-radius: 4px 4px 0 0; }
+.hw-tile:hover { transform: scale(1.04); box-shadow: 0 0 0 2px var(--yellow), 8px 8px 0 var(--blue); z-index: 1; }
+.hw-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 8px 4px;
+  background: rgba(12, 28, 45, 0.86);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hw-tile.is-f .hw-tag { color: var(--yellow); }
+.hw-tile.is-v .hw-tag { color: #7cc8ff; }
+.hw-play {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(12, 28, 45, 0.7);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+}
+.hw-play::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 10px;
+  border: 7px solid transparent;
+  border-left: 11px solid #fff;
+  border-right: 0;
+}
+
+/* Darkens the wall where the words sit, and fades its top and bottom. */
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--abyss) 0%, rgba(12, 28, 45, 0.94) 30%, rgba(12, 28, 45, 0.35) 52%, rgba(12, 28, 45, 0) 66%),
+    linear-gradient(180deg, var(--abyss) 0, rgba(12, 28, 45, 0) 18%, rgba(12, 28, 45, 0) 84%, var(--abyss) 100%);
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.hero .sticky:has(.hero-copy.in) .hero-shade { opacity: 1; }
+
+/* The headline stands on the left now, one column, logo above it. */
+.hero-copy {
+  right: auto;
+  width: min(640px, 46vw);
+  grid-template-columns: 1fr;
+  gap: 30px;
+  bottom: clamp(40px, 9vh, 110px);
+}
+.hero-copy .display { font-size: clamp(40px, 4.6vw, 84px); }
+/* The wall takes the live wave's place in the hero. */
+.hero-sea { display: none; }
+
+@media (max-width: 960px) {
+  .hero-wall {
+    inset: -40% -30% 26% -30%;
+    gap: 12px;
+    transform: perspective(1400px) rotateX(16deg) rotateY(-8deg) rotate(8deg);
+  }
+  .hw-col { gap: 12px; }
+  @keyframes hw-up { to { transform: translateY(calc(-50% - 6px)); } }
+  @keyframes hw-down { from { transform: translateY(calc(-50% - 6px)); } to { transform: none; } }
+  .hw-tag { display: none; }
+  .hw-play { width: 24px; height: 24px; right: 8px; top: 8px; }
+  .hw-play::after { left: 9px; top: 7px; border-width: 5px; border-left-width: 8px; border-right-width: 0; }
+  .hw-tile.is-p { padding: 6px 6px 0; }
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(12, 28, 45, 0.55) 0, rgba(12, 28, 45, 0.15) 22%, rgba(12, 28, 45, 0.25) 40%, rgba(12, 28, 45, 0.92) 60%, var(--abyss) 72%);
+  }
+  .hero-copy { right: var(--gutter); width: auto; gap: 22px; bottom: clamp(24px, 5vh, 48px); }
+  .hero-copy .display { font-size: clamp(36px, 10vw, 56px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-col, .hw-col.down { animation: none; }
+  .hero-wall, .hero-shade { transition: none; }
+}
 
 /* Magnetic buttons (main.js sets --mag with a mouse). */
 .mag { translate: var(--mag, 0 0); }
