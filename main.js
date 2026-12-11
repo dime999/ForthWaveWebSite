@@ -997,7 +997,7 @@ const TEXT = {
     panel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") open(); });
     panel.addEventListener("focusin", open);
     panel.addEventListener("click", (e) => {
-      if (!spWide.matches || panel.classList.contains("on")) return;
+      if (panel.classList.contains("on")) return;
       e.preventDefault();
       spFocus(i);
     });
@@ -1008,15 +1008,42 @@ const TEXT = {
     new IntersectionObserver(([e]) => {
       spSeen = e.isIntersecting;
       const lit = spPanels.find((panel) => panel.classList.contains("on"));
-      if (lit && spWide.matches) spLight(lit, true);
-    }, { threshold: 0.2 }).observe(spSection);
+      if (lit) spLight(lit, true);
+    }, { threshold: 0.1 }).observe(spSection);
   }
-  const spIo = new IntersectionObserver((entries) => {
-    if (spWide.matches) return;
-    for (const e of entries) spLight(e.target, e.isIntersecting);
-  }, { threshold: 0.5 });
-  spPanels.forEach((panel) => spIo.observe(panel));
-  spWide.addEventListener("change", () => { if (spWide.matches) spFocus(0); });
+
+  // Phones: the strips. Every open strip gets the height of the tallest
+  // one, so the section keeps one length whichever is open. While the
+  // section is on screen the strips open one after another; a thin bar
+  // across the open one runs out first (CSS), and when it does the next
+  // strip opens. A tap opens any strip and starts its bar again.
+  function spSize() {
+    if (!spSection || spWide.matches) return;
+    let h = 0;
+    spPanels.forEach((panel) => {
+      h = Math.max(h, $(".sp-device", panel).offsetHeight + $(".sp-info", panel).offsetHeight);
+    });
+    spSection.style.setProperty("--sp-open", `${h}px`);
+  }
+  if (spSection) {
+    new IntersectionObserver(([e]) => {
+      spSection.classList.toggle("run", e.isIntersecting && !reduceMotion);
+    }, { rootMargin: "-30% 0px -30% 0px" }).observe(spSection);
+    spSection.addEventListener("animationend", (e) => {
+      if (e.animationName !== "sp-timer" || spWide.matches) return;
+      const at = spPanels.findIndex((panel) => panel.classList.contains("on"));
+      spFocus((at + 1) % spPanels.length);
+    });
+  }
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => spSize());
+    spPanels.forEach((panel) => ro.observe($(".sp-info", panel)));
+  }
+  spSize();
+  spWide.addEventListener("change", () => {
+    if (spWide.matches) spFocus(0);
+    else spSize();
+  });
 
   if (!reduceMotion) {
     setInterval(() => {
