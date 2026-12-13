@@ -5,7 +5,10 @@
  *
  * Counted, as events in the GoatCounter dashboard:
  *   izvor-<ref>       came with a link ending in ?ref=<ref>
+ *   novi-posjetilac   first visit ever in this browser
  *   reklama-start     the ad started playing        reklama-kraj  it played to the end
+ *   reklama-jedinstveno  the ad started for the first time ever in this browser
+ *   reel-start        the homepage reel was opened (the silent loops are not counted)
  *   video2-start      the walkthrough started       video2-kraj   it played to the end
  *   klik-tekst        chose "read about the app"    klik-video2   chose the walkthrough
  *   kontakt-*         tapped call or WhatsApp (data-track on the link)
@@ -23,12 +26,31 @@
   window.fwTrack = send;
   if (!ENDPOINT) return;
 
+  // Sent once per browser. Only a "seen" mark is kept, and only after the
+  // event really went out (not blocked, not switched off, not on localhost).
+  const onceQueue = [];
+  const once = (name) => {
+    const gc = window.goatcounter;
+    if (!gc || !gc.count) { onceQueue.push(name); return; }
+    if (gc.filter && gc.filter()) return;
+    try {
+      if (localStorage.getItem(`fw-${name}`)) return;
+      localStorage.setItem(`fw-${name}`, "1");
+    } catch { return; } // no storage: we cannot tell, so do not count
+    send(name);
+  };
+
   const s = document.createElement("script");
   s.async = true;
   s.src = "https://gc.zgo.at/count.js";
   s.dataset.goatcounter = ENDPOINT;
-  s.addEventListener("load", () => queue.splice(0).forEach(send));
+  s.addEventListener("load", () => {
+    queue.splice(0).forEach(send);
+    onceQueue.splice(0).forEach(once);
+  });
   document.head.appendChild(s);
+
+  once("novi-posjetilac");
 
   const ref = new URLSearchParams(location.search).get("ref");
   if (ref) send(`izvor-${ref.replace(/[^\w-]/g, "").slice(0, 30)}`);
@@ -42,15 +64,21 @@
 
   // Media events do not bubble, so they are caught on the way down.
   const started = new Set();
-  const which = (v) => (v.closest("[data-spot]")?.classList.contains("on-next") ? "video2" : "reklama");
+  const which = (v) => {
+    const spot = v.closest("[data-spot]");
+    if (spot) return spot.classList.contains("on-next") ? "video2" : "reklama";
+    return v.id === "videoPlayer" ? "reel" : null; // the rest are silent loops
+  };
   document.addEventListener("playing", (e) => {
     if (e.target.tagName !== "VIDEO") return;
     const name = which(e.target);
-    if (started.has(name)) return;
+    if (!name || started.has(name)) return;
     started.add(name);
     send(`${name}-start`);
+    if (name === "reklama") once("reklama-jedinstveno");
   }, true);
   document.addEventListener("ended", (e) => {
-    if (e.target.tagName === "VIDEO") send(`${which(e.target)}-kraj`);
+    const name = e.target.tagName === "VIDEO" && which(e.target);
+    if (name) send(`${name}-kraj`);
   }, true);
 })();
