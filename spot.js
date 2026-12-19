@@ -12,6 +12,8 @@
  * - data-go="url": when it ends, the browser moves on to that page.
  * - data-next="url" (+ data-next-sm, data-next-poster): a .spot-next button
  *   in the end panel plays that longer video in the same player.
+ * - data-next-auto: that longer video starts by itself when the first ends,
+ *   and the end panel only comes after it (the QR page).
  */
 (() => {
   const LABELS = {
@@ -34,6 +36,7 @@
     const seek = q(".spot-seek");
     const time = q(".spot-time");
     const after = box.dataset.after && document.querySelector(box.dataset.after);
+    const autoNext = "nextAuto" in box.dataset && box.dataset.next;
 
     // On phones the long "all about Šanko" label would cover the picture, so a
     // copy of it sits under the player there (styles.css swaps the two).
@@ -71,23 +74,29 @@
     q(".spot-start").addEventListener("click", () => play(false));
     toggle.addEventListener("click", () => (v.paused || v.ended ? play() : v.pause()));
     v.addEventListener("click", () => (v.paused ? play() : v.pause()));
-    q(".spot-unmute").addEventListener("click", () => { v.muted = false; if (v.paused) play(); sync(); });
-    sound.addEventListener("click", () => { v.muted = !v.muted; sync(); });
+    q(".spot-unmute").addEventListener("click", () => {
+      v.muted = false;
+      // The voice has only just begun without them: give them its start.
+      if (autoNext && box.classList.contains("on-next") && v.currentTime < 15) v.currentTime = 0;
+      if (v.paused) play();
+      sync();
+    });
+    let choseMute = false; // turned the sound off themselves: leave it off
+    sound.addEventListener("click", () => { v.muted = !v.muted; choseMute = v.muted; sync(); });
     q(".spot-replay").addEventListener("click", () => play(false));
 
     // The end panel offers the longer walkthrough (data-next, data-next-sm,
     // data-next-poster): it takes over this same player, with sound.
-    const nextBtn = q(".spot-next");
-    if (nextBtn && box.dataset.next) {
-      nextBtn.addEventListener("click", () => {
-        box.classList.add("on-next");
-        if (box.dataset.nextPoster) v.poster = box.dataset.nextPoster;
-        v.src = small && box.dataset.nextSm ? box.dataset.nextSm : box.dataset.next;
-        seek.value = 0;
-        box.style.setProperty("--done", 0);
-        play(false);
-      });
+    function playNext(muted) {
+      box.classList.add("on-next");
+      if (box.dataset.nextPoster) v.poster = box.dataset.nextPoster;
+      v.src = small && box.dataset.nextSm ? box.dataset.nextSm : box.dataset.next;
+      seek.value = 0;
+      box.style.setProperty("--done", 0);
+      play(muted);
     }
+    const nextBtn = q(".spot-next");
+    if (nextBtn && box.dataset.next) nextBtn.addEventListener("click", () => playNext(false));
 
     full.addEventListener("click", () => {
       if (document.fullscreenElement) document.exitFullscreen();
@@ -110,6 +119,7 @@
     ["play", "pause", "volumechange"].forEach((e) => v.addEventListener(e, sync));
 
     v.addEventListener("ended", () => {
+      if (autoNext && !box.classList.contains("on-next")) { playNext(choseMute); return; }
       box.classList.add("ended");
       sync();
       if (document.fullscreenElement) document.exitFullscreen();
