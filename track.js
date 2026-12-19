@@ -66,7 +66,8 @@
   const started = new Set();
   const which = (v) => {
     const spot = v.closest("[data-spot]");
-    if (spot) return spot.classList.contains("on-next") ? "video2" : "reklama";
+    // data-count / data-count-next: names for a page with another order.
+    if (spot) return spot.classList.contains("on-next") ? spot.dataset.countNext || "video2" : spot.dataset.count || "reklama";
     return v.id === "videoPlayer" ? "reel" : null; // the rest are silent loops
   };
   document.addEventListener("playing", (e) => {

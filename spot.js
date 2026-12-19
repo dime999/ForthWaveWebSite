@@ -77,13 +77,20 @@
     q(".spot-unmute").addEventListener("click", () => {
       v.muted = false;
       // The voice has only just begun without them: give them its start.
-      if (autoNext && box.classList.contains("on-next") && v.currentTime < 15) v.currentTime = 0;
+      if (autoNext && !box.classList.contains("on-next") && v.currentTime < 15) v.currentTime = 0;
       if (v.paused) play();
       sync();
     });
     let choseMute = false; // turned the sound off themselves: leave it off
     sound.addEventListener("click", () => { v.muted = !v.muted; choseMute = v.muted; sync(); });
-    q(".spot-replay").addEventListener("click", () => play(false));
+    q(".spot-replay").addEventListener("click", () => {
+      // Two videos in a row: again means from the first one.
+      if (autoNext && box.classList.contains("on-next")) {
+        box.classList.remove("on-next");
+        v.src = small ? box.dataset.srcSm : box.dataset.src;
+      }
+      play(false);
+    });
 
     // The end panel offers the longer walkthrough (data-next, data-next-sm,
     // data-next-poster): it takes over this same player, with sound.
