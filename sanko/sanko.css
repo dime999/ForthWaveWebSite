@@ -1,509 +1,333 @@
 /*
- * Šanko page. Base styles (tokens, top bar, buttons, footer) come from
- * ../styles.css; this file is the page around the book and the book itself.
+ * Šanko page: the video tutorials. The top bar, footer and ad player come
+ * from ../styles.css; everything between them is here.
+ *
+ * It should feel like the app it explains: the same typeface (Manrope, also
+ * in the videos), the same navy, and the app's own screens as the pictures.
+ * Each mode has its own sheet in its own colour, both from the app (green
+ * "Nova narudžba", blue "Stanje"), so it is always clear whose video this is.
+ * Yellow means one thing: play, or call us.
  */
 
-/* ------------------------------------------------------------ The page */
-
 .sanko-page {
-  background:
-    radial-gradient(90% 50% at 15% 0%, rgba(0, 150, 255, 0.12), transparent 60%),
-    radial-gradient(70% 40% at 90% 30%, rgba(201, 164, 92, 0.1), transparent 60%),
-    var(--abyss);
+  --navy: #0d1730;
+  --navy-up: #1a2747;
+  --pale: #c3cde2;
+  --round: clamp(28px, 3.4vw, 52px);
+  background: var(--navy);
+  font-family: "Manrope", system-ui, sans-serif;
+  font-feature-settings: "tnum" 0;
 }
+.sanko-page main { padding-top: var(--bar); background: var(--navy); color: #fff; }
+.sanko-page main :focus-visible { outline-width: 3px; }
 
-.sanko-page main { padding-top: calc(var(--bar) + 22px); }
+/* The shared parts speak in the same voice here */
+.sanko-page :is(.btn, .mono, .lang button),
+.sanko-page .sp-spot * { font-family: inherit; text-transform: none; letter-spacing: 0; }
+.sanko-page .bar.solid { background: var(--navy); border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.sanko-page .bar-nav a { font-weight: 600; }
+.sanko-page .lang { padding: 4px; border-radius: 99px; background: var(--navy-up); box-shadow: none; }
+.sanko-page .lang button { min-width: 40px; padding: 8px 10px; border-radius: 99px; color: var(--pale); font-size: 13px; font-weight: 700; }
+.sanko-page .lang button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+.sanko-page .bar .btn { height: 44px; padding: 0 20px; border-radius: 99px; box-shadow: none; font-size: 15px; font-weight: 750; }
+.sanko-page .bar .btn:first-letter { text-transform: uppercase; }
+.sanko-page .footer { padding-top: clamp(56px, 7vw, 110px); }
+.sanko-page .footer .mono { font-size: 14px; }
 
-.sp-back {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0 clamp(8px, 2.2vw, 36px);
+.wrap { max-width: 1400px; margin: 0 auto; padding-inline: clamp(16px, 3.4vw, 48px); }
+
+.sanko-page main :is(h1, h2, h3) { margin: 0; font-family: inherit; font-stretch: 100%; font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; word-spacing: 0.06em; text-wrap: balance; }
+
+.is-kasa { --mode: #0b6d66; --mode-lit: #12897f; --mode-deep: #064a46; --mode-tint: #dcefec; }
+.is-obracun { --mode: #1a57a3; --mode-lit: #2d74cf; --mode-deep: #0f3a73; --mode-tint: #dfe9f8; }
+
+/* A phone with a screen of the app */
+.ph { display: block; border-radius: 13.5% / 9%; box-shadow: 0 0 0 2px #35446a, 0 24px 50px -12px rgba(4, 9, 24, 0.65); }
+
+/* ------------------------------------------- Title, and the two to pick from */
+
+.intro { padding: clamp(18px, 3.4vw, 56px) 0 calc(var(--round) + clamp(24px, 3vw, 44px)); }
+.intro h1 { font-size: clamp(38px, min(6.7vw, 11.5vh), 104px); line-height: 1; letter-spacing: -0.045em; }
+.intro-text { max-width: 40em; margin-top: clamp(10px, 1.3vw, 20px); color: var(--pale); font-size: clamp(17px, 1.6vw, 23px); font-weight: 500; line-height: 1.45; }
+
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.6vw, 22px); margin-top: clamp(20px, 2.8vw, 42px); scroll-margin-top: calc(var(--bar) + 16px); }
+.pick {
+  position: relative;
+  overflow: hidden;
+  height: clamp(230px, min(25vw, 36vh), 360px);
+  border-radius: clamp(24px, 2.4vw, 36px);
+  background: var(--navy-up);
+  color: #fff;
+  text-align: left;
 }
-.sp-back a {
+/* Its colour lights up when chosen */
+.pick::before { content: ""; position: absolute; inset: 0; background: radial-gradient(110% 130% at 82% 100%, var(--mode-lit), var(--mode) 55%, var(--mode-deep)); opacity: 0; transition: opacity 0.4s; }
+.pick:hover::before { opacity: 0.45; }
+.pick[aria-pressed="true"]::before { opacity: 1; }
+.pick-text { position: absolute; top: clamp(18px, 2.6vw, 40px); left: clamp(16px, 2.8vw, 44px); display: grid; gap: 4px; max-width: 48%; }
+.pick b { font-size: clamp(25px, 4vw, 60px); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; }
+.pick-text span { color: #dfe6f4; font-size: clamp(15px, 1.35vw, 19px); font-weight: 500; line-height: 1.3; }
+.pick-mark { position: absolute; bottom: clamp(16px, 2.6vw, 40px); left: clamp(16px, 2.8vw, 44px); display: grid; place-items: center; width: clamp(34px, 3.2vw, 46px); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 2.5px #8e9bbb; transition: background 0.3s, box-shadow 0.3s; }
+.pick-mark svg { width: 60%; fill: none; stroke: var(--mode); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.pick[aria-pressed="true"] .pick-mark { background: #fff; box-shadow: none; }
+.pick[aria-pressed="true"] .pick-mark svg { opacity: 1; }
+.pick .ph { position: absolute; top: 20%; right: 8%; width: clamp(200px, 19vw, 280px); transform: translateY(12%) rotate(7deg); transition: transform 0.6s var(--ease); }
+.pick:hover .ph { transform: translateY(5%) rotate(5deg); }
+.pick[aria-pressed="true"] .ph { transform: rotate(4deg); }
+.sanko-page .pick:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: clamp(24px, 2.4vw, 36px); }
+
+/* The one moment on opening the page: the two phones rise into place */
+@media (prefers-reduced-motion: no-preference) {
+  .pick .ph { animation: rise 0.9s var(--ease) backwards; }
+  .pick.is-obracun .ph { animation-delay: 0.12s; }
+}
+@keyframes rise { from { transform: translateY(90%) rotate(16deg); } }
+
+/* --------------------------------------------------------- One mode's sheet */
+
+/* Sheets lie over each other, like the ones that open in the app. */
+.block {
+  position: relative;
+  margin-top: calc(var(--round) * -1);
+  padding: clamp(28px, 4.4vw, 72px) 0 calc(var(--round) + clamp(24px, 4.4vw, 72px));
+  border-radius: var(--round) var(--round) 0 0;
+  background: radial-gradient(90% 900px at 12% 0, var(--mode-lit), var(--mode) 70%);
+  scroll-margin-top: calc(var(--bar) - 1px);
+}
+.block.is-kasa { view-transition-name: kasa; }
+.block.is-obracun { view-transition-name: obracun; }
+::view-transition-group(kasa),
+::view-transition-group(obracun) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.3, 0.8, 0.3, 1); }
+
+.block-head { display: grid; grid-template-columns: auto minmax(0, 36em); justify-content: space-between; gap: 8px clamp(24px, 3vw, 48px); align-items: end; }
+.block-head h2 { font-size: clamp(42px, 6.4vw, 96px); letter-spacing: -0.045em; }
+.block-head p { font-size: clamp(16.5px, 1.35vw, 19px); font-weight: 500; line-height: 1.5; }
+
+/* Video on the left, its parts on the right; one column on phones. The video
+   scrolls away with the page there, so it never lies over the parts. */
+.watch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 430px); gap: 24px; align-items: start; margin-top: clamp(18px, 2.6vw, 38px); }
+
+.watch-video { position: sticky; top: calc(var(--bar) + 16px); } /* beside a long list */
+
+.player { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 28px; background: var(--navy); box-shadow: 0 30px 60px -24px rgba(4, 9, 24, 0.6); }
+.player.started { background: #f2f4f8; }
+.player video { width: 100%; height: 100%; }
+
+/* The cover, the same for every video: a button, and the app's screens */
+.player-start { position: absolute; inset: 0; width: 100%; overflow: hidden; border-radius: inherit; background: radial-gradient(80% 110% at 78% 100%, #2b3d6e, var(--navy) 75%); color: #fff; text-align: left; }
+.player.started .player-start { display: none; }
+.sanko-page .player-start:focus-visible { outline-offset: -6px; border-radius: 28px; }
+.cover-text { position: absolute; z-index: 1; inset: 0 auto 0 7%; display: grid; align-content: center; justify-items: start; gap: 12px; }
+.cover-title { margin-bottom: 4px; font-size: clamp(24px, 2.9vw, 44px); font-weight: 800; line-height: 1.04; letter-spacing: -0.045em; }
+.cover-go {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 0 28px 0 18px;
+  border-radius: 99px;
+  background: var(--yellow);
+  color: var(--navy);
+  box-shadow: 0 14px 34px -10px rgba(255, 181, 0, 0.5);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease);
+}
+.cover-go svg { flex: none; width: 30px; fill: currentColor; }
+.cover-len { padding-left: 20px; color: var(--pale); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.player-start:hover .cover-go { transform: scale(1.05); }
+.cover-fan .ph { position: absolute; transition: transform 0.6s var(--ease); }
+.cover-fan .front { top: 11%; right: 17%; width: 27%; }
+.cover-fan .front[src*="kasa"],
+.cover-fan .front[src*="obracun"] { border-radius: 13% / 6.3%; }
+.cover-fan .left { top: 25%; right: 34%; width: 23%; transform: rotate(-9deg); }
+.cover-fan .right { top: 25%; right: 4%; width: 23%; transform: rotate(9deg); }
+.player-start:hover .left { transform: translateX(-7%) rotate(-12deg); }
+.player-start:hover .right { transform: translateX(7%) rotate(12deg); }
+.extra .cover-fan .front { top: 14%; right: 8%; width: 35%; transform: rotate(4deg); }
+.extra .player-start:hover .front { transform: translateY(-3%) rotate(2deg); }
+
+.now { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; min-height: 66px; padding-top: 16px; }
+.watch:not(:has(.started)) .now { display: none; }
+.now p { min-width: 0; font-size: 16px; font-weight: 500; }
+.now p b { margin-left: 4px; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; }
+.now button { display: flex; align-items: center; gap: 8px; flex: none; min-height: 50px; padding: 8px 16px 8px 22px; border-radius: 99px; background: var(--mode-deep); color: #fff; font-size: 16px; font-weight: 500; text-align: left; transition: background 0.25s; }
+.now button b { font-weight: 750; }
+.now button svg { flex: none; width: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.now button:hover { background: #fff; color: var(--mode); }
+.now button[hidden] { display: none; }
+
+/* The parts of the video, behind six tabs */
+
+.parts-panel { position: relative; padding: 24px 16px 16px; border-radius: 28px; background: #fff; color: var(--navy); box-shadow: 0 30px 60px -24px rgba(4, 9, 24, 0.6); }
+.parts-panel h3 { padding: 0 8px; font-size: 25px; }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 18px 0 12px; }
+.tabs button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  min-height: 76px;
+  padding: 8px 4px;
+  border-radius: 18px;
+  background: var(--mode-tint);
+  color: var(--mode-deep);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-align: center;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.tabs svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tabs button:hover { box-shadow: inset 0 0 0 2px var(--mode); }
+.tabs button[aria-selected="true"] { background: var(--mode); color: #fff; }
+
+.part {
+  position: relative;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 6px 12px 6px 6px;
+  border-radius: 18px;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-align: left;
+  transition: background 0.2s;
+}
+.part img { width: 88px; height: 60px; object-fit: cover; object-position: top; border-radius: 13px; box-shadow: 0 0 0 1px #d9deea; }
+.part time { color: #4d586e; font-size: 14.5px; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.part:hover { background: #f0f2f7; }
+.part.on { background: var(--mode-tint); color: var(--mode-deep); }
+.part.on time { color: var(--mode-deep); }
+/* How far this part has played, along the foot of its picture */
+.part.on::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  width: 88px;
+  height: 6px;
+  border-radius: 0 0 13px 13px;
+  background: linear-gradient(to right, var(--yellow) calc(var(--p, 0) * 100%), rgba(13, 23, 48, 0.55) 0);
+}
+.parts-panel button:focus-visible { outline-color: var(--mode); outline-offset: 2px; border-radius: 18px; }
+
+/* --------------------------------------------------------------- Extras */
+
+.more { position: relative; margin-top: calc(var(--round) * -1); padding: clamp(44px, 6vw, 96px) 0 clamp(40px, 5vw, 76px); border-radius: var(--round) var(--round) 0 0; background: var(--navy); scroll-margin-top: calc(var(--bar) - 1px); }
+.sanko-page main :is(.more h2, .help h2, .sp-spot-title) { font-size: clamp(30px, 4.2vw, 62px); letter-spacing: -0.04em; }
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(20px, 2.8vw, 40px); }
+.extra { scroll-margin-top: calc(var(--bar) + 16px); }
+.extra .player { box-shadow: none; }
+.extra .player-start { background: radial-gradient(90% 120% at 85% 100%, #3a4f8a, var(--navy-up) 70%); }
+.extra p { max-width: 34em; margin-top: 16px; padding-inline: 4px; color: var(--pale); font-size: 17px; font-weight: 500; line-height: 1.5; }
+
+/* ----------------------------------------------------------------- Help */
+
+.help { scroll-margin-top: calc(var(--bar) + 16px); }
+.help-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: clamp(28px, 4.4vw, 72px) clamp(22px, 4.4vw, 72px);
+  border-radius: var(--round);
+  background: var(--yellow);
+  color: var(--navy);
+}
+.help p { margin-top: 10px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; }
+.help-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 0;
-  color: var(--mute);
-  transition: color 0.3s, gap 0.3s var(--ease);
-}
-.sp-back a i { font-style: normal; color: var(--yellow); }
-.sp-back a:hover { color: var(--text); gap: 14px; }
-
-.sanko-page .book { padding-top: 2vh; scroll-margin-top: calc(var(--bar, 72px) + 8px); }
-
-/* The ad, under the tutorials: for whoever is only getting to know the app. */
-.sp-spot {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0 clamp(8px, 2.2vw, 36px) 16vh;
-}
-.sp-spot .spot { --fit: 170px; }
-
-/* -------------------------------------------- Šanko, the whole story (book) */
-
-/* One page of the bar book itself: ruled paper with a red margin, the
-   app's own navy and brass. It lies on the ocean like a sheet on the table. */
-.book {
-  --paper: #f5f0e4;
-  --paper-deep: #ebe2cf;
-  --ink: #131a26;
-  --ink-soft: #4f5868;
-  --rule: rgba(36, 86, 150, 0.13);
-  --margin: rgba(196, 55, 43, 0.5);
-  --brass: #c9a45c;
-  --brass-ink: #8c6a2b;
-  --navy: #0f1b33;
-  --navy-up: #1b2a4a;
-  --red: #c4372b;
-  --ruled: 34px;
-  --slab: "Roboto Slab", Georgia, serif;
-  position: relative;
-  padding: 4vh clamp(8px, 2.2vw, 36px) 12vh;
-}
-
-.book-page {
-  position: relative;
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 26px clamp(20px, 5vw, 84px) clamp(48px, 7vw, 100px) clamp(44px, 8.5vw, 140px);
-  color: var(--ink);
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(120% 40% at 50% 0%, rgba(255, 253, 246, 0.9), transparent 70%),
-    repeating-linear-gradient(to bottom, transparent 0 calc(var(--ruled) - 1px), var(--rule) calc(var(--ruled) - 1px) var(--ruled));
-  box-shadow: 0 50px 120px -40px rgba(0, 0, 0, 0.85);
-  /* Punched along the top, like a sheet torn out of the book. */
-  -webkit-mask: radial-gradient(circle 6px at 13px 0, #0000 97%, #000) 0 0 / 26px 100% repeat-x;
-  mask: radial-gradient(circle 6px at 13px 0, #0000 97%, #000) 0 0 / 26px 100% repeat-x;
-}
-
-/* The double red margin line. */
-.book-page::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: clamp(26px, 5.6vw, 96px);
-  width: 5px;
-  border-left: 1.5px solid var(--margin);
-  border-right: 1.5px solid var(--margin);
-  pointer-events: none;
-}
-
-.book-run {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 10px 0 14px;
-  border-bottom: 2px solid var(--ink);
-  color: var(--ink-soft);
-  font-size: 10.5px;
-}
-
-.book .mono { letter-spacing: 0.08em; }
-
-.bk-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  color: var(--ink-soft);
-}
-.bk-label b {
-  font-family: var(--slab);
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0;
-  color: var(--red);
-}
-
-.bk-h {
-  max-width: 18em;
-  font-family: var(--slab);
-  font-size: clamp(30px, 3.6vw, 56px);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  color: var(--navy);
-}
-
-.bk-sub {
-  max-width: 38em;
-  margin-top: 18px;
-  color: var(--ink-soft);
-  font-size: clamp(16px, 1.15vw, 18px);
-  line-height: 1.6;
-}
-
-/* Cover */
-
-.bk-kicker {
-  display: flex;
-  align-items: center;
+  justify-content: center;
   gap: 12px;
-  margin-bottom: 26px;
-  color: var(--brass-ink);
-}
-.bk-kicker img { width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--brass); }
-
-.bk-title {
-  font-family: var(--slab);
-  font-size: clamp(40px, 6vw, 96px);
-  font-weight: 900;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  color: var(--navy);
-}
-.bk-title em {
-  font-style: normal;
-  background: linear-gradient(transparent 60%, rgba(201, 164, 92, 0.55) 60% 90%, transparent 90%);
-}
-
-.bk-lede {
-  max-width: 36em;
-  margin-top: 28px;
-  color: var(--ink-soft);
-  font-size: clamp(17px, 1.3vw, 20px);
-  line-height: 1.6;
-}
-
-.book .actions { display: flex; flex-wrap: wrap; gap: 18px 22px; margin-top: 34px; }
-.book .btn { --blue: var(--navy); }
-.book .btn.ghost.bk-ghost { --ink: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
-.book .btn.ghost.bk-ghost:hover,
-.book .btn.ghost.bk-ghost:focus-visible { box-shadow: inset 0 0 0 2px var(--yellow), 4px 4px 0 var(--navy); }
-
-.tu-cover { padding-top: clamp(32px, 5vw, 72px); }
-.tu-cover .bk-title { max-width: 11em; }
-
-.sp-spot-title {
-  margin: 0 auto 28px;
-  max-width: 1280px;
-  font-size: clamp(26px, 3vw, 44px);
+  min-height: 64px;
+  padding: 0 32px 0 26px;
+  border-radius: 99px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 19px;
   font-weight: 800;
-  line-height: 1.1;
   letter-spacing: -0.02em;
-  text-align: center;
-}
-.sp-spot-title em { font-style: normal; color: var(--yellow); }
-
-/* ------------------------------------------------------------ Tutorials */
-
-/* The two modes keep one colour each, everywhere on the page. They are the
-   app's own: the green of "Nova narudžba", the blue of the "Stanje" tiles. */
-.is-kasa { --mode: #0c6f68; --mode-tint: #e2efec; }
-.is-obracun { --mode: #1b5aa6; --mode-tint: #e2eaf5; }
-
-/* Above the red margin line, which would otherwise run across the sheets. */
-.tu-picks,
-.tu-mode,
-.tu-extras-row { position: relative; }
-
-/* Which video is mine? */
-
-.tu-choose {
-  margin-top: clamp(44px, 6vw, 84px);
-  padding-top: clamp(32px, 4vw, 56px);
-  border-top: 2px solid var(--ink);
-  scroll-margin-top: calc(var(--bar) + 8px);
-}
-.tu-choose-title {
-  font-family: var(--slab);
-  font-size: clamp(28px, 3vw, 46px);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--navy);
-}
-.tu-picks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2.4vw, 32px);
-  margin-top: 32px;
-}
-.tu-pick {
-  display: flex;
-  flex-direction: column;
-  background: #fffdf8;
-  border: 2px solid var(--mode);
-  color: var(--ink);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-}
-.tu-pick:hover,
-.tu-pick:focus-visible { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--mode); }
-.tu-pick-name {
-  display: grid;
-  gap: 2px;
-  padding: 16px clamp(18px, 2.2vw, 30px) 14px;
-  background: var(--mode);
-  color: #fff;
-}
-.tu-pick-name b {
-  font-family: var(--slab);
-  font-size: clamp(30px, 3.2vw, 48px);
-  font-weight: 900;
-  line-height: 1.05;
-}
-.tu-pick-q {
-  padding: 22px clamp(18px, 2.2vw, 30px) 0;
-  font-size: clamp(19px, 1.6vw, 24px);
-  font-weight: 700;
-  line-height: 1.28;
-  color: var(--navy);
-}
-.tu-pick-list {
-  display: grid;
-  gap: 8px;
-  padding: 14px clamp(18px, 2.2vw, 30px) 24px;
-  color: var(--ink-soft);
-  font-size: 16px;
-  line-height: 1.5;
-}
-.tu-pick-go {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: auto;
-  padding: 14px clamp(18px, 2.2vw, 30px);
-  background: var(--mode-tint);
-  color: var(--mode);
-  font-weight: 700;
-}
-.tu-pick-go b { margin-left: auto; font-size: 12px; font-weight: 500; }
-.tu-pick-go svg { display: block; width: 22px; height: 22px; fill: currentColor; }
-.tu-unsure { margin-top: 22px; max-width: 46em; color: var(--ink-soft); font-size: 16px; }
-.tu-unsure a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-
-/* One mode: a divider tab in its colour, and the sheet behind it */
-
-.tu-mode {
-  margin-top: clamp(64px, 9vw, 128px);
-  scroll-margin-top: calc(var(--bar) + 14px);
-}
-.tu-tab {
-  display: inline-grid;
-  gap: 1px;
-  padding: 12px 34px 10px clamp(18px, 2.6vw, 36px);
-  border-radius: 12px 12px 0 0;
-  background: var(--mode);
-  color: #fff;
-}
-.tu-tab b { font-family: var(--slab); font-size: clamp(24px, 2vw, 30px); font-weight: 900; line-height: 1.1; }
-.tu-tab small, .tu-pick-name small { font-size: 10.5px; opacity: 0.85; }
-.tu-sheet {
-  padding: clamp(22px, 3vw, 44px) clamp(18px, 2.6vw, 36px) clamp(24px, 3vw, 44px);
-  border-top: 6px solid var(--mode);
-  background: #fffdf8;
-  box-shadow: 0 1px 0 rgba(19, 26, 38, 0.1), 0 30px 50px -34px rgba(15, 27, 51, 0.6);
-}
-.tu-head .bk-h { max-width: 22em; font-size: clamp(26px, 2.8vw, 42px); }
-.tu-watch {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(290px, 340px);
-  gap: clamp(22px, 2.6vw, 40px);
-  align-items: start;
-  margin-top: 28px;
-}
-
-/* Stays in view while a long list of chapters scrolls past. */
-@media (min-width: 961px) {
-  .tu-main { position: sticky; top: calc(var(--bar) + 20px); }
-}
-
-/* The video. A big button over the poster; then the browser's own controls
-   (full screen, speed), which everyone already knows from their phone. */
-.tu-player { position: relative; aspect-ratio: 16 / 9; background: var(--navy); }
-.tu-player video { width: 100%; height: 100%; }
-.tu-extra .tu-player,
-.tu-player.started { background: #f2f4f8; }
-.tu-play {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  padding: clamp(10px, 1.6vw, 20px);
-  color: #fff;
-  font-weight: 700;
-  text-align: left;
-}
-.tu-play i {
-  display: grid;
-  place-items: center;
-  width: clamp(48px, 4.6vw, 64px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--yellow);
-  color: #0b1520;
-  box-shadow: 0 6px 20px rgba(6, 14, 24, 0.35);
-  transition: transform 0.3s var(--ease);
-}
-.tu-play:hover i { transform: scale(1.1); }
-.tu-play svg { width: 52%; fill: currentColor; }
-.tu-play span, .tu-play b {
-  align-self: flex-end;
-  padding: 6px 10px;
-  background: rgba(9, 18, 36, 0.88);
-  font-size: 15px;
-  line-height: 1.3;
-}
-.tu-play b { margin-left: auto; font-size: 12px; font-weight: 500; }
-.tu-play:focus-visible { outline-offset: -6px; }
-.tu-player.started .tu-play { display: none; }
-
-.tu-other { margin-top: 14px; color: var(--ink-soft); font-size: 15px; }
-.tu-other a { color: var(--mode); font-weight: 700; white-space: nowrap; }
-.tu-other a > span { text-decoration: underline; text-underline-offset: 3px; }
-.tu-other i { font-style: normal; }
-
-/* Chapters: grouped by who does it; one group open at a time */
-
-.tu-chapters { min-width: 0; }
-.tu-chapters-title { margin-bottom: 10px; font-weight: 700; color: var(--navy); }
-.tu-group { border-top: 1px solid rgba(19, 26, 38, 0.2); }
-.tu-group:last-child { border-bottom: 1px solid rgba(19, 26, 38, 0.2); }
-.tu-group summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 8px 4px;
-  font-family: var(--slab);
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.25;
-  color: var(--navy);
-  cursor: pointer;
-  list-style: none;
-}
-.tu-group summary::-webkit-details-marker { display: none; }
-.tu-group summary::after {
-  content: "";
-  flex: none;
-  width: 9px;
-  height: 9px;
-  margin: -4px 6px 0 auto;
-  border: solid var(--mode);
-  border-width: 0 2.5px 2.5px 0;
-  transform: rotate(45deg);
-  transition: transform 0.3s var(--ease);
-}
-.tu-group[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
-.tu-group summary:hover { color: var(--mode); }
-.tu-group ol { padding-bottom: 10px; }
-.tu-group button {
-  display: grid;
-  grid-template-columns: 46px 1fr;
-  gap: 4px 8px;
-  align-items: baseline;
-  width: 100%;
-  min-height: 42px;
-  padding: 9px 8px;
-  border-left: 3px solid transparent;
-  color: var(--ink);
-  font-size: 15.5px;
-  line-height: 1.35;
-  text-align: left;
-}
-.tu-group button:hover { background: var(--mode-tint); }
-.tu-group button .mono { letter-spacing: 0; color: var(--mode); }
-.tu-group button.on { border-left-color: var(--mode); background: var(--mode-tint); font-weight: 700; }
-.tu-group em {
-  grid-column: 2;
-  justify-self: start;
-  padding: 1px 7px 2px;
-  background: var(--mode);
-  color: #fff;
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 600;
-}
-
-/* Two short extras */
-
-.tu-extras {
-  margin-top: clamp(64px, 9vw, 128px);
-  padding-top: clamp(36px, 5vw, 64px);
-  border-top: 2px solid var(--ink);
-  scroll-margin-top: calc(var(--bar) + 8px);
-}
-.tu-extras .bk-h { font-size: clamp(26px, 2.8vw, 42px); }
-.tu-extras-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 44px);
-  margin-top: 30px;
-}
-.tu-extra { padding-bottom: 22px; background: #fffdf8; scroll-margin-top: calc(var(--bar) + 14px); box-shadow: 0 1px 0 rgba(19, 26, 38, 0.1), 0 24px 40px -28px rgba(15, 27, 51, 0.55); }
-.tu-extra h3 { padding: 20px 22px 0; font-family: var(--slab); font-size: clamp(20px, 1.7vw, 25px); font-weight: 800; line-height: 1.2; color: var(--navy); }
-.tu-extra > p { padding: 8px 22px 0; color: var(--ink-soft); font-size: 16px; }
-
-/* Contact */
-
-.bk-end {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 36px clamp(28px, 6vw, 96px);
-  align-items: start;
-  margin-top: clamp(56px, 9vw, 120px);
-  padding-top: clamp(36px, 5vw, 64px);
-  border-top: 2px solid var(--ink);
-}
-.bk-end-title {
-  max-width: 16em;
-  font-family: var(--slab);
-  font-size: clamp(28px, 3vw, 46px);
-  font-weight: 800;
-  line-height: 1.08;
-  color: var(--navy);
-}
-.bk-sign { display: grid; gap: 34px; justify-items: start; }
-/* The phone number, at the foot of the page. */
-.bk-end { scroll-margin-top: calc(var(--bar, 72px) + 16px); }
-.bk-call { display: grid; gap: 6px; justify-items: start; }
-.bk-call-who { margin-top: 6px; font-weight: 650; color: var(--ink-soft); }
-.bk-call-num {
-  font-family: var(--slab);
-  font-size: clamp(34px, 4.2vw, 56px);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--navy);
-  text-decoration: none;
   white-space: nowrap;
+  transition: background 0.2s;
 }
-.bk-call-num:hover { color: var(--brass-ink); }
-.bk-call-note { max-width: 30em; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
-.bk-call .actions { margin-top: 14px; }
+.cta svg { width: 24px; height: 24px; fill: var(--yellow); }
+.cta.wa svg { fill: #3ddc78; }
+.cta:hover { background: #273a6b; }
+.help .cta:focus-visible { outline-color: var(--navy); border-radius: 99px; }
+
+/* --------------------------------------------------- The ad, for newcomers */
+
+.sp-spot { padding: clamp(56px, 7vw, 120px) clamp(16px, 3.4vw, 48px) clamp(56px, 7vw, 110px); }
+.sp-spot .spot { --fit: 260px; }
+.sp-spot .spot-frame { border-radius: var(--round); box-shadow: none; }
+.sp-spot .spot-frame:fullscreen { border-radius: 0; }
+.sanko-page main .sp-spot-title { max-width: 15em; margin: 0 auto clamp(22px, 2.8vw, 40px); text-align: center; }
+/* Its button like the others on this page */
+.sp-spot .spot-start { height: 60px; padding: 0 28px 0 22px; flex-direction: row-reverse; gap: 10px; border-radius: 99px; box-shadow: none; font-size: 18px; font-weight: 800; }
+.sp-spot .spot-start::before,
+.sp-spot .spot-start > span::after { content: none; }
+.sp-spot .spot-start i { padding: 0; border: 0; }
+.sp-spot .spot-start:hover { transform: scale(1.05); color: var(--navy); }
+
+/* --------------------------------------------------------------- Smaller */
 
 @media (max-width: 960px) {
-  .book-page { padding-left: clamp(36px, 9vw, 64px); }
-  .book-page::before { left: clamp(16px, 4.2vw, 30px); }
-  .tu-watch,
-  .bk-end { grid-template-columns: 1fr; }
-  .bk-call .actions .btn { flex: 1 1 auto; justify-content: space-between; }
+  .block-head,
+  .watch,
+  .extras { grid-template-columns: 1fr; }
+  .watch { gap: 14px; }
+  .extras { gap: 32px; }
+  .watch-video { position: static; }
 }
 
-@media (max-width: 700px) {
-  .tu-picks,
-  .tu-extras-row { grid-template-columns: 1fr; }
+@media (max-width: 600px) {
+  .intro-text { font-size: 16.5px; }
+  /* The phone stands under the words, and only its top shows */
+  .pick { height: 228px; }
+  .pick-text { max-width: none; right: 12px; }
+  .pick-mark { top: 16px; right: 12px; bottom: auto; left: auto; width: 30px; }
+  .pick .ph { top: 104px; right: auto; left: 14%; width: 72%; transform: translateY(14px); }
+  .pick:hover .ph { transform: translateY(14px); }
+  .pick[aria-pressed="true"] .ph { transform: none; }
+  .block-head p { font-size: 16px; }
+  /* Closer to the edges: the picture and the list need the width. */
+  .watch { margin-inline: -8px; }
+  .player, .parts-panel { border-radius: 22px; }
+  .now { display: none; } /* the video plays on by itself, and the list shows where it is */
+  .watch:has(.started) .now { display: none; }
+  .parts-panel { padding: 20px 10px 10px; }
+  .parts-panel h3 { font-size: 23px; }
+  .tabs { gap: 6px; margin-top: 14px; }
+  .tabs button { min-height: 72px; font-size: 14px; }
+  .cover-text { left: 5%; gap: 8px; }
+  .cover-go { min-height: 50px; padding: 0 20px 0 12px; font-size: 16px; }
+  .cover-go svg { width: 26px; }
+  .cover-len { padding-left: 14px; font-size: 15px; }
+  .cover-fan .left { display: none; }
+  .cover-fan .front { top: 9%; right: 13%; width: 29%; }
+  .cover-fan .right { top: 24%; right: -7%; width: 26%; }
+  .extra .cover-fan .front { top: 12%; right: 7%; width: 34%; }
+  .help-links, .cta { width: 100%; }
+  .sp-spot .spot-start { height: 52px; font-size: 16px; }
 }
 
-@media (max-width: 560px) {
-  .book { padding-inline: 6px; }
-  .book-page { padding: 18px 16px 48px 34px; }
-  .book-page::before { left: 13px; }
-  .book-run > span:last-child { display: none; }
-  /* The videos need every pixel: the sheets run over the margin line. */
-  .tu-picks,
-  .tu-mode,
-  .tu-extras-row { margin-left: -22px; margin-right: -8px; }
-  .tu-sheet { padding-inline: 14px; }
-  .tu-watch .tu-player { margin-inline: -14px; }
-  .tu-play span { display: none; }
+@media (max-width: 380px) {
+  .pick b { font-size: 22px; }
+  .cover-go { gap: 6px; padding: 0 16px 0 10px; font-size: 15px; }
+  .cover-fan .front { right: 9%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tu-pick, .tu-play i, .tu-group summary::after { transition: none; }
+  .cover-go, .pick::before, .ph, .tabs button, .part { transition: none; }
 }

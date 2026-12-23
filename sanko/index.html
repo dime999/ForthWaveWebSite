@@ -5,24 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Šanko · video uputstva za aplikaciju · FourthWave</title>
   <meta name="description" content="Kako se koristi Šanko, digitalna knjiga šanka: video uputstva za načine rada Kasa i Obračun, za konobara, šank i gazdu.">
-  <meta name="theme-color" content="#0c1c2d">
+  <meta name="theme-color" content="#0d1730">
   <link rel="icon" href="../assets/sanko/icon.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=44">
-  <link rel="stylesheet" href="sanko.css?v=8">
+  <link rel="stylesheet" href="sanko.css?v=11">
 </head>
 <body class="sanko-page">
   <!--
-    Šanko: a short word about the app, then the video tutorials for the people
-    who use it. The app has two modes (Kasa, Obračun), each with its own video
-    and colour; links like sanko/#kasa open straight at one. Shares the home
-    page's base styles (../styles.css); its own styles are in sanko.css, the
-    texts (EN / BS), chapters and behaviour in sanko.js.
+    Šanko: video tutorials for the people who use the app. Kasa and Obračun
+    each have their own block (video + its parts) in their own colour; the
+    switch at the top decides which one comes first. Links like sanko/#kasa
+    open one of them. Bar, footer and the ad player come from ../styles.css
+    and ../spot.js; the rest is in sanko.css and sanko.js (texts EN / BS,
+    the parts of the videos, behaviour).
   -->
-  <div class="grain" aria-hidden="true"></div>
-
   <header class="bar solid docked" id="bar">
     <a class="bar-logo" href="../" aria-label="FourthWave">
       <img src="../assets/logo/logo.png" alt="" width="1200" height="417">
@@ -43,130 +42,132 @@
   </header>
 
   <main id="top">
-    <p class="sp-back"><a class="mono" href="../"><i aria-hidden="true">←</i><span data-i18n="page.back">FourthWave home</span></a></p>
-
-    <section class="book" id="sanko-book" aria-labelledby="bookTitle">
-      <div class="book-page">
-        <p class="book-run mono" aria-hidden="true"><span>Šanko · <span data-i18n="book.run">Uputstva</span></span><span>FourthWave</span></p>
-
-        <!-- What it is, in a few lines -->
-        <header class="tu-cover">
-          <p class="bk-kicker mono"><img src="../assets/sanko/icon.webp" alt="" width="192" height="192"><span data-i18n="book.kicker"></span></p>
-          <h1 class="bk-title" id="bookTitle" data-i18n="book.title">Kako se koristi Šanko.</h1>
-          <p class="bk-lede" data-i18n="book.lede"></p>
-        </header>
-
-        <!-- Which video is mine? The two modes side by side -->
-        <div class="tu-choose" id="uputstva">
-          <h2 class="tu-choose-title" data-i18n="tu.choose">Koji video je za vas?</h2>
-          <p class="bk-sub" data-i18n="tu.choose.d"></p>
-          <div class="tu-picks">
-          <a class="tu-pick is-kasa" href="#kasa">
-            <span class="tu-pick-name"><small class="mono" data-i18n="tu.mode">Način rada</small><b>Kasa</b></span>
-            <span class="tu-pick-q" data-i18n="kasa.q"></span>
-            <span class="tu-pick-list"><span data-i18n="kasa.p1"></span><span data-i18n="kasa.p2"></span></span>
-            <span class="tu-pick-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="kasa.pick"></span><b class="mono">9:46</b></span>
-          </a>
-          <a class="tu-pick is-obracun" href="#obracun">
-            <span class="tu-pick-name"><small class="mono" data-i18n="tu.mode">Način rada</small><b>Obračun</b></span>
-            <span class="tu-pick-q" data-i18n="obracun.q"></span>
-            <span class="tu-pick-list"><span data-i18n="obracun.p1"></span><span data-i18n="obracun.p2"></span></span>
-            <span class="tu-pick-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="obracun.pick"></span><b class="mono">10:24</b></span>
-          </a>
-          </div>
-          <p class="tu-unsure" data-i18n="tu.unsure"></p>
+    <header class="intro" id="sanko-book">
+      <div class="wrap">
+        <h1 data-i18n="page.title">Kako se koristi Šanko</h1>
+        <p class="intro-text" data-i18n="page.lede">Izaberite kako radite na kraju smjene i odmah ćete dobiti video za vaš način rada.</p>
+        <div class="picks" id="uputstva" role="group" data-i18n-label="mode.q">
+            <button type="button" class="pick is-kasa" data-mode="kasa" aria-pressed="true"><span class="pick-text"><b>Kasa</b><span data-i18n="kasa.end"></span></span><i class="pick-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.5L19 7.5"/></svg></i><img class="ph " src="../assets/sanko/uputstva/ekran-narudzba.webp" alt="" decoding="async"></button>
+            <button type="button" class="pick is-obracun" data-mode="obracun" aria-pressed="false"><span class="pick-text"><b>Obračun</b><span data-i18n="obracun.end"></span></span><i class="pick-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.5L19 7.5"/></svg></i><img class="ph " src="../assets/sanko/uputstva/ekran-stanje.webp" alt="" decoding="async"></button>
         </div>
+      </div>
+    </header>
 
-        <section class="tu-mode is-kasa" id="kasa" aria-labelledby="kasaTitle">
-          <p class="tu-tab"><small class="mono" data-i18n="tu.mode">Način rada</small><b>Kasa</b></p>
-          <div class="tu-sheet">
-            <header class="tu-head">
-              <h2 class="bk-h" id="kasaTitle" data-i18n="kasa.title"></h2>
-              <p class="bk-sub" data-i18n="kasa.lede"></p>
-            </header>
-            <div class="tu-watch">
-              <div class="tu-main">
-            <div class="tu-player" data-tutorial="kasa">
-              <video playsinline preload="none" poster="../assets/sanko/uputstva/kasa.webp" src="../assets/sanko/uputstva/kasa.mp4" width="1920" height="1080" aria-label="Šanko, video uputstvo: Kasa"></video>
-              <button class="tu-play" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="tu.play">Pusti video</span><b class="mono">9:46</b></button>
+    <!-- The chosen one comes first; sanko.js swaps them. -->
+    <div class="blocks" id="blocks">
+      <section class="block is-kasa" id="kasa" data-block="kasa" aria-labelledby="kasa-t">
+        <div class="wrap">
+          <header class="block-head">
+            <h2 id="kasa-t">Kasa</h2>
+            <p data-i18n="kasa.what"></p>
+          </header>
+          <div class="watch">
+            <div class="watch-video">
+              <div class="player" data-tutorial="kasa">
+              <video playsinline preload="none" src="../assets/sanko/uputstva/kasa.mp4" width="1920" height="1080" aria-labelledby="kasa-t"></video>
+              <button class="player-start" type="button">
+                <span class="cover-text"><span class="cover-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="play.all"></span></span><span class="cover-len">9:46</span></span>
+                <span class="cover-fan"><img class="ph left" src="../assets/sanko/uputstva/ekran-moje.webp" alt="" decoding="async"><img class="ph right" src="../assets/sanko/uputstva/ekran-predaja.webp" alt="" decoding="async"><img class="ph front" src="../assets/sanko/uputstva/kasa-telefon.webp" alt="" decoding="async"></span>
+              </button>
+              </div>
+              <div class="now">
+                <p><span data-i18n="now"></span> <b data-now></b></p>
+                <button type="button" data-next><span data-i18n="next"></span> <b data-next-title></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
             </div>
-              <p class="tu-other"><span data-i18n="kasa.other"></span> <a href="#obracun"><span data-i18n="kasa.go"></span><i aria-hidden="true"> ↓</i></a></p>
+            <div class="parts-panel">
+              <h3 data-i18n="parts.q"></h3>
+              <div class="tabs" role="tablist">
+                <button type="button" role="tab" id="kasa-start" data-group="start" aria-controls="kasa-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M4 12h10M10 8l4 4-4 4"/></svg><span data-i18n="g.start"></span></button>
+                <button type="button" role="tab" id="kasa-orders" data-group="orders" aria-controls="kasa-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span data-i18n="g.orders"></span></button>
+                <button type="button" role="tab" id="kasa-bar" data-group="bar" aria-controls="kasa-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3"/></svg><span data-i18n="g.bar"></span></button>
+                <button type="button" role="tab" id="kasa-goods" data-group="goods" aria-controls="kasa-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span data-i18n="g.goods"></span></button>
+                <button type="button" role="tab" id="kasa-close" data-group="close" aria-controls="kasa-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM12 10a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 10v0M18 15v0"/></svg><span data-i18n="g.close"></span></button>
+                <button type="button" role="tab" id="kasa-owner" data-group="owner" aria-controls="kasa-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12.5 16V8M17 16v-6"/></svg><span data-i18n="g.owner"></span></button>
               </div>
-              <div class="tu-chapters">
-                <p class="tu-chapters-title" data-i18n="tu.chapters">Preskočite na dio koji vas zanima</p>
-                <div data-chapters="kasa"></div>
-              </div>
+              <ol class="parts" id="kasa-parts" role="tabpanel"></ol>
             </div>
           </div>
-        </section>
-
-        <section class="tu-mode is-obracun" id="obracun" aria-labelledby="obracunTitle">
-          <p class="tu-tab"><small class="mono" data-i18n="tu.mode">Način rada</small><b>Obračun</b></p>
-          <div class="tu-sheet">
-            <header class="tu-head">
-              <h2 class="bk-h" id="obracunTitle" data-i18n="obracun.title"></h2>
-              <p class="bk-sub" data-i18n="obracun.lede"></p>
-            </header>
-            <div class="tu-watch">
-              <div class="tu-main">
-            <div class="tu-player" data-tutorial="obracun">
-              <video playsinline preload="none" poster="../assets/sanko/uputstva/obracun.webp" src="../assets/sanko/uputstva/obracun.mp4" width="1920" height="1080" aria-label="Šanko, video uputstvo: Obračun"></video>
-              <button class="tu-play" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="tu.play">Pusti video</span><b class="mono">10:24</b></button>
+        </div>
+      </section>
+      <section class="block is-obracun" id="obracun" data-block="obracun" aria-labelledby="obracun-t">
+        <div class="wrap">
+          <header class="block-head">
+            <h2 id="obracun-t">Obračun</h2>
+            <p data-i18n="obracun.what"></p>
+          </header>
+          <div class="watch">
+            <div class="watch-video">
+              <div class="player" data-tutorial="obracun">
+              <video playsinline preload="none" src="../assets/sanko/uputstva/obracun.mp4" width="1920" height="1080" aria-labelledby="obracun-t"></video>
+              <button class="player-start" type="button">
+                <span class="cover-text"><span class="cover-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="play.all"></span></span><span class="cover-len">10:24</span></span>
+                <span class="cover-fan"><img class="ph left" src="../assets/sanko/uputstva/ekran-sank.webp" alt="" decoding="async"><img class="ph right" src="../assets/sanko/uputstva/ekran-razlika.webp" alt="" decoding="async"><img class="ph front" src="../assets/sanko/uputstva/obracun-telefon.webp" alt="" decoding="async"></span>
+              </button>
+              </div>
+              <div class="now">
+                <p><span data-i18n="now"></span> <b data-now></b></p>
+                <button type="button" data-next><span data-i18n="next"></span> <b data-next-title></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
             </div>
-              <p class="tu-other"><span data-i18n="obracun.other"></span> <a href="#kasa"><span data-i18n="obracun.go"></span><i aria-hidden="true"> ↑</i></a></p>
+            <div class="parts-panel">
+              <h3 data-i18n="parts.q"></h3>
+              <div class="tabs" role="tablist">
+                <button type="button" role="tab" id="obracun-start" data-group="start" aria-controls="obracun-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M4 12h10M10 8l4 4-4 4"/></svg><span data-i18n="g.start"></span></button>
+                <button type="button" role="tab" id="obracun-orders" data-group="orders" aria-controls="obracun-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span data-i18n="g.orders"></span></button>
+                <button type="button" role="tab" id="obracun-bar" data-group="bar" aria-controls="obracun-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3"/></svg><span data-i18n="g.bar"></span></button>
+                <button type="button" role="tab" id="obracun-goods" data-group="goods" aria-controls="obracun-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span data-i18n="g.goods"></span></button>
+                <button type="button" role="tab" id="obracun-close" data-group="close" aria-controls="obracun-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM12 10a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 10v0M18 15v0"/></svg><span data-i18n="g.close"></span></button>
+                <button type="button" role="tab" id="obracun-owner" data-group="owner" aria-controls="obracun-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12.5 16V8M17 16v-6"/></svg><span data-i18n="g.owner"></span></button>
               </div>
-              <div class="tu-chapters">
-                <p class="tu-chapters-title" data-i18n="tu.chapters">Preskočite na dio koji vas zanima</p>
-                <div data-chapters="obracun"></div>
-              </div>
+              <ol class="parts" id="obracun-parts" role="tabpanel"></ol>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
+    </div>
 
-        <!-- Only for venues that use them -->
-        <section class="tu-extras" id="dodaci" aria-labelledby="extrasTitle">
-          <h2 class="bk-h" id="extrasTitle" data-i18n="ex.title"></h2>
-          <p class="bk-sub" data-i18n="ex.lede"></p>
-          <div class="tu-extras-row">
-          <article class="tu-extra" id="sef-smjene">
-            <div class="tu-player" data-tutorial="sef-smjene">
-              <video playsinline preload="none" poster="../assets/sanko/uputstva/sef-smjene.webp" src="../assets/sanko/uputstva/sef-smjene.mp4" width="1920" height="1080" aria-label="Šanko, dodatak: šef smjene"></video>
-              <button class="tu-play" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="tu.play">Pusti video</span><b class="mono">0:24</b></button>
+    <!-- Only for venues that use them -->
+    <section class="more" id="dodaci" aria-labelledby="moreTitle">
+      <div class="wrap">
+        <h2 id="moreTitle" data-i18n="more.title"></h2>
+        <div class="extras">
+          <article class="extra" id="sef-smjene">
+            <div class="player" data-tutorial="sef-smjene">
+              <video playsinline preload="none" src="../assets/sanko/uputstva/sef-smjene.mp4" width="1920" height="1080" aria-labelledby="sef-smjene-t"></video>
+              <button class="player-start" type="button">
+                <span class="cover-text"><b class="cover-title" id="sef-smjene-t" data-i18n="sef-smjene.title"></b><span class="cover-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="play.one"></span></span><span class="cover-len">0:24</span></span>
+                <span class="cover-fan"><img class="ph front" src="../assets/sanko/uputstva/sef-smjene-telefon.webp" alt="" decoding="async"></span>
+              </button>
             </div>
-            <h3 data-i18n="sef-smjene.title"></h3>
             <p data-i18n="sef-smjene.lede"></p>
           </article>
-          <article class="tu-extra" id="kuhinja">
-            <div class="tu-player" data-tutorial="kuhinja">
-              <video playsinline preload="none" poster="../assets/sanko/uputstva/kuhinja.webp" src="../assets/sanko/uputstva/kuhinja.mp4" width="1920" height="1080" aria-label="Šanko, dodatak: kuhinja"></video>
-              <button class="tu-play" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="tu.play">Pusti video</span><b class="mono">0:22</b></button>
+          <article class="extra" id="kuhinja">
+            <div class="player" data-tutorial="kuhinja">
+              <video playsinline preload="none" src="../assets/sanko/uputstva/kuhinja.mp4" width="1920" height="1080" aria-labelledby="kuhinja-t"></video>
+              <button class="player-start" type="button">
+                <span class="cover-text"><b class="cover-title" id="kuhinja-t" data-i18n="kuhinja.title"></b><span class="cover-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="play.one"></span></span><span class="cover-len">0:22</span></span>
+                <span class="cover-fan"><img class="ph front" src="../assets/sanko/uputstva/kuhinja-telefon.webp" alt="" decoding="async"></span>
+              </button>
             </div>
-            <h3 data-i18n="kuhinja.title"></h3>
             <p data-i18n="kuhinja.lede"></p>
           </article>
-          </div>
-        </section>
+        </div>
+      </div>
+    </section>
 
-        <!-- Contact -->
-        <footer class="bk-end" id="kontakt">
+    <section class="help" id="kontakt" aria-labelledby="helpTitle">
+      <div class="wrap">
+        <div class="help-card">
           <div>
-            <p class="bk-label mono"><span data-i18n="book.e.kicker">Subscription</span></p>
-            <p class="bk-end-title" data-i18n="book.e.title">A monthly subscription per café. The first step is a demo.</p>
+            <h2 id="helpTitle" data-i18n="help.title"></h2>
+            <p data-i18n="help.text"></p>
           </div>
-          <div class="bk-sign">
-            <!-- Šanko enquiries go straight to Adem by phone. -->
-            <div class="bk-call">
-              <p class="bk-label mono"><span data-i18n="book.call.kicker">Call or message</span></p>
-              <p class="bk-call-who">Adem Halilović</p>
-              <a class="bk-call-num" href="tel:+387603122945" data-track="kontakt-poziv-stranica">060 31 22 945</a>
-              <p class="bk-call-note" data-i18n="book.call.note"></p>
-              <div class="actions">
-                <a class="btn" href="tel:+387603122945" data-track="kontakt-poziv-stranica"><span data-i18n="book.call.call">Call</span><i aria-hidden="true">→</i></a>
-                <a class="btn ghost bk-ghost" href="https://wa.me/387603122945?text=Zdravo%21%20Zanima%20me%20%C5%A0anko%20i%20demo%20za%20moj%20lokal." data-track="kontakt-whatsapp-stranica" target="_blank" rel="noopener"><span>WhatsApp</span><i aria-hidden="true">↗</i></a>
-              </div>
-            </div>
+          <div class="help-links">
+            <a class="cta tel" href="tel:+387603122945" data-track="kontakt-poziv-stranica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>060 31 22 945</span></a>
+            <a class="cta wa" href="https://wa.me/387603122945?text=Zdravo%21%20Imam%20pitanje%20o%20aplikaciji%20%C5%A0anko." data-track="kontakt-whatsapp-stranica" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.9L5 21l4.3-2.3c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8z"/></svg><span>WhatsApp</span></a>
           </div>
-        </footer>
+        </div>
       </div>
     </section>
 
@@ -182,7 +183,6 @@
             <button class="btn spot-start" type="button"><span data-i18n="spot.play">Watch the ad</span><i aria-hidden="true">▶</i></button>
             <p class="spot-len mono">0:33</p>
           </div>
-          <a class="spot-more" href="#uputstva"><img src="../assets/sanko/icon.webp" alt="" width="192" height="192"><span data-i18n="spot.details"></span><i aria-hidden="true">↓</i></a>
           <button class="spot-unmute" type="button"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-i18n="spot.sound">Turn the sound on</span></button>
           <div class="spot-ctrl">
             <button class="spot-toggle" type="button"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
@@ -239,7 +239,7 @@
     <p class="footer-bottom mono"><span>© <span id="year">2026</span> FourthWave</span><a href="#top" data-i18n="footer.top">Back to top</a></p>
   </footer>
 
-  <script src="sanko.js?v=15"></script>
+  <script src="sanko.js?v=18"></script>
   <script src="../track.js?v=5"></script>
   <script src="../spot.js?v=8"></script>
 </body>

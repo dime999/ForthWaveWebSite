@@ -1,6 +1,6 @@
 /*
  * Šanko page: texts (EN / BS, shared language choice with the home page) and
- * the video tutorials with their chapters.
+ * the video tutorials: a block for each mode, with the parts of its video.
  */
 
 const TEXT = {
@@ -22,58 +22,38 @@ const TEXT = {
     "nav.services": "Services",
     "nav.work": "Work",
     "nav.contact": "Contact",
-    "page.back": "FourthWave home",
     "footer.line": "A small studio for web, mobile, video and marketing.",
     "footer.explore": "Pages",
     "footer.follow": "Follow (soon)",
     "footer.top": "Back to top",
-
-    "book.run": "Tutorials",
-    "book.kicker": "Video tutorials for the app",
-    "book.title": "How to use Šanko.",
-    "book.lede": "Šanko is a digital bar book for cafés and restaurants. The waiter enters orders and runs the shift, the bar sees what to prepare, and the owner follows the settlement and the stock. The videos below show every step, from the first login to closing the shift. They are in Bosnian.",
     "book.demo": "Get in touch",
 
-    "tu.choose": "Which video is for you?",
-    "tu.choose.d": "Šanko works in one of two modes, chosen when your café is set up. Look at what you do at the end of a shift:",
-    "tu.mode": "Mode",
-    "tu.unsure": 'Not sure which mode you have? Ask the owner, or <a href="#kontakt">get in touch</a>.',
-    "tu.play": "Play the video",
-    "tu.chapters": "Jump to the part you need",
-    "tu.only.kasa": "Only in Kasa",
-    "tu.only.obracun": "Only in Obračun",
-
-    "kasa.q": "You don't count the stock. You only check it and hand over the money.",
-    "kasa.p1": "Every order takes the goods off the stock straight away.",
-    "kasa.p2": "In “Stanje”, the number sold is already filled in.",
-    "kasa.pick": "Tutorial for Kasa",
-    "kasa.title": "Orders take the goods off the stock by themselves.",
-    "kasa.lede": "At the end of the shift the stock is only checked and the money handed over. The video covers the waiter, the bar and the owner.",
-    "kasa.other": "Do you count the goods at the end of a shift?",
-    "kasa.go": "Your video is Obračun",
-
-    "obracun.q": "You count the goods and enter how much of everything is left.",
-    "obracun.p1": "Orders go to the bar but don't change the stock.",
-    "obracun.p2": "From your count, the app works out what was sold and how much money to hand over.",
-    "obracun.pick": "Tutorial for Obračun",
-    "obracun.title": "The goods are counted at the end of the shift.",
-    "obracun.lede": "The waiter enters what is left, and the app works out what was sold and how much to hand over. The video covers the waiter, the bar and the owner.",
-    "obracun.other": "Is the number sold already filled in for you?",
-    "obracun.go": "Your video is Kasa",
-
-    "ex.title": "Extras, if your café uses them.",
-    "ex.lede": "Two short videos. Watch them after the main tutorial.",
-    "sef-smjene.title": "Several waiters in one shift",
+    "page.title": "How to use Šanko",
+    "page.lede": "What do you do at the end of a shift? Choose, and your video comes first. The videos are in Bosnian.",
+    "mode.q": "What do you do at the end of a shift?",
+    "kasa.end": "I only check the stock",
+    "obracun.end": "I count the goods",
+    "kasa.what": "Every order takes the goods off the stock by itself. At the end of the shift you only check it and hand over the money.",
+    "obracun.what": "Orders don't change the stock. At the end of the shift you count the goods, and the app works out what was sold.",
+    "play.all": "Play the whole video",
+    "play.one": "Play the video",
+    "now": "Now showing:",
+    "next": "Next:",
+    "parts.q": "Jump to a part",
+    "g.start": "First steps",
+    "g.orders": "Orders",
+    "g.bar": "Bar",
+    "g.goods": "Goods and expenses",
+    "g.close": "End of shift",
+    "g.owner": "Owner",
+    "more.title": "If your café uses these too",
+    "sef-smjene.title": "Several waiters",
     "sef-smjene.lede": "How the shift leader opens the shift, how the others join it, and how the money is handed over at the end.",
     "kuhinja.title": "The kitchen",
     "kuhinja.lede": "How to enter the ingredients of a dish, what the cook sees, and how to switch off a dish you don't have today.",
-
-    "ad.title": "New to Šanko? <em>Watch the ad.</em>",
-    "book.call.kicker": "Call or message",
-    "book.call.note": "Call, or send a message on WhatsApp: for help with the app, or for a demo and an offer.",
-    "book.call.call": "Call",
-    "book.e.kicker": "Contact",
-    "book.e.title": "Something not clear, or want Šanko in your café?",
+    "ad.title": "New to Šanko? Watch the ad.",
+    "help.title": "Something not clear?",
+    "help.text": "Call or write to us, and we will explain.",
   },
   bs: {
     "spot.play": "Pogledaj reklamu",
@@ -93,157 +73,118 @@ const TEXT = {
     "nav.services": "Usluge",
     "nav.work": "Radovi",
     "nav.contact": "Kontakt",
-    "page.back": "Početna FourthWave",
     "footer.line": "Mali studio za web, mobilne aplikacije, video i marketing.",
     "footer.explore": "Stranice",
     "footer.follow": "Pratite nas (uskoro)",
     "footer.top": "Na vrh",
-
-    "book.run": "Uputstva",
-    "book.kicker": "Video uputstva za aplikaciju",
-    "book.title": "Kako se koristi Šanko.",
-    "book.lede": "Šanko je digitalna knjiga šanka za kafiće i restorane. Konobar kuca narudžbe i vodi smjenu, šank vidi šta treba spremiti, a gazda prati obračun i stanje robe. Videi ispod pokazuju svaki korak, od prve prijave do zaključenja smjene.",
     "book.demo": "Javite se",
 
-    "tu.choose": "Koji video je za vas?",
-    "tu.choose.d": "Šanko radi na jedan od dva načina, koji se bira kad se lokal otvori u aplikaciji. Prepoznat ćete ga po tome šta radite na kraju smjene:",
-    "tu.mode": "Način rada",
-    "tu.unsure": 'Niste sigurni koji način imate? Pitajte gazdu ili <a href="#kontakt">nas kontaktirajte</a>.',
-    "tu.play": "Pusti video",
-    "tu.chapters": "Preskočite na dio koji vam treba",
-    "tu.only.kasa": "Samo u načinu Kasa",
-    "tu.only.obracun": "Samo u načinu Obračun",
-
-    "kasa.q": "Ne brojite robu. Samo provjerite stanje i predate novac.",
-    "kasa.p1": "Svaka narudžba odmah skida robu sa stanja.",
-    "kasa.p2": "Pod „Stanje” je prodano već popunjeno.",
-    "kasa.pick": "Uputstvo za Kasu",
-    "kasa.title": "Narudžba sama skida robu sa stanja.",
-    "kasa.lede": "Na kraju smjene stanje se samo pregleda i preda se novac. Video je za konobara, šank i gazdu.",
-    "kasa.other": "Na kraju smjene brojite robu?",
-    "kasa.go": "Vaš video je Obračun",
-
-    "obracun.q": "Prebrojite robu i upišete koliko je čega ostalo.",
-    "obracun.p1": "Narudžbe idu na šank, ali ne skidaju robu sa stanja.",
-    "obracun.p2": "Iz vašeg brojanja aplikacija izračuna šta je prodano i koliko novca treba predati.",
-    "obracun.pick": "Uputstvo za Obračun",
-    "obracun.title": "Roba se broji na kraju smjene.",
-    "obracun.lede": "Konobar upiše koliko je ostalo, a aplikacija izračuna šta je prodano i koliko treba predati. Video je za konobara, šank i gazdu.",
-    "obracun.other": "Kod vas je prodano već popunjeno?",
-    "obracun.go": "Vaš video je Kasa",
-
-    "ex.title": "Dodaci, ako ih vaš lokal koristi.",
-    "ex.lede": "Dva kratka videa. Pogledajte ih poslije glavnog uputstva.",
-    "sef-smjene.title": "Više konobara u jednoj smjeni",
+    "page.title": "Kako se koristi Šanko",
+    "page.lede": "Šta radite na kraju smjene? Izaberite, pa će vaš video biti prvi.",
+    "mode.q": "Šta radite na kraju smjene?",
+    "kasa.end": "Samo provjerim stanje",
+    "obracun.end": "Brojim robu",
+    "kasa.what": "Svaka narudžba sama skida robu sa stanja. Na kraju smjene samo provjerite stanje i predate novac.",
+    "obracun.what": "Narudžbe ne skidaju robu sa stanja. Na kraju smjene prebrojite robu, a aplikacija izračuna šta je prodano.",
+    "play.all": "Pusti cijeli video",
+    "play.one": "Pusti video",
+    "now": "Sada gledate:",
+    "next": "Sljedeće:",
+    "parts.q": "Izaberite dio videa",
+    "g.start": "Prvi koraci",
+    "g.orders": "Narudžbe",
+    "g.bar": "Šank",
+    "g.goods": "Roba i rashod",
+    "g.close": "Kraj smjene",
+    "g.owner": "Gazda",
+    "more.title": "Ako vaš lokal koristi i ovo",
+    "sef-smjene.title": "Više konobara",
     "sef-smjene.lede": "Kako šef smjene otvara smjenu, kako ostali ulaze u nju i kako se na kraju predaje novac.",
     "kuhinja.title": "Kuhinja",
     "kuhinja.lede": "Kako se za jelo upisuje normativ, šta vidi kuhar i kako se isključi jelo kojeg danas nema.",
-
-    "ad.title": "Tek upoznajete Šanko? <em>Pogledajte reklamu.</em>",
-    "book.call.kicker": "Pozovite ili pišite",
-    "book.call.note": "Pozovite ili pošaljite poruku na WhatsApp: za pomoć oko aplikacije, ili za demo i ponudu.",
-    "book.call.call": "Pozovi",
-    "book.e.kicker": "Kontakt",
-    "book.e.title": "Nešto nije jasno, ili želite Šanko u svom lokalu?",
+    "ad.title": "Tek upoznajete Šanko? Pogledajte reklamu.",
+    "help.title": "Nešto nije jasno?",
+    "help.text": "Pozovite ili pišite, objasnit ćemo vam.",
   },
 };
 
 /*
- * Chapters: start time, title BS, title EN, and "only" for what works
- * differently in the other mode. The times are the narrator's, from the .srt
- * files next to the source videos (SANKO/marketing/tutorijal); a new cut of a
- * video needs new times here.
+ * The two videos. Each part: tab, start time, title BS, title EN. The times
+ * are the narrator's, from the .srt files next to the source videos
+ * (SANKO/marketing/tutorijal). The pictures are assets/sanko/uputstva/dio/
+ * <mode>-<number of the part>.webp. A new cut needs new times and pictures.
  */
-const only = true;
-const CHAPTERS = {
-  kasa: [
-    ["Prvi koraci", "First steps", [
-      ["0:00", "Šta je Kasa", "What Kasa is"],
-      ["0:19", "Ko šta koristi", "Who uses what"],
-      ["0:39", "Prijava kodom i PIN-om", "Logging in with the code and PIN"],
-      ["0:59", "Započni smjenu", "Starting a shift"],
-    ]],
-    ["Konobar: narudžbe", "Waiter: orders", [
-      ["1:16", "Početni ekran", "The home screen"],
-      ["1:36", "Nova narudžba", "A new order"],
-      ["1:56", "Slanje i stanje robe", "Sending it, and the stock", only],
-      ["2:15", "Ako nestane interneta", "If the internet goes down"],
-      ["2:27", "Moje narudžbe", "My orders"],
-      ["2:41", "Storno", "Cancelling an order"],
-    ]],
-    ["Šank", "Bar", [
-      ["2:56", "Narudžbe na šanku", "Orders at the bar"],
-      ["3:18", "Kašnjenje i greška", "Late orders and mistakes"],
-    ]],
-    ["Konobar: roba i kraj smjene", "Waiter: goods and closing", [
-      ["3:28", "Ulaz robe", "Goods received"],
-      ["3:47", "Rashod", "Expenses"],
-      ["4:03", "Pregled stanja", "Checking the stock", only],
-      ["4:23", "Predaja novca", "Handing over the money"],
-      ["4:45", "Zaključenje smjene", "Closing the shift"],
-    ]],
-    ["Gazda", "Owner", [
-      ["5:08", "Prijava i meni", "Login and menu"],
-      ["5:27", "Obračun dana", "The day's settlement"],
-      ["6:10", "Ispravke", "Corrections"],
-      ["6:30", "Nezaključena smjena i PDF", "An unclosed shift, and PDF"],
-      ["6:46", "Mjesečni izvještaj", "Monthly report"],
-      ["7:05", "Prosjek", "Averages"],
-      ["7:21", "Stanje robe", "Stock"],
-      ["7:37", "Novi artikal", "A new item"],
-      ["8:01", "Dodavanje robe i Excel", "Adding goods, and Excel"],
-      ["8:22", "Radnici i statistika", "Staff and statistics"],
-      ["9:00", "Stolovi", "Tables"],
-    ]],
-    ["Za kraj", "To finish", [
-      ["9:12", "Četiri pravila protiv grešaka", "Four rules that prevent mistakes"],
-    ]],
-  ],
-  obracun: [
-    ["Prvi koraci", "First steps", [
-      ["0:00", "Šta je Obračun", "What Obračun is"],
-      ["0:20", "Ko šta koristi", "Who uses what"],
-      ["0:41", "Prijava kodom i PIN-om", "Logging in with the code and PIN"],
-      ["1:01", "Započni smjenu", "Starting a shift"],
-    ]],
-    ["Konobar: narudžbe", "Waiter: orders", [
-      ["1:18", "Početni ekran", "The home screen"],
-      ["1:38", "Nova narudžba", "A new order"],
-      ["1:58", "Slanje na šank", "Sending it to the bar", only],
-      ["2:16", "Ako nestane interneta", "If the internet goes down"],
-      ["2:28", "Moje narudžbe", "My orders"],
-      ["2:42", "Storno", "Cancelling an order"],
-    ]],
-    ["Šank", "Bar", [
-      ["2:57", "Narudžbe na šanku", "Orders at the bar"],
-      ["3:18", "Kašnjenje i greška", "Late orders and mistakes"],
-    ]],
-    ["Konobar: roba i kraj smjene", "Waiter: goods and closing", [
-      ["3:28", "Ulaz robe", "Goods received"],
-      ["3:48", "Rashod", "Expenses"],
-      ["4:04", "Brojanje stanja", "Counting the stock", only],
-      ["4:20", "Kafa i točeno piće", "Coffee and draught drinks", only],
-      ["4:41", "Predaja novca", "Handing over the money"],
-      ["5:02", "Poređenje sa narudžbama", "Comparing with the orders", only],
-      ["5:21", "Zaključenje smjene", "Closing the shift"],
-    ]],
-    ["Gazda", "Owner", [
-      ["5:45", "Prijava i meni", "Login and menu"],
-      ["6:03", "Obračun dana", "The day's settlement"],
-      ["6:47", "Ispravke", "Corrections"],
-      ["7:07", "Nezaključena smjena i PDF", "An unclosed shift, and PDF"],
-      ["7:23", "Mjesečni izvještaj", "Monthly report"],
-      ["7:42", "Prosjek", "Averages"],
-      ["7:58", "Stanje robe", "Stock"],
-      ["8:14", "Novi artikal", "A new item"],
-      ["8:37", "Dodavanje robe i Excel", "Adding goods, and Excel"],
-      ["8:59", "Radnici i statistika", "Staff and statistics"],
-      ["9:36", "Stolovi", "Tables"],
-    ]],
-    ["Za kraj", "To finish", [
-      ["9:49", "Četiri pravila protiv grešaka", "Four rules that prevent mistakes"],
-    ]],
-  ],
+const VIDEOS = {
+  kasa: {
+    end: "9:46",
+    parts: [
+      ["start", "0:00", "Šta je Kasa", "What Kasa is"],
+      ["start", "0:19", "Ko šta koristi", "Who uses what"],
+      ["start", "0:39", "Prijava kodom i PIN-om", "Logging in with the code and PIN"],
+      ["start", "0:59", "Započni smjenu", "Starting a shift"],
+      ["orders", "1:16", "Početni ekran", "The home screen"],
+      ["orders", "1:36", "Nova narudžba", "A new order"],
+      ["orders", "1:56", "Slanje i stanje robe", "Sending it, and the stock"],
+      ["orders", "2:15", "Ako nestane interneta", "If the internet goes down"],
+      ["orders", "2:27", "Moje narudžbe", "My orders"],
+      ["orders", "2:41", "Storno", "Cancelling an order"],
+      ["bar", "2:56", "Narudžbe na šanku", "Orders at the bar"],
+      ["bar", "3:18", "Kašnjenje i greška", "Late orders and mistakes"],
+      ["goods", "3:28", "Ulaz robe", "Goods received"],
+      ["goods", "3:47", "Rashod", "Expenses"],
+      ["close", "4:03", "Pregled stanja", "Checking the stock"],
+      ["close", "4:23", "Predaja novca", "Handing over the money"],
+      ["close", "4:45", "Zaključenje smjene", "Closing the shift"],
+      ["owner", "5:08", "Prijava i meni", "Login and menu"],
+      ["owner", "5:27", "Obračun dana", "The day's settlement"],
+      ["owner", "6:10", "Ispravke", "Corrections"],
+      ["owner", "6:30", "Nezaključena smjena i PDF", "An unclosed shift, and PDF"],
+      ["owner", "6:46", "Mjesečni izvještaj", "Monthly report"],
+      ["owner", "7:05", "Prosjek", "Averages"],
+      ["owner", "7:21", "Stanje robe", "Stock"],
+      ["owner", "7:37", "Novi artikal", "A new item"],
+      ["owner", "8:01", "Dodavanje robe i Excel", "Adding goods, and Excel"],
+      ["owner", "8:22", "Radnici i statistika", "Staff and statistics"],
+      ["owner", "9:00", "Stolovi", "Tables"],
+      ["owner", "9:12", "Četiri pravila protiv grešaka", "Four rules that prevent mistakes"],
+    ],
+  },
+  obracun: {
+    end: "10:24",
+    parts: [
+      ["start", "0:00", "Šta je Obračun", "What Obračun is"],
+      ["start", "0:20", "Ko šta koristi", "Who uses what"],
+      ["start", "0:41", "Prijava kodom i PIN-om", "Logging in with the code and PIN"],
+      ["start", "1:01", "Započni smjenu", "Starting a shift"],
+      ["orders", "1:18", "Početni ekran", "The home screen"],
+      ["orders", "1:38", "Nova narudžba", "A new order"],
+      ["orders", "1:58", "Slanje na šank", "Sending it to the bar"],
+      ["orders", "2:16", "Ako nestane interneta", "If the internet goes down"],
+      ["orders", "2:28", "Moje narudžbe", "My orders"],
+      ["orders", "2:42", "Storno", "Cancelling an order"],
+      ["bar", "2:57", "Narudžbe na šanku", "Orders at the bar"],
+      ["bar", "3:18", "Kašnjenje i greška", "Late orders and mistakes"],
+      ["goods", "3:28", "Ulaz robe", "Goods received"],
+      ["goods", "3:48", "Rashod", "Expenses"],
+      ["close", "4:04", "Brojanje stanja", "Counting the stock"],
+      ["close", "4:20", "Kafa i točeno piće", "Coffee and draught drinks"],
+      ["close", "4:41", "Predaja novca", "Handing over the money"],
+      ["close", "5:02", "Poređenje sa narudžbama", "Comparing with the orders"],
+      ["close", "5:21", "Zaključenje smjene", "Closing the shift"],
+      ["owner", "5:45", "Prijava i meni", "Login and menu"],
+      ["owner", "6:03", "Obračun dana", "The day's settlement"],
+      ["owner", "6:47", "Ispravke", "Corrections"],
+      ["owner", "7:07", "Nezaključena smjena i PDF", "An unclosed shift, and PDF"],
+      ["owner", "7:23", "Mjesečni izvještaj", "Monthly report"],
+      ["owner", "7:42", "Prosjek", "Averages"],
+      ["owner", "7:58", "Stanje robe", "Stock"],
+      ["owner", "8:14", "Novi artikal", "A new item"],
+      ["owner", "8:37", "Dodavanje robe i Excel", "Adding goods, and Excel"],
+      ["owner", "8:59", "Radnici i statistika", "Staff and statistics"],
+      ["owner", "9:36", "Stolovi", "Tables"],
+      ["owner", "9:49", "Četiri pravila protiv grešaka", "Four rules that prevent mistakes"],
+    ],
+  },
 };
 
 (() => {
@@ -251,116 +192,195 @@ const CHAPTERS = {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---- Tutorials */
-
-  const players = $$("[data-tutorial]").map((box) => {
-    const id = box.dataset.tutorial;
-    const v = $("video", box);
-    const p = { id, box, v, marks: [], now: null };
-
-    // Play, from a chapter if one was asked for. With preload="none" the
-    // length is unknown until the first play, so the jump may have to wait.
-    p.play = (at) => {
-      box.classList.add("started");
-      v.controls = true;
-      if (at !== undefined) {
-        if (v.readyState) v.currentTime = at;
-        else v.addEventListener("loadedmetadata", () => { v.currentTime = at; }, { once: true });
-      }
-      v.play().catch(() => {}); // refused or interrupted: the controls are there
-    };
-    $(".tu-play", box).addEventListener("click", () => { p.play(); v.focus({ preventScroll: true }); });
-
-    // Only one talks at a time.
-    v.addEventListener("play", () => {
-      for (const other of document.querySelectorAll("video")) if (other !== v) other.pause();
-    });
-    v.addEventListener("timeupdate", () => mark(p));
-    return p;
-  });
-
   const seconds = (time) => time.split(":").reduce((m, s) => m * 60 + Number(s), 0);
-
-  // Builds the chapter list of each main video once; setLang fills the texts.
-  for (const p of players) {
-    const list = $(`[data-chapters="${p.id}"]`);
-    if (!list) continue;
-    CHAPTERS[p.id].forEach(([bs, en, items], i) => {
-      const group = document.createElement("details");
-      group.className = "tu-group";
-      group.name = `chapters-${p.id}`; // the browser keeps one open at a time
-      group.open = i === 0;
-      const title = document.createElement("summary");
-      const ol = document.createElement("ol");
-      p.marks.push({ el: title, bs, en });
-      for (const [time, itemBs, itemEn, special] of items) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.innerHTML = '<span class="mono"></span><span></span>';
-        button.firstChild.textContent = time;
-        p.marks.push({ el: button.lastChild, bs: itemBs, en: itemEn, at: seconds(time), button, group });
-        if (special) {
-          const tag = document.createElement("em");
-          tag.dataset.i18n = `tu.only.${p.id}`;
-          button.append(tag);
-        }
-        button.addEventListener("click", () => {
-          p.play(seconds(time));
-          // On a phone the list is under the video: bring the video back.
-          const r = p.box.getBoundingClientRect();
-          const bar = $("#bar").offsetHeight;
-          if (r.top < bar) {
-            window.scrollBy({ top: r.top - bar - 12, behavior: reduceMotion ? "auto" : "smooth" });
-          }
-        });
-        const li = document.createElement("li");
-        li.append(button);
-        ol.append(li);
-      }
-      group.append(title, ol);
-      list.append(group);
-    });
-  }
-
-  // The chapter being shown is marked, and its group opens when it starts.
-  function mark(p) {
-    const steps = p.marks.filter((m) => m.button);
-    const now = steps.filter((m) => m.at <= p.v.currentTime + 0.3).pop();
-    if (!now || now === p.now) return;
-    const groupChanged = !p.now || p.now.group !== now.group;
-    p.now = now;
-    for (const m of steps) {
-      m.button.classList.toggle("on", m === now);
-      if (m === now) m.button.setAttribute("aria-current", "true");
-      else m.button.removeAttribute("aria-current");
-    }
-    if (groupChanged) now.group.open = true;
-  }
-
-  /* ---- Texts and the language switch (same choice as the home page) */
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch {} },
+  };
 
   let lang = "bs";
   const t = (key) => TEXT[lang][key] ?? TEXT.en[key] ?? "";
+
+  /* ---- Players: a cover with a button, then the browser's own controls */
+
+  function setupPlayer(box) {
+    const video = $("video", box);
+    let pending = null; // where to start once the video has loaded
+
+    function play(at) {
+      box.classList.add("started");
+      video.controls = true;
+      if (at !== undefined) {
+        // Nothing is loaded before the first play, so the jump may have to wait.
+        if (video.readyState) video.currentTime = at;
+        else pending = at;
+      }
+      video.play().catch(() => {}); // refused or interrupted: the controls are there
+    }
+    video.addEventListener("loadedmetadata", () => {
+      if (pending !== null) video.currentTime = pending;
+      pending = null;
+    });
+    $(".player-start", box).addEventListener("click", () => {
+      play();
+      video.focus({ preventScroll: true });
+    });
+    return { box, video, play, waiting: () => pending !== null };
+  }
+
+  // Only one talks at a time. (Media events do not bubble: caught going down.)
+  document.addEventListener("play", (e) => {
+    for (const other of $$("video")) if (other !== e.target) other.pause();
+  }, true);
+
+  $$(".extra .player").forEach(setupPlayer);
+
+  /* ---- One block: the video of a mode, and its parts behind six tabs */
+
+  function setupBlock(block) {
+    const mode = block.dataset.block;
+    const { end, parts: rows } = VIDEOS[mode];
+    const { box, video, play, waiting } = setupPlayer($(".player", block));
+    const list = $(".parts", block);
+    const tabs = $$(".tabs button", block);
+    let group = "start"; // the open tab
+    let now = null;      // the part being shown
+
+    const parts = rows.map(([g, time, bs, en], i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<button class="part" type="button"><img src="../assets/sanko/uputstva/dio/${mode}-${String(i).padStart(2, "0")}.webp" alt="" width="240" height="180" loading="lazy" decoding="async"><span></span><time>${time}</time></button>`;
+      const part = { group: g, at: seconds(time), until: seconds(rows[i + 1]?.[1] ?? end), bs, en, li, button: li.firstChild };
+      part.button.addEventListener("click", () => goTo(part));
+      return part;
+    });
+    list.append(...parts.map((p) => p.li));
+
+    function goTo(part) {
+      if (part.group !== group) openTab(part.group);
+      play(part.at);
+      show(part);
+      showVideo();
+    }
+
+    // The parts sit under the video on a phone, and the list can be longer
+    // than the screen: after a tap, bring the whole picture into view.
+    function showVideo() {
+      const top = box.getBoundingClientRect().top - $("#bar").offsetHeight - 12;
+      if (top < 0) window.scrollBy({ top, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+
+    function openTab(next, focus) {
+      group = next;
+      for (const tab of tabs) {
+        const on = tab.dataset.group === group;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (on) list.setAttribute("aria-labelledby", tab.id);
+        if (on && focus) tab.focus();
+      }
+      for (const p of parts) p.li.hidden = p.group !== group;
+    }
+
+    // Marks the part being shown. Its tab opens too, unless the visitor is
+    // looking through another one meanwhile.
+    function show(part) {
+      if (part === now) return;
+      const following = !now || now.group === group;
+      now = part;
+      for (const p of parts) {
+        p.button.classList.toggle("on", p === part);
+        if (p === part) p.button.setAttribute("aria-current", "true");
+        else p.button.removeAttribute("aria-current");
+      }
+      if (following && part.group !== group) openTab(part.group);
+      write();
+    }
+
+    video.addEventListener("timeupdate", () => {
+      if (waiting() || video.seeking) return;
+      const at = video.currentTime;
+      const part = parts.findLast((p) => p.at <= at + 0.3) || parts[0];
+      show(part);
+      part.button.style.setProperty("--p", Math.min(1, Math.max(0, (at - part.at) / (part.until - part.at))).toFixed(3));
+    });
+
+    // Starting the whole video: show the list where it starts.
+    $(".player-start", box).addEventListener("click", () => { openTab(parts[0].group); show(parts[0]); });
+
+    $("[data-next]", block).addEventListener("click", () => {
+      const next = parts[parts.indexOf(now) + 1];
+      if (next) goTo(next);
+    });
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => openTab(tab.dataset.group));
+      tab.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        openTab(tabs[(i + d + tabs.length) % tabs.length].dataset.group, true);
+      });
+    });
+
+    function write() {
+      for (const p of parts) $("span", p.button).textContent = p[lang];
+      const next = now && parts[parts.indexOf(now) + 1];
+      $("[data-now]", block).textContent = now ? now[lang] : "";
+      $("[data-next]", block).hidden = !next;
+      if (next) $("[data-next-title]", block).textContent = next[lang];
+    }
+
+    openTab(group);
+    return { block, write, pause: () => video.pause() };
+  }
+
+  const holder = $("#blocks");
+  const blocks = Object.fromEntries($$(".block").map((b) => [b.dataset.block, setupBlock(b)]));
+
+  /* ---- The switch: the chosen mode comes first, the other stays below */
+
+  function putFirst(mode, animate) {
+    const swap = () => {
+      $$(".pick").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+      if (holder.firstElementChild !== blocks[mode].block) {
+        for (const b of Object.values(blocks)) b.pause();
+        holder.prepend(blocks[mode].block);
+      }
+    };
+    if (animate && document.startViewTransition && !reduceMotion) document.startViewTransition(swap);
+    else swap();
+  }
+  $$(".pick").forEach((b) => b.addEventListener("click", () => {
+    putFirst(b.dataset.mode, true);
+    history.replaceState(null, "", `#${b.dataset.mode}`); // the address can be sent on
+  }));
+
+  /* ---- Texts and the language switch (same choice as the home page) */
 
   function setLang(next) {
     lang = TEXT[next] ? next : "bs";
     root.lang = lang;
     $$("[data-i18n]").forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
-    for (const p of players) for (const m of p.marks) m.el.textContent = m[lang];
+    $$("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    try { localStorage.setItem("fw-lang", lang); } catch {}
+    store.set("fw-lang", lang);
+    for (const b of Object.values(blocks)) b.write();
   }
-
-  let saved = null;
-  try { saved = localStorage.getItem("fw-lang"); } catch {}
-  // Bosnian first; a visitor who picks EN keeps it on the next visit.
-  setLang(saved || "bs");
   $$(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+  /* ---- Start */
+
+  // Bosnian first; a visitor who picks EN keeps it on the next visit.
+  setLang(store.get("fw-lang") || "bs");
   $("#year").textContent = new Date().getFullYear();
 
-  // The texts and chapters above change the height of the page, so a link to
-  // one part (sanko/#obracun) is lined up again once they are in.
-  const target = /^#[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
-  if (target) target.scrollIntoView();
+  // Kasa comes first, unless a link (sanko/#obracun) asks for the other one.
+  // A link goes straight to its block.
+  function follow() {
+    const id = location.hash.slice(1);
+    if (blocks[id]) putFirst(id);
+    const target = /^[\w-]+$/.test(id) && document.getElementById(id);
+    if (target) target.scrollIntoView();
+  }
+  window.addEventListener("hashchange", follow);
+  follow(); // also: the texts above have changed the height of the page
 })();
