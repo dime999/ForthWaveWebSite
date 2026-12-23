@@ -3,21 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Šanko · digitalna knjiga šanka · FourthWave</title>
-  <meta name="description" content="Šanko je digitalna knjiga šanka za kafiće i restorane: konobar vodi smjenu na telefonu, gazda vidi obračun, manjak i u čijoj je smjeni.">
+  <title>Šanko · video uputstva za aplikaciju · FourthWave</title>
+  <meta name="description" content="Kako se koristi Šanko, digitalna knjiga šanka: video uputstva za načine rada Kasa i Obračun, za konobara, šank i gazdu.">
   <meta name="theme-color" content="#0c1c2d">
   <link rel="icon" href="../assets/sanko/icon.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&family=Caveat:wght@600..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&family=Roboto+Slab:wght@700..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=44">
-  <link rel="stylesheet" href="sanko.css?v=7">
+  <link rel="stylesheet" href="sanko.css?v=8">
 </head>
 <body class="sanko-page">
   <!--
-    Šanko, the whole story: one page of the bar book, laid on the dark sea of
-    the home page. Shares the home page's base styles (../styles.css); its own
-    styles are in sanko.css, its texts (EN / BS) and behaviour in sanko.js.
+    Šanko: a short word about the app, then the video tutorials for the people
+    who use it. The app has two modes (Kasa, Obračun), each with its own video
+    and colour; links like sanko/#kasa open straight at one. Shares the home
+    page's base styles (../styles.css); its own styles are in sanko.css, the
+    texts (EN / BS), chapters and behaviour in sanko.js.
   -->
   <div class="grain" aria-hidden="true"></div>
 
@@ -43,10 +45,136 @@
   <main id="top">
     <p class="sp-back"><a class="mono" href="../"><i aria-hidden="true">←</i><span data-i18n="page.back">FourthWave home</span></a></p>
 
+    <section class="book" id="sanko-book" aria-labelledby="bookTitle">
+      <div class="book-page">
+        <p class="book-run mono" aria-hidden="true"><span>Šanko · <span data-i18n="book.run">Uputstva</span></span><span>FourthWave</span></p>
+
+        <!-- What it is, in a few lines -->
+        <header class="tu-cover">
+          <p class="bk-kicker mono"><img src="../assets/sanko/icon.webp" alt="" width="192" height="192"><span data-i18n="book.kicker"></span></p>
+          <h1 class="bk-title" id="bookTitle" data-i18n="book.title">Kako se koristi Šanko.</h1>
+          <p class="bk-lede" data-i18n="book.lede"></p>
+        </header>
+
+        <!-- Which video is mine? The two modes side by side -->
+        <div class="tu-choose" id="uputstva">
+          <h2 class="tu-choose-title" data-i18n="tu.choose">Koji video je za vas?</h2>
+          <p class="bk-sub" data-i18n="tu.choose.d"></p>
+          <div class="tu-picks">
+          <a class="tu-pick is-kasa" href="#kasa">
+            <span class="tu-pick-name"><small class="mono" data-i18n="tu.mode">Način rada</small><b>Kasa</b></span>
+            <span class="tu-pick-q" data-i18n="kasa.q"></span>
+            <span class="tu-pick-list"><span data-i18n="kasa.p1"></span><span data-i18n="kasa.p2"></span></span>
+            <span class="tu-pick-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="kasa.pick"></span><b class="mono">9:46</b></span>
+          </a>
+          <a class="tu-pick is-obracun" href="#obracun">
+            <span class="tu-pick-name"><small class="mono" data-i18n="tu.mode">Način rada</small><b>Obračun</b></span>
+            <span class="tu-pick-q" data-i18n="obracun.q"></span>
+            <span class="tu-pick-list"><span data-i18n="obracun.p1"></span><span data-i18n="obracun.p2"></span></span>
+            <span class="tu-pick-go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="obracun.pick"></span><b class="mono">10:24</b></span>
+          </a>
+          </div>
+          <p class="tu-unsure" data-i18n="tu.unsure"></p>
+        </div>
+
+        <section class="tu-mode is-kasa" id="kasa" aria-labelledby="kasaTitle">
+          <p class="tu-tab"><small class="mono" data-i18n="tu.mode">Način rada</small><b>Kasa</b></p>
+          <div class="tu-sheet">
+            <header class="tu-head">
+              <h2 class="bk-h" id="kasaTitle" data-i18n="kasa.title"></h2>
+              <p class="bk-sub" data-i18n="kasa.lede"></p>
+            </header>
+            <div class="tu-watch">
+              <div class="tu-main">
+            <div class="tu-player" data-tutorial="kasa">
+              <video playsinline preload="none" poster="../assets/sanko/uputstva/kasa.webp" src="../assets/sanko/uputstva/kasa.mp4" width="1920" height="1080" aria-label="Šanko, video uputstvo: Kasa"></video>
+              <button class="tu-play" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="tu.play">Pusti video</span><b class="mono">9:46</b></button>
+            </div>
+              <p class="tu-other"><span data-i18n="kasa.other"></span> <a href="#obracun"><span data-i18n="kasa.go"></span><i aria-hidden="true"> ↓</i></a></p>
+              </div>
+              <div class="tu-chapters">
+                <p class="tu-chapters-title" data-i18n="tu.chapters">Preskočite na dio koji vas zanima</p>
+                <div data-chapters="kasa"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tu-mode is-obracun" id="obracun" aria-labelledby="obracunTitle">
+          <p class="tu-tab"><small class="mono" data-i18n="tu.mode">Način rada</small><b>Obračun</b></p>
+          <div class="tu-sheet">
+            <header class="tu-head">
+              <h2 class="bk-h" id="obracunTitle" data-i18n="obracun.title"></h2>
+              <p class="bk-sub" data-i18n="obracun.lede"></p>
+            </header>
+            <div class="tu-watch">
+              <div class="tu-main">
+            <div class="tu-player" data-tutorial="obracun">
+              <video playsinline preload="none" poster="../assets/sanko/uputstva/obracun.webp" src="../assets/sanko/uputstva/obracun.mp4" width="1920" height="1080" aria-label="Šanko, video uputstvo: Obračun"></video>
+              <button class="tu-play" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="tu.play">Pusti video</span><b class="mono">10:24</b></button>
+            </div>
+              <p class="tu-other"><span data-i18n="obracun.other"></span> <a href="#kasa"><span data-i18n="obracun.go"></span><i aria-hidden="true"> ↑</i></a></p>
+              </div>
+              <div class="tu-chapters">
+                <p class="tu-chapters-title" data-i18n="tu.chapters">Preskočite na dio koji vas zanima</p>
+                <div data-chapters="obracun"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Only for venues that use them -->
+        <section class="tu-extras" id="dodaci" aria-labelledby="extrasTitle">
+          <h2 class="bk-h" id="extrasTitle" data-i18n="ex.title"></h2>
+          <p class="bk-sub" data-i18n="ex.lede"></p>
+          <div class="tu-extras-row">
+          <article class="tu-extra" id="sef-smjene">
+            <div class="tu-player" data-tutorial="sef-smjene">
+              <video playsinline preload="none" poster="../assets/sanko/uputstva/sef-smjene.webp" src="../assets/sanko/uputstva/sef-smjene.mp4" width="1920" height="1080" aria-label="Šanko, dodatak: šef smjene"></video>
+              <button class="tu-play" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="tu.play">Pusti video</span><b class="mono">0:24</b></button>
+            </div>
+            <h3 data-i18n="sef-smjene.title"></h3>
+            <p data-i18n="sef-smjene.lede"></p>
+          </article>
+          <article class="tu-extra" id="kuhinja">
+            <div class="tu-player" data-tutorial="kuhinja">
+              <video playsinline preload="none" poster="../assets/sanko/uputstva/kuhinja.webp" src="../assets/sanko/uputstva/kuhinja.mp4" width="1920" height="1080" aria-label="Šanko, dodatak: kuhinja"></video>
+              <button class="tu-play" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span data-i18n="tu.play">Pusti video</span><b class="mono">0:22</b></button>
+            </div>
+            <h3 data-i18n="kuhinja.title"></h3>
+            <p data-i18n="kuhinja.lede"></p>
+          </article>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <footer class="bk-end" id="kontakt">
+          <div>
+            <p class="bk-label mono"><span data-i18n="book.e.kicker">Subscription</span></p>
+            <p class="bk-end-title" data-i18n="book.e.title">A monthly subscription per café. The first step is a demo.</p>
+          </div>
+          <div class="bk-sign">
+            <!-- Šanko enquiries go straight to Adem by phone. -->
+            <div class="bk-call">
+              <p class="bk-label mono"><span data-i18n="book.call.kicker">Call or message</span></p>
+              <p class="bk-call-who">Adem Halilović</p>
+              <a class="bk-call-num" href="tel:+387603122945" data-track="kontakt-poziv-stranica">060 31 22 945</a>
+              <p class="bk-call-note" data-i18n="book.call.note"></p>
+              <div class="actions">
+                <a class="btn" href="tel:+387603122945" data-track="kontakt-poziv-stranica"><span data-i18n="book.call.call">Call</span><i aria-hidden="true">→</i></a>
+                <a class="btn ghost bk-ghost" href="https://wa.me/387603122945?text=Zdravo%21%20Zanima%20me%20%C5%A0anko%20i%20demo%20za%20moj%20lokal." data-track="kontakt-whatsapp-stranica" target="_blank" rel="noopener"><span>WhatsApp</span><i aria-hidden="true">↗</i></a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+
     <!-- The ad. The QR code on the business cards opens /reklama/, which
          plays it and then comes here; a link to #sanko-video (or the old #reklama) plays it at once
-         and then glides on to the book below. -->
-    <section class="sp-spot" aria-label="Šanko">
+         (spot.js scrolls to it). -->
+    <section class="sp-spot" aria-labelledby="adTitle">
+      <h2 class="sp-spot-title" id="adTitle" data-i18n="ad.title">Tek upoznajete Šanko? <em>Pogledajte reklamu.</em></h2>
       <div class="spot" id="sanko-video" data-spot data-next="../assets/sanko/detalji/sanko-detalji-1080.mp4" data-next-sm="../assets/sanko/detalji/sanko-detalji-720.mp4" data-next-poster="../assets/sanko/detalji/poster.webp" data-src="../assets/sanko/spot/sanko-spot-1080.mp4" data-src-sm="../assets/sanko/spot/sanko-spot-720.mp4">
         <div class="spot-frame">
           <video playsinline preload="metadata" poster="../assets/sanko/spot/poster.webp?v=2" aria-label="Šanko"></video>
@@ -54,7 +182,7 @@
             <button class="btn spot-start" type="button"><span data-i18n="spot.play">Watch the ad</span><i aria-hidden="true">▶</i></button>
             <p class="spot-len mono">0:33</p>
           </div>
-          <a class="spot-more" href="#sanko-book"><img src="../assets/sanko/icon.webp" alt="" width="192" height="192"><span data-i18n="spot.details"></span><i aria-hidden="true">↓</i></a>
+          <a class="spot-more" href="#uputstva"><img src="../assets/sanko/icon.webp" alt="" width="192" height="192"><span data-i18n="spot.details"></span><i aria-hidden="true">↓</i></a>
           <button class="spot-unmute" type="button"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-i18n="spot.sound">Turn the sound on</span></button>
           <div class="spot-ctrl">
             <button class="spot-toggle" type="button"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
@@ -76,267 +204,15 @@
               </div>
             </div>
             <div class="spot-choices">
-              <a class="spot-choice read" href="#sanko-book"><span class="spot-choice-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg></span><b data-i18n="spot.read">Read all about the app</b><small data-i18n="spot.read.sub">Features, price, questions</small></a>
+              <a class="spot-choice read" href="#uputstva"><span class="spot-choice-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg></span><b data-i18n="spot.read">Read all about the app</b><small data-i18n="spot.read.sub">Features, price, questions</small></a>
               <button class="spot-choice watch spot-next" type="button"><em class="spot-choice-tag" data-i18n="spot.next.tag">New video · 2 min</em><span class="spot-choice-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><b data-i18n="spot.next">See the app at work</b><small data-i18n="spot.next.sub">A second video · real app screens</small></button>
             </div>
             <button class="spot-replay" type="button"><span data-i18n="spot.replay">Watch again</span><i aria-hidden="true">↻</i></button>
           </div>
         </div>
-        <a class="spot-skip mono" href="#sanko-book"><span data-i18n="spot.skip">Skip to the details</span><i aria-hidden="true">↓</i></a>
       </div>
     </section>
 
-    <section class="book" id="sanko-book" aria-labelledby="bookTitle">
-      <div class="book-page">
-        <p class="book-run mono" aria-hidden="true"><span>Šanko · <span data-i18n="book.run">The bar book</span></span><span>FourthWave</span></p>
-
-        <!-- Cover -->
-        <header class="bk-cover bk-rv">
-          <div class="bk-cover-main">
-            <p class="bk-kicker mono"><img src="../assets/sanko/icon.webp" alt="" width="192" height="192"><span data-i18n="book.kicker">All the information about the Šanko app</span></p>
-            <h2 class="bk-title" id="bookTitle" data-i18n="book.title">Know what's missing, in whose shift, the moment it happens.</h2>
-            <p class="bk-lede" data-i18n="book.lede"></p>
-            <div class="actions">
-              <a class="btn" href="#kontakt"><span data-i18n="book.demo">Ask for a demo</span><i aria-hidden="true">→</i></a>
-              <a class="btn ghost bk-ghost" href="#sanko-faq"><span data-i18n="book.faq.go">Questions</span><i aria-hidden="true">↓</i></a>
-            </div>
-          </div>
-          <dl class="bk-facts">
-            <div><dt>15 min</dt><dd data-i18n="book.f1">to train a waiter</dd></div>
-            <div><dt>1 Excel</dt><dd data-i18n="book.f2">brings in your whole bar book</dd></div>
-            <div><dt>3</dt><dd data-i18n="book.f3">devices: Android, Windows, browser</dd></div>
-            <div><dt>0</dt><dd data-i18n="book.f4">internet needed during a shift</dd></div>
-          </dl>
-        </header>
-
-        <!-- The problem, and what it costs -->
-        <div class="bk-part bk-problem">
-          <div class="bk-rv">
-            <p class="bk-label mono"><b>§1</b><span data-i18n="book.p.kicker">How it's done today</span></p>
-            <h3 class="bk-h" data-i18n="book.p.title">The notebook doesn't say who.</h3>
-            <ol class="bk-scribbles">
-              <li data-i18n="book.p1">A shortage turns up late, or never.</li>
-              <li data-i18n="book.p2">Shift hands over to shift without a record.</li>
-              <li data-i18n="book.p3">The owner has to be in the café to know anything.</li>
-              <li data-i18n="book.p4">Adding up in a notebook takes time and goes wrong.</li>
-              <li data-i18n="book.p5">Orders to suppliers are made from memory.</li>
-            </ol>
-          </div>
-
-          <div class="bk-calc bk-rv" id="bookCalc">
-            <p class="bk-label mono"><b>§2</b><span data-i18n="book.c.kicker">The sum</span></p>
-            <p class="bk-calc-line">
-              <span data-i18n="book.c.a">If every day</span>
-              <span class="bk-step" data-calc="qty" data-min="1" data-max="30" data-by="1" data-value="2">
-                <button type="button" data-d="-1" aria-label="−">−</button><output aria-live="polite">2</output><button type="button" data-d="1" aria-label="+">+</button>
-              </span>
-              <span data-i18n="book.c.b">drinks go missing, at</span>
-              <span class="bk-step" data-calc="price" data-min="0.5" data-max="20" data-by="0.5" data-value="4">
-                <button type="button" data-d="-1" aria-label="−">−</button><output aria-live="polite">4,00</output><button type="button" data-d="1" aria-label="+">+</button>
-              </span>
-              <span>KM</span>
-            </p>
-            <div class="bk-calc-sum">
-              <p><span data-i18n="book.c.month">a month</span><b id="calcMonth">240 KM</b></p>
-              <p class="year"><span data-i18n="book.c.year">a year</span><b id="calcYear">2.880 KM</b></p>
-            </div>
-            <p class="bk-note" data-i18n="book.c.note">An example. The real loss depends on the café; Šanko shows where and when it happens, so it can be stopped.</p>
-          </div>
-        </div>
-
-        <!-- One shift, row by row -->
-        <div class="bk-part bk-shift">
-          <header class="bk-rv">
-            <p class="bk-label mono"><b>§3</b><span data-i18n="book.s.kicker">How a shift works</span></p>
-            <h3 class="bk-h" data-i18n="book.s.title">One shift, line by line.</h3>
-            <p class="bk-sub" data-i18n="book.s.lede">Every shift has its waiter. What's left at the end of one shift is where the next one starts.</p>
-          </header>
-
-          <ol class="bk-ledger bk-rv">
-            <li class="bk-row head" aria-hidden="true"><span>#</span><span data-i18n="book.s.col1">Entry</span><span data-i18n="book.s.col2">What gets written</span><span data-i18n="book.s.col3">What Šanko does</span></li>
-            <li class="bk-row"><span class="mono">01</span><b>ULAZ</b><span data-i18n="book.s1">Goods that arrived: tap the item, type the number.</span><span data-i18n="book.s1.r">Adds it to the stock.</span></li>
-            <li class="bk-row"><span class="mono">02</span><b>RASHOD</b><span data-i18n="book.s2">Cash spent from the till, with a note (milk from the shop).</span><span data-i18n="book.s2.r">Takes it off what's to hand over.</span></li>
-            <li class="bk-row"><span class="mono">03</span><b>STANJE</b><span data-i18n="book.s3">The count at the end of the shift, item by item with photos. Coffee is weighed in grams.</span><span data-i18n="book.s3.r">Works out what was sold and warns when more was counted than could be there.</span></li>
-            <li class="bk-row"><span class="mono">04</span><b>PREDAJA</b><span data-i18n="book.s4">Kitchen total, cash and cards handed over.</span><span data-i18n="book.s4.r">Shows short, over or exact before the shift closes.</span></li>
-            <li class="bk-row closed">
-              <span class="mono">05</span><b data-i18n="book.s5.t">Closed</b>
-              <span data-i18n="book.s5">The shift locks and can't be changed without a record.</span>
-              <span data-i18n="book.s5.r">Carries the stock over to the next shift.</span>
-              <i class="bk-stamp" aria-hidden="true"><span data-i18n="book.stamp">Closed</span></i>
-            </li>
-          </ol>
-        </div>
-
-        <!-- Who uses what -->
-        <div class="bk-part bk-roles">
-          <header class="bk-rv">
-            <p class="bk-label mono"><b>§4</b><span data-i18n="book.r.kicker">Who uses it</span></p>
-            <h3 class="bk-h" data-i18n="book.r.title">Three sides of the bar.</h3>
-          </header>
-
-          <div class="bk-tabs bk-rv">
-            <!-- A note in the margin: the tabs are clickable. Dots mark the
-                 views not yet opened; sanko.js clears them one by one. -->
-            <p class="bk-tabhint" aria-hidden="true"><span data-i18n="book.r.hint">Click a tab to see all three views</span><svg viewBox="0 0 40 30"><path d="M3 4c10 2 22 8 30 20m0 0-1-9m1 9-9-3"/></svg></p>
-            <div class="bk-tablist" role="tablist" aria-label="Šanko">
-              <button type="button" role="tab" id="tabWaiter" aria-controls="roleWaiter" aria-selected="true"><span data-i18n="book.r1">Waiter</span><small class="mono" data-i18n="book.r1.on">Android phone</small></button>
-              <button type="button" role="tab" id="tabBar" aria-controls="roleBar" aria-selected="false" tabindex="-1"><span data-i18n="book.r2">Bar</span><small class="mono" data-i18n="book.r2.on">Phone at the bar</small></button>
-              <button type="button" role="tab" id="tabOwner" aria-controls="roleOwner" aria-selected="false" tabindex="-1"><span data-i18n="book.r3">Owner</span><small class="mono" data-i18n="book.r3.on">Laptop, phone, browser</small></button>
-            </div>
-
-            <div class="bk-panel" role="tabpanel" id="roleWaiter" aria-labelledby="tabWaiter">
-              <figure class="bk-shot is-phone"><img src="../assets/sanko/phone-1.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"></figure>
-              <ul class="bk-list">
-                <li data-i18n="book.w1"><b>A PIN of their own.</b> Every waiter logs in with four digits, so you know who ran the shift.</li>
-                <li data-i18n="book.w2"><b>Four screens.</b> ULAZ, RASHOD, STANJE and PREDAJA, done in a few minutes.</li>
-                <li data-i18n="book.w3"><b>Orders at the table.</b> The waiter taps the order on the phone and it goes straight to the bar.</li>
-                <li data-i18n="book.w4"><b>Mistakes caught early.</b> A count that can't be right is flagged before the shift closes.</li>
-                <li data-i18n="book.w5"><b>No signal, no problem.</b> Everything is kept on the phone and sent as soon as the connection is back.</li>
-              </ul>
-            </div>
-
-            <div class="bk-panel" role="tabpanel" id="roleBar" aria-labelledby="tabBar" hidden>
-              <figure class="bk-shot is-tickets" aria-hidden="true">
-                <div class="bk-ticket late"><p><b data-i18n="book.t.table4">Table 4</b><span>6 min</span></p><p>2 × Espresso</p><p>1 × Coca-Cola</p></div>
-                <div class="bk-ticket"><p><b data-i18n="book.t.table2">Table 2</b><span>2 min</span></p><p>1 × Cappuccino</p><p>2 × Kisela voda</p></div>
-                <div class="bk-ticket done"><p><b data-i18n="book.t.table7">Table 7</b><span>✓</span></p><p>3 × Pivo</p></div>
-              </figure>
-              <ul class="bk-list">
-                <li data-i18n="book.b1"><b>Orders arrive on their own.</b> The oldest is on top; nobody shouts across the room.</li>
-                <li data-i18n="book.b2"><b>Nothing waits too long.</b> An order waiting more than five minutes turns red.</li>
-                <li data-i18n="book.b3"><b>One swipe.</b> Swipe the order to the right and it's marked as done.</li>
-              </ul>
-            </div>
-
-            <div class="bk-panel" role="tabpanel" id="roleOwner" aria-labelledby="tabOwner" hidden>
-              <figure class="bk-shot is-desk"><img src="../assets/sanko/desk-1.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></figure>
-              <ul class="bk-list">
-                <li data-i18n="book.o1"><b>The whole settlement.</b> Bar, kitchen, expenses, handed over and the difference, per day or per shift.</li>
-                <li data-i18n="book.o2"><b>The same panel everywhere.</b> On a Windows computer, in a browser or on the owner's own phone.</li>
-                <li data-i18n="book.o3"><b>Corrections on record.</b> Fix a count or a handover; who, when, old, new and why stays written down.</li>
-                <li data-i18n="book.o4"><b>Close a shift for them.</b> If a waiter leaves without closing, the owner closes it so the next one can start.</li>
-                <li data-i18n="book.o5"><b>More than one café.</b> One owner account, each café with its own waiters, items and books.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Owner's tools -->
-        <div class="bk-part bk-tools">
-          <header class="bk-rv">
-            <p class="bk-label mono"><b>§5</b><span data-i18n="book.a.kicker">The admin panel</span></p>
-            <h3 class="bk-h" data-i18n="book.a.title">Everything the owner needs, on one shelf.</h3>
-          </header>
-
-          <ul class="bk-cards">
-            <li class="bk-card bk-rv">
-              <button class="bk-card-shot" type="button"><img src="../assets/sanko/desk-1.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bk-zoom mono" aria-hidden="true"><i>⤢</i><span data-i18n="page.zoom">Enlarge</span></span></button>
-              <h4 data-i18n="book.a1">Settlement</h4>
-              <p data-i18n="book.a1.d">The bar book as a table: before, received, used, left, price and amount. Shortages in red, export to PDF, warnings on unusual use and low stock.</p>
-            </li>
-            <li class="bk-card bk-rv">
-              <button class="bk-card-shot" type="button"><img src="../assets/sanko/desk-3.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bk-zoom mono" aria-hidden="true"><i>⤢</i><span data-i18n="page.zoom">Enlarge</span></span></button>
-              <h4 data-i18n="book.a2">Monthly report</h4>
-              <p data-i18n="book.a2.d">Turnover and the change on last month, the best days of the week, top items, and every waiter: shifts, shortages and suspicious counts. Export to Excel.</p>
-            </li>
-            <li class="bk-card bk-rv">
-              <button class="bk-card-shot" type="button"><img src="../assets/sanko/desk-4.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bk-zoom mono" aria-hidden="true"><i>⤢</i><span data-i18n="page.zoom">Enlarge</span></span></button>
-              <h4 data-i18n="book.a3">Averages</h4>
-              <p data-i18n="book.a3.d">Use per day and per shift over 7, 30 or 90 days, how many days the stock will last, and counts that don't fit.</p>
-            </li>
-            <li class="bk-card bk-rv">
-              <button class="bk-card-shot" type="button"><img src="../assets/sanko/desk-2.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bk-zoom mono" aria-hidden="true"><i>⤢</i><span data-i18n="page.zoom">Enlarge</span></span></button>
-              <h4 data-i18n="book.a4">Items</h4>
-              <p data-i18n="book.a4.d">Bring in your Excel bar book in a minute, with prices and stock. Photos from the catalogue help waiters find an item faster.</p>
-            </li>
-            <li class="bk-card bk-card-text bk-rv">
-              <p class="bk-card-icon mono" aria-hidden="true">Viber · PDF</p>
-              <h4 data-i18n="book.a5">Supplier order</h4>
-              <p data-i18n="book.a5.d">Set a minimum and an order-up-to level. When stock falls to the minimum the item joins the list with a suggested amount, ready to send on Viber or as a PDF.</p>
-            </li>
-            <li class="bk-card bk-card-text bk-rv">
-              <p class="bk-card-icon mono" aria-hidden="true">PIN · <span data-i18n="book.a6.tag">tables</span></p>
-              <h4 data-i18n="book.a6">Staff and tables</h4>
-              <p data-i18n="book.a6.d">Add waiters and bar staff with their PINs and enter your tables. A removed waiter is logged out of every phone at once.</p>
-            </li>
-          </ul>
-          <!-- Phones: the cards become a swipe row; these dots follow it (filled by sanko.js). -->
-          <div class="bk-cards-dots" aria-hidden="true"></div>
-        </div>
-
-        <!-- Why -->
-        <div class="bk-part bk-why">
-          <header class="bk-rv">
-            <p class="bk-label mono"><b>§6</b><span data-i18n="book.y.kicker">Why Šanko</span></p>
-            <h3 class="bk-h" data-i18n="book.y.title">Eight reasons, no small print.</h3>
-          </header>
-          <ol class="bk-reasons bk-rv">
-            <li data-i18n="book.y1"><b>Loss control.</b> Missing goods and money show per shift and per waiter, not at the end of the month.</li>
-            <li data-i18n="book.y2"><b>Responsibility.</b> Every shift has a name, locks when it's closed, and changes only with a record.</li>
-            <li data-i18n="book.y3"><b>Insight from anywhere.</b> The whole admin panel on your phone too.</li>
-            <li data-i18n="book.y4"><b>Time saved.</b> No adding up in a notebook; the settlement, report and order make themselves.</li>
-            <li data-i18n="book.y5"><b>Better buying.</b> The order list and the averages say what to buy and how much.</li>
-            <li data-i18n="book.y6"><b>Works offline</b> at the bar; data is sent as soon as the connection is back.</li>
-            <li data-i18n="book.y7"><b>Safe data.</b> PINs are stored encrypted on the server, every café sees only its own data, and every correction is recorded.</li>
-            <li data-i18n="book.y8"><b>Easy start.</b> Your Excel table comes in as it is, and a waiter learns the app in 15 minutes.</li>
-          </ol>
-        </div>
-
-        <!-- Getting started -->
-        <div class="bk-part bk-start">
-          <header class="bk-rv">
-            <p class="bk-label mono"><b>§7</b><span data-i18n="book.g.kicker">Getting started</span></p>
-            <h3 class="bk-h" data-i18n="book.g.title">From notebook to Šanko in five steps.</h3>
-          </header>
-          <ol class="bk-steps bk-rv">
-            <li><span class="mono">1</span><p data-i18n="book.g1"><b>Send us your bar book</b> in Excel, or a list of items with prices.</p></li>
-            <li><span class="mono">2</span><p data-i18n="book.g2"><b>We set up the café:</b> items, photos, waiters and PINs.</p></li>
-            <li><span class="mono">3</span><p data-i18n="book.g3"><b>Waiters install the app</b> and enter the café code once.</p></li>
-            <li><span class="mono">4</span><p data-i18n="book.g4"><b>A short training,</b> about 15 minutes, and a trial period.</p></li>
-          </ol>
-        </div>
-
-        <!-- FAQ -->
-        <div class="bk-part bk-faq" id="sanko-faq">
-          <header class="bk-rv">
-            <p class="bk-label mono"><b>§8</b><span data-i18n="book.q.kicker">Questions</span></p>
-            <h3 class="bk-h" data-i18n="book.q.title">What owners ask us.</h3>
-          </header>
-          <div class="bk-qa bk-rv">
-            <details><summary data-i18n="book.q1">What if the internet goes down?</summary><p data-i18n="book.q1.a">The waiter keeps working as usual. Everything is kept on the phone and sent when the connection is back. Starting a new shift needs the internet, so two shifts are never open at once.</p></details>
-            <details><summary data-i18n="book.q2">What if a waiter miscounts?</summary><p data-i18n="book.q2.a">The app warns about obvious mistakes before the shift closes. The owner can correct a count or a handover later, and the correction stays on record.</p></details>
-            <details><summary data-i18n="book.q3">What if a waiter leaves without closing the shift?</summary><p data-i18n="book.q3.a">The owner closes it from the admin panel and enters the stock and the handover.</p></details>
-            <details><summary data-i18n="book.q4">Which devices does it run on?</summary><p data-i18n="book.q4.a">Waiters use an Android phone. The owner uses the same app on their own phone, or a Windows computer or a browser, and sees the same data everywhere.</p></details>
-            <details><summary data-i18n="book.q5">I have more than one café.</summary><p data-i18n="book.q5.a">One owner account can have several cafés, each with its own waiters, items and settlement.</p></details>
-            <details><summary data-i18n="book.q6">Can I keep my Excel table?</summary><p data-i18n="book.q6.a">You can bring it into Šanko, and export reports back to Excel at any time.</p></details>
-            <details><summary data-i18n="book.q7">How is coffee counted?</summary><p data-i18n="book.q7.a">Coffee and instant coffee are kept in grams. You set the weight of one portion, and Šanko works out how many portions were sold.</p></details>
-            <details><summary data-i18n="book.q8">How much does it cost?</summary><p data-i18n="book.q8.a">Šanko is a monthly subscription per café. Write to us and we'll send an offer and set up a demo.</p></details>
-          </div>
-        </div>
-
-        <!-- Sign here -->
-        <footer class="bk-end bk-rv" id="kontakt">
-          <div>
-            <p class="bk-label mono"><b>§9</b><span data-i18n="book.e.kicker">Subscription</span></p>
-            <p class="bk-end-title" data-i18n="book.e.title">A monthly subscription per café. The first step is a demo.</p>
-          </div>
-          <div class="bk-sign">
-            <!-- Šanko enquiries go straight to Adem by phone. -->
-            <div class="bk-call">
-              <p class="bk-label mono"><span data-i18n="book.call.kicker">Call or message</span></p>
-              <p class="bk-call-who">Adem Halilović</p>
-              <a class="bk-call-num" href="tel:+387603122945" data-track="kontakt-poziv-stranica">060 31 22 945</a>
-              <p class="bk-call-note" data-i18n="book.call.note"></p>
-              <div class="actions">
-                <a class="btn" href="tel:+387603122945" data-track="kontakt-poziv-stranica"><span data-i18n="book.call.call">Call</span><i aria-hidden="true">→</i></a>
-                <a class="btn ghost bk-ghost" href="https://wa.me/387603122945?text=Zdravo%21%20Zanima%20me%20%C5%A0anko%20i%20demo%20za%20moj%20lokal." data-track="kontakt-whatsapp-stranica" target="_blank" rel="noopener"><span>WhatsApp</span><i aria-hidden="true">↗</i></a>
-              </div>
-            </div>
-            <p class="bk-sign-line" aria-hidden="true"><span data-i18n="book.e.sign">Owner's signature</span></p>
-          </div>
-        </footer>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
@@ -363,19 +239,8 @@
     <p class="footer-bottom mono"><span>© <span id="year">2026</span> FourthWave</span><a href="#top" data-i18n="footer.top">Back to top</a></p>
   </footer>
 
-  <!-- A screenshot from the admin panel cards, full size. -->
-  <dialog class="bk-lightbox" id="shotDialog" aria-labelledby="shotTitle">
-    <figure>
-      <img id="shotImage" src="" alt="" width="1440" height="900">
-      <figcaption><b id="shotTitle"></b><span class="mono" id="shotCount"></span></figcaption>
-    </figure>
-    <button class="bk-lb-close" type="button" data-close aria-label="Close">×</button>
-    <button class="bk-lb-nav prev" type="button" data-step="-1" aria-label="‹">‹</button>
-    <button class="bk-lb-nav next" type="button" data-step="1" aria-label="›">›</button>
-  </dialog>
-
-  <script src="sanko.js?v=14"></script>
-  <script src="../track.js?v=4"></script>
+  <script src="sanko.js?v=15"></script>
+  <script src="../track.js?v=5"></script>
   <script src="../spot.js?v=8"></script>
 </body>
 </html>

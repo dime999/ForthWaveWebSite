@@ -9,8 +9,9 @@
  *   reklama-start     the ad started playing        reklama-kraj  it played to the end
  *   reklama-jedinstveno  the ad started for the first time ever in this browser
  *   reel-start        the homepage reel was opened (the silent loops are not counted)
+ *   uputstvo-<name>-start / -kraj  a tutorial on the Šanko page (kasa, obracun...)
  *   video2-start      the walkthrough started       video2-kraj   it played to the end
- *   klik-tekst        chose "read about the app"    klik-video2   chose the walkthrough
+ *   klik-tekst        chose the video tutorials    klik-video2   chose the walkthrough
  *   kontakt-*         tapped call or WhatsApp (data-track on the link)
  */
 (() => {
@@ -68,6 +69,8 @@
     const spot = v.closest("[data-spot]");
     // data-count / data-count-next: names for a page with another order.
     if (spot) return spot.classList.contains("on-next") ? spot.dataset.countNext || "video2" : spot.dataset.count || "reklama";
+    const tutorial = v.closest("[data-tutorial]");
+    if (tutorial) return `uputstvo-${tutorial.dataset.tutorial}`;
     return v.id === "videoPlayer" ? "reel" : null; // the rest are silent loops
   };
   document.addEventListener("playing", (e) => {
